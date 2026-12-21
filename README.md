@@ -4,6 +4,8 @@ A daily Houston trivia game. You get seven prompts with 25 seconds each, like "N
 
 Independent fan project, inspired by the rare-answer format of games like Krillion. Not affiliated with Krillion, the Houston Astros or MLB.
 
+**Play it:** https://vjavalagi.github.io/houstillion/
+
 ## Play
 
 Open `index.html` in a browser. There is no build step and nothing to install.
