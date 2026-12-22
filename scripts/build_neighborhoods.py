@@ -17,6 +17,7 @@ Usage:  python3 scripts/build_neighborhoods.py            (uses cached raw data 
         python3 scripts/build_neighborhoods.py --refresh  (re-fetch everything)
 """
 import datetime as dt
+import gzip
 import json
 import re
 import sys
@@ -35,14 +36,24 @@ CATEGORIES = ["Category:Neighborhoods in Houston", "Category:Gated communities i
 VIEW_DAYS = 60
 REFRESH = "--refresh" in sys.argv
 
-# Tiers for places that have their own article, by page-view rank (share of the list, most viewed first).
-# Same shape as doomscrillion's NYC lists: about 8 / 12 / 30 / 35 / 15 %.
-TIER_CUTS = [(0.08, 10), (0.20, 30), (0.50, 60), (0.85, 85), (1.00, 100)]
-# Places without an article of their own: real but unmeasurable, so they sit in the middle-deep tier.
-NO_ARTICLE_POINTS = 85
+# Rarity model (after Newyorkcillion): each answer gets familiarity signals, the signals are combined as
+# weighted percentiles, the ranking becomes a predicted share of players on a Zipf curve, and the share sets the tier.
+SIGNAL_WEIGHTS = {"wiki_mentions": 0.6, "wiki_pageviews": 0.4}
+ALPHA = 1.15
+# Predicted share of players → points. 15 (too clever) and 100 (the gem) are only ever set by hand.
+SHARE_CUTS = [(0.02, 10), (0.005, 30), (0.0015, 60), (0.0, 85)]
 
 
 # ---------------------------------------------------------------- fetching
+CORPUS_CATEGORIES = [
+    "Houston-related lists", "Buildings and structures in Houston", "Crime in Houston", "Culture of Houston",
+    "Demographics of Houston", "Economy of Houston", "Education in Houston", "Geography of Houston",
+    "Government of Houston", "Healthcare in Houston", "History of Houston", "Mass media in Houston",
+    "Organizations based in Houston", "Politics of Houston", "Sports in Houston", "Transportation in Houston",
+    "Houston stubs", "Neighborhoods in Houston", "Gated communities in Houston",
+]
+
+
 def get_json(url, params=None):
     if params:
         url += "?" + urllib.parse.urlencode(params)
@@ -128,6 +139,49 @@ def fetch_views(titles):
             time.sleep(2)
         time.sleep(3)
     return out
+
+
+def fetch_corpus():
+    """Plain wikitext of Houston-related articles: each category's articles plus those of its subcategories."""
+    titles = set()
+    for cat in CORPUS_CATEGORIES:
+        subcats = ["Category:" + cat] + [m["title"] for m in fetch_members("Category:" + cat, "subcat")]
+        for c in subcats:
+            titles.update(m["title"] for m in fetch_members(c, "page"))
+        print(f"  corpus: {cat}: {len(titles)} titles so far", file=sys.stderr)
+    titles.discard(LIST_PAGE)
+    texts = {}
+    titles = sorted(titles)
+    for i in range(0, len(titles), 50):
+        d = get_json(API, {"action": "query", "titles": "|".join(titles[i : i + 50]), "prop": "revisions",
+                           "rvprop": "content", "rvslots": "main", "format": "json", "formatversion": 2})
+        for pg in d["query"]["pages"]:
+            if pg.get("revisions"):
+                texts[pg["title"]] = pg["revisions"][0]["slots"]["main"]["content"]
+        time.sleep(1.5)
+    return texts
+
+
+def fetch_members(cat, kind):
+    out, params = [], {"action": "query", "list": "categorymembers", "cmtitle": cat, "cmtype": kind,
+                       "cmnamespace": 14 if kind == "subcat" else 0, "cmlimit": 500, "format": "json", "formatversion": 2}
+    while True:
+        d = get_json(API, params)
+        out += d["query"]["categorymembers"]
+        if "continue" not in d:
+            return out
+        params.update(d["continue"])
+        time.sleep(1)
+
+
+def load_corpus():
+    path = RAW / "houston_corpus.json.gz"
+    if path.exists() and not REFRESH:
+        return json.loads(gzip.decompress(path.read_bytes()))
+    texts = fetch_corpus()
+    RAW.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(gzip.compress(json.dumps(texts, ensure_ascii=False).encode()))
+    return texts
 
 
 # ---------------------------------------------------------------- parsing
@@ -364,38 +418,64 @@ def main():
         return {"median_daily": median, "total": sum(days)}
     stat = {a: stats(a) for a in articles}
 
-    with_article = sorted((p for p in places.values() if p["article"]), key=lambda p: (-stat[p["article"]]["median_daily"], -stat[p["article"]]["total"]))
-    n = len(with_article)
-    for i, p in enumerate(with_article):
-        p["views"] = stat[p["article"]]
-        p["points"] = next(pts for cut, pts in TIER_CUTS if (i + 1) / n <= cut)
+    # ---- rarity: signals → familiarity rank → prior share → tier (Newyorkcillion-style)
+    corpus = load_corpus()
+    mentions = mention_counts(places, corpus)
     for p in places.values():
-        if not p["article"]:
-            p["views"] = None
-            p["points"] = NO_ARTICLE_POINTS
-    # Hand point fixes where page views clearly disagree with how often people say a name.
-    fixes = {k: v for k, v in overrides.get("points", {}).items() if not k.startswith("_")}
+        p["views"] = stat[p["article"]] if p["article"] else None
+        p["signals"] = {"wiki_mentions": mentions[p["name"]]}
+        if p["views"]:
+            p["signals"]["wiki_pageviews"] = p["views"]["median_daily"]
+    pct = {sig: percentiles({p["name"]: p["signals"][sig] for p in places.values() if sig in p["signals"]})
+           for sig in SIGNAL_WEIGHTS}
     for p in places.values():
-        if p["name"] in fixes:
-            p["computed_points"] = p["points"]
-            p["points"] = fixes[p["name"]]["points"]
-            p["notes"].add("points set by hand: " + fixes[p["name"]]["reason"])
+        have = [sig for sig in SIGNAL_WEIGHTS if sig in p["signals"]]
+        w = sum(SIGNAL_WEIGHTS[sig] for sig in have)
+        p["familiarity"] = round(sum(SIGNAL_WEIGHTS[sig] * pct[sig][p["name"]] for sig in have) / w, 4)
+    ranked = sorted(places.values(), key=lambda p: (-p["familiarity"], p["name"].lower()))
+    harmonic = sum(1 / k ** ALPHA for k in range(1, len(ranked) + 1))
+    for k, p in enumerate(ranked, 1):
+        p["prior_share"] = (1 / k ** ALPHA) / harmonic
+        p["points"] = next(pts for cut, pts in SHARE_CUTS if p["prior_share"] >= cut)
+        p["tier_source"] = "computed"
 
-    result = sorted(places.values(), key=lambda p: (-(p["views"]["median_daily"] if p["views"] else -1),
-                                                -(p["views"]["total"] if p["views"] else 0), p["name"].lower()))
+    # ---- manual pass: "too clever" traps, the one gem, and point fixes. Each needs a reason.
+    by_name = {p["name"]: p for p in places.values()}
+    def hand(section, points, source):
+        for name, why in overrides.get(section, {}).items():
+            if name.startswith("_"):
+                continue
+            if name not in by_name:
+                sys.exit(f"overrides.json {section}: no answer named {name!r}")
+            p = by_name[name]
+            p["computed_points"] = p["points"]
+            p["points"] = points if points is not None else why["points"]
+            p["tier_source"] = source
+            p["notes"].add(f"{source}: " + (why if isinstance(why, str) else why["reason"]))
+    hand("too_clever", 15, "trap-rule")
+    hand("points", None, "override")
+    hand("gem", 100, "gem")
+    gems = [p for p in places.values() if p["points"] == 100]
+    if len(gems) != 1:
+        print(f"warning: {len(gems)} gems (want exactly 1)", file=sys.stderr)
+
+    result = ranked
     out = {
         "prompt": "Name a Houston neighborhood",
         "built": dt.date.today().isoformat(),
         "rule": "A named neighborhood inside Houston city limits. Separate cities, unincorporated areas, "
                 "management districts and compass regions are excluded.",
-        "rarity": f"Median daily English Wikipedia page views (users only), {start} to {end}. Places with their own article are ranked: "
-                  "top 8% = 10, next 12% = 30, next 30% = 60, next 35% = 85, bottom 15% = 100. "
-                  f"Places with no article = {NO_ARTICLE_POINTS}. A few points are set by hand (see notes).",
+        "rarity": "Ranked by how often each place turns up in what people read and write: the number of Houston-related "
+                  f"Wikipedia articles that mention it (all places) and median daily page views {start} to {end} (places with "
+                  "an article), combined as percentiles. The ranking becomes a predicted share of players "
+                  f"(Zipf curve, alpha {ALPHA}) and the share sets the tier. Then a manual pass: 'too clever' traps score 15, "
+                  "one hand-picked gem scores 100, and a few points are fixed by hand (see notes).",
         "sources": {"wikipedia_page": f"{page['title']} (revision {page['revid']})", "categories": CATEGORIES},
         "count": len(result),
         "answers": [
-            {"name": p["name"], "aliases": p["aliases"], "points": p["points"], "views": p["views"],
-             "article": p["article"], "sources": sorted(set(p["sources"])), **({"notes": sorted(p["notes"])} if p["notes"] else {})}
+            {"name": p["name"], "aliases": p["aliases"], "points": p["points"], "tier_source": p["tier_source"],
+             "prior_share": round(p["prior_share"], 5), "familiarity": p["familiarity"], "signals": p["signals"],
+             "views": p["views"], "article": p["article"], "sources": sorted(set(p["sources"])), **({"notes": sorted(p["notes"])} if p["notes"] else {})}
             for p in result
         ],
         "excluded": sorted(excluded, key=lambda e: e["name"]),
@@ -407,6 +487,65 @@ def main():
     for a in out["answers"]:
         tiers[a["points"]] = tiers.get(a["points"], 0) + 1
     print(f"{out['count']} answers, {len(excluded)} excluded rows. Tiers: {dict(sorted(tiers.items()))}")
+
+
+LINK_MARKUP = re.compile(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]")
+TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9'’.&-]*")
+LEAD_OK = {"The", "In", "At", "Near", "From", "Of", "And", "To", "On", "Including", "Called", "Like", "Between", "Both"}
+
+
+def mention_counts(places, corpus):
+    """How many Houston-related articles mention each place (by name or a distinctive alias), not counting its own article.
+    A name glued to another capitalized word ("Memorial Park", "Woodland Heights") is a different thing and does not count."""
+    phrases = {}
+    for p in places.values():
+        for n in [p["name"], *p["aliases"]]:
+            n = re.sub(r"^The ", "", n)
+            toks = tuple(TOKEN.findall(n))
+            if not toks or (len(toks) == 1 and (len(n) < 5 and not n.isupper() or len(n) < 3)):
+                continue
+            if not toks[0][0].isupper():
+                continue
+            phrases.setdefault(toks, set()).add(p["name"])
+    longest = max(len(t) for t in phrases)
+    own = {p["article"]: p["name"] for p in places.values() if p["article"]}
+    counts = {p["name"]: 0 for p in places.values()}
+    for title, text in corpus.items():
+        text = LINK_MARKUP.sub(r"\1", text)
+        toks = TOKEN.findall(text)
+        seen = set()
+        i = 0
+        while i < len(toks):
+            for n in range(min(longest, len(toks) - i), 0, -1):
+                hit = phrases.get(tuple(toks[i : i + n]))
+                if not hit:
+                    continue
+                nxt = toks[i + n] if i + n < len(toks) else ""
+                prev = toks[i - 1] if i else ""
+                glued = (nxt[:1].isupper() and not nxt.isupper()) or (prev[:1].isupper() and prev not in LEAD_OK and not prev.endswith("."))
+                if not glued:
+                    seen.update(hit)
+                i += n - 1
+                break
+            i += 1
+        for name in seen:
+            if own.get(title) != name:
+                counts[name] += 1
+    return counts
+
+
+def percentiles(values):
+    """name → share of other names with a lower value (ties share the average), 0..1."""
+    order = sorted(values.items(), key=lambda kv: kv[1])
+    out, i, n = {}, 0, len(order)
+    while i < n:
+        j = i
+        while j + 1 < n and order[j + 1][1] == order[i][1]:
+            j += 1
+        for k in range(i, j + 1):
+            out[order[k][0]] = ((i + j) / 2) / max(n - 1, 1)
+        i = j + 1
+    return out
 
 
 def rejects(excluded, overrides):
@@ -425,13 +564,16 @@ def rejects(excluded, overrides):
 def write_review(out):
     lines = [f"# Houston neighborhoods: answer set review", "",
              f"{out['count']} answers. Built {out['built']}.", "", f"**Rule:** {out['rule']}", "", f"**Rarity:** {out['rarity']}", ""]
-    for pts in (10, 30, 60, 85, 100):
+    names = {10: "Tourist", 15: "Too clever", 30: "Commuter", 60: "Local", 85: "Native", 100: "The gem"}
+    for pts in (100, 15, 10, 30, 60, 85):
         rows = [a for a in out["answers"] if a["points"] == pts]
-        lines += [f"## {pts} points ({len(rows)})", "", "| Name | Views/day (median) | Views (60d) | Also accepts | Sources |", "|---|---|---|---|---|"]
+        lines += [f"## {pts} points: {names[pts]} ({len(rows)})", "",
+                  "| # | Name | Houston articles mentioning | Views/day | Predicted share | Also accepts | Notes |", "|---|---|---|---|---|---|---|"]
         for a in rows:
-            src = ", ".join("SN" if s.startswith("super") else s.replace("wikipedia_", "") for s in a["sources"])
-            v = a["views"] or {}
-            lines.append(f"| {a['name']} | {v.get('median_daily', '—')} | {v.get('total', '—')} | {', '.join(a['aliases'])} | {src} |")
+            rank = out["answers"].index(a) + 1
+            v = a["signals"].get("wiki_pageviews", "—")
+            lines.append(f"| {rank} | {a['name']} | {a['signals']['wiki_mentions']} | {v} | {a['prior_share']:.2%} | "
+                         f"{', '.join(a['aliases'])} | {'; '.join(a.get('notes', []))} |")
         lines.append("")
     lines += ["## Excluded", "", "| Name | Reason | Source |", "|---|---|---|"]
     seen = set()

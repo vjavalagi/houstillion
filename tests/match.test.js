@@ -15,7 +15,15 @@ test("every answer matches its own name", () => {
 });
 
 test("every point value is a tier", () => {
-  for (const a of data.answers) assert.ok([10, 30, 60, 85, 100].includes(a.points), a.name);
+  for (const a of data.answers) assert.ok([10, 15, 30, 60, 85, 100].includes(a.points), a.name);
+});
+
+test("exactly one gem, and traps and gem are hand-set", () => {
+  assert.equal(data.answers.filter((a) => a.points === 100).length, 1);
+  for (const a of data.answers) {
+    if (a.points === 15) assert.equal(a.tier_source, "trap-rule", a.name);
+    if (a.points === 100) assert.equal(a.tier_source, "gem", a.name);
+  }
 });
 
 test("no answer is also a near miss", () => {

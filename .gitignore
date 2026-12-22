@@ -1,1 +1,3 @@
 .DS_Store
+data/neighborhoods/raw/houston_corpus.json.gz
+__pycache__/

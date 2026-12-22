@@ -126,7 +126,11 @@
     "Clear Lake, Pasadena"
   ],
   "points": {
-    "_about": "Hand point fixes where page views clearly disagree with how often people name a place. Each has a reason; the computed value is kept in the output."
+    "_about": "Hand point fixes where page views clearly disagree with how often people name a place. Each has a reason; the computed value is kept in the output.",
+    "Astrodome": {
+      "points": 60,
+      "reason": "its mentions are mostly the stadium, not the Astrodome Area neighborhood"
+    }
   },
   "near_miss": {
     "_about": "Names players will try that are not Houston neighborhoods. The game explains why instead of just saying no.",
@@ -186,5 +190,15 @@
     "Crosby": "unincorporated area outside Houston city limits",
     "Huffman": "unincorporated area outside Houston city limits",
     "Barker": "unincorporated area outside Houston city limits"
+  },
+  "too_clever": {
+    "_about": "Trap tier (15 points): the go-to 'obscure' pick that isn't actually obscure. PROPOSED by Claude, to be confirmed by a Houstonian.",
+    "East Downtown": "EaDo is the stock 'I know Houston' answer",
+    "Rice Military": "trendy townhome pick people reach for to sound local",
+    "Upper Kirby": "common 'insider' answer, heavily marketed district"
+  },
+  "gem": {
+    "_about": "Exactly one. Not the rarest answer: the most satisfying one to land on that at least a few players will get. PROPOSED by Claude.",
+    "Frenchtown": "Houston's Louisiana Creole enclave in Fifth Ward, tied to the birth of zydeco; a real local would know it"
   }
 }

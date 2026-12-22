@@ -7,20 +7,24 @@ const ROUNDS = 5;
 const SECONDS = 25;
 const STRIP = ["houston", "tx", "texas", "neighborhood"];
 
+// Tiers follow Newyorkcillion: six levels, where 15 is the "too clever" trap and 100 is one hand-picked gem.
 const TIERS = {
-  0: { name: "Dry Land", emoji: "⬛", blurb: "Nothing counted." },
-  10: { name: "Rush Hour", emoji: "⬜", blurb: "Everybody's on this road." },
-  30: { name: "Inside the Loop", emoji: "🟦", blurb: "Well known, still respectable." },
-  60: { name: "Feeder Road", emoji: "🟨", blurb: "You know your way around." },
-  85: { name: "Deep Bayou", emoji: "🟧", blurb: "Now that's a local." },
-  100: { name: "Houstillion", emoji: "🚀", blurb: "Almost nobody looks this one up." },
+  0: { name: "Out-of-Towner", emoji: "🧳", blurb: "Not on our list." },
+  10: { name: "Tourist", emoji: "🤠", blurb: "The obvious answer. Everybody's on this road." },
+  15: { name: "Too Clever", emoji: "📦", blurb: "The go-to \"obscure\" pick. Not as rare as you think." },
+  30: { name: "Commuter", emoji: "🚗", blurb: "Solid, past the obvious." },
+  60: { name: "Local", emoji: "🌮", blurb: "Niche but known." },
+  85: { name: "Native", emoji: "🛶", blurb: "A deep cut. Now that's a local." },
+  100: { name: "Houstillion", emoji: "🚀", blurb: "The gem. You found it." },
 };
-const RANKS = [
-  [400, "Houstillionaire"],
-  [300, "Born & Raised"],
-  [200, "Local"],
-  [100, "Transplant"],
-  [0, "Tourist"],
+const ORDER = [10, 15, 30, 60, 85, 100];
+// Depth zones by total score (five answers, at most one gem: max 440).
+const ZONES = [
+  [320, "The Deep"],
+  [250, "The Bayou"],
+  [180, "The Tunnels"],
+  [105, "Street Level"],
+  [0, "Skyline"],
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -37,7 +41,7 @@ function show(id) {
 }
 
 function setDepth(points) {
-  document.documentElement.style.setProperty("--depth", Math.min(points / (ROUNDS * 100), 1));
+  document.documentElement.style.setProperty("--depth", Math.min(points / 440, 1));
   $("depth").hidden = points === 0 && !dive;
   $("depth-ft").textContent = points;
 }
@@ -47,8 +51,8 @@ function renderStart() {
   $("collection").textContent = saved.found.length
     ? `You've found ${saved.found.length} of ${data.count} neighborhoods. Best dive: ${saved.best} ft.`
     : `${data.count} neighborhoods on the list. How deep can you go?`;
-  $("tier-legend").innerHTML = [10, 30, 60, 85, 100]
-    .map((p) => `<li><b>${p}</b> ${TIERS[p].emoji} ${TIERS[p].name}</li>`)
+  $("tier-legend").innerHTML = ORDER
+    .map((p) => `<li><b>${p}</b> ${TIERS[p].emoji} ${TIERS[p].name}: <span>${TIERS[p].blurb}</span></li>`)
     .join("");
   $("rarity-note").textContent = data.rarity;
   setDepth(0);
@@ -180,10 +184,13 @@ function settle(pick) {
 }
 
 function statLine(item) {
-  if (!item.views) return "No Wikipedia article of its own, so it counts as a deep cut.";
-  const v = Math.round(item.views.median_daily);
-  if (v < 1) return "Less than one Wikipedia view a day.";
-  return v === 1 ? "About one Wikipedia view a day." : `About ${v} Wikipedia views a day.`;
+  const m = item.signals.wiki_mentions;
+  const parts = [m === 1 ? "Mentioned in 1 Houston article" : `Mentioned in ${m} Houston articles`];
+  if (item.views) {
+    const v = Math.round(item.views.median_daily);
+    parts.push(v < 1 ? "under one Wikipedia view a day" : `${v} Wikipedia view${v === 1 ? "" : "s"} a day`);
+  } else parts.push("no Wikipedia article of its own");
+  return parts.join(" · ") + ".";
 }
 
 // ---------------------------------------------------------------- results
@@ -197,7 +204,7 @@ function finish() {
   store.save(saved);
 
   $("result-ft").textContent = score;
-  $("result-rank").textContent = RANKS.find(([min]) => score >= min)[1];
+  $("result-rank").textContent = ZONES.find(([min]) => score >= min)[1];
   $("result-grid").textContent = dive.picks.map((p) => TIERS[p.points].emoji).join("");
   $("result-list").innerHTML = dive.picks
     .map((p) => {
@@ -211,16 +218,18 @@ function finish() {
 
   const list = data.answers;
   const popular = list.filter((a) => a.points === 10).slice(0, 3).map((a) => a.name);
-  const deep = shuffle(list.filter((a) => a.points === 100 && !used(a))).slice(0, 3).map((a) => a.name);
+  const deep = shuffle(list.filter((a) => a.points === 85 && !used(a))).slice(0, 3).map((a) => a.name);
+  const gem = list.find((a) => a.points === 100);
   $("result-popular").textContent = popular.join(", ");
   $("result-deep").textContent = deep.join(", ");
+  $("result-gem").textContent = gem ? (used(gem) ? `${gem.name}, and you found it!` : gem.name) : "";
   renderFullList();
   setDepth(score);
 }
 
 function renderFullList() {
   const found = new Set(saved.found);
-  $("full-list").innerHTML = [10, 30, 60, 85, 100]
+  $("full-list").innerHTML = [100, 10, 15, 30, 60, 85]
     .map((p) => {
       const names = data.answers.filter((a) => a.points === p);
       const items = names

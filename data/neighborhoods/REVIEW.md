@@ -4,308 +4,313 @@
 
 **Rule:** A named neighborhood inside Houston city limits. Separate cities, unincorporated areas, management districts and compass regions are excluded.
 
-**Rarity:** Median daily English Wikipedia page views (users only), 2026-10-22 to 2026-12-20. Places with their own article are ranked: top 8% = 10, next 12% = 30, next 30% = 60, next 35% = 85, bottom 15% = 100. Places with no article = 85. A few points are set by hand (see notes).
+**Rarity:** Ranked by how often each place turns up in what people read and write: the number of Houston-related Wikipedia articles that mention it (all places) and median daily page views 2026-10-22 to 2026-12-20 (places with an article), combined as percentiles. The ranking becomes a predicted share of players (Zipf curve, alpha 1.15) and the share sets the tier. Then a manual pass: 'too clever' traps score 15, one hand-picked gem scores 100, and a few points are fixed by hand (see notes).
 
-## 10 points (12)
+## 100 points: The gem (1)
 
-| Name | Views/day (median) | Views (60d) | Also accepts | Sources |
-|---|---|---|---|---|
-| Medical Center | 127.0 | 7591 | Texas Medical Center, Texas Medical Ctr, TMC | SN |
-| River Oaks | 96.5 | 7060 |  | SN, list |
-| Third Ward | 85.0 | 5335 | 3rd Ward, Dirty third, Greater Third Ward | SN, category, list |
-| Downtown | 72.0 | 4305 | Downtown Houston | SN, category, list |
-| South Park | 65.0 | 3910 |  | SN, category, list |
-| Fifth Ward | 59.5 | 3745 | 5th Ward, Greater Fifth Ward, Houston's Fifth Ward | SN, category, list |
-| Alief | 55.5 | 4631 | Alief District | SN, category, list |
-| Houston Heights | 50.0 | 2946 | Greater Heights, Heights, The Heights | SN, category, list |
-| Kingwood | 45.5 | 2790 | Kingwood TX, Kingwood, Harris County | SN, category, list |
-| Uptown | 32.0 | 1980 | Galleria, Galleria Area, Greater Uptown, The Galleria, Uptown District, Uptown Houston, Uptown Houston District | SN, list |
-| Montrose | 31.0 | 1973 |  | SN, category, list |
-| Sunnyside | 24.5 | 1504 | Sunnyside, Harris County | SN, category, list |
+| # | Name | Houston articles mentioning | Views/day | Predicted share | Also accepts | Notes |
+|---|---|---|---|---|---|---|
+| 76 | Frenchtown | 5 | 4.0 | 0.16% |  | gem: Houston's Louisiana Creole enclave in Fifth Ward, tied to the birth of zydeco; a real local would know it |
 
-## 30 points (20)
+## 15 points: Too clever (3)
 
-| Name | Views/day (median) | Views (60d) | Also accepts | Sources |
-|---|---|---|---|---|
-| Clear Lake City | 24.0 | 1541 | Clear Lake | SN, category, list |
-| Acres Homes | 23.0 | 1442 | Acre Homes, Acres Home | SN, category, list |
-| Spring Branch | 23.0 | 1439 | Koreatown, Spring Branch North, Spring Branch West | SN, SN, category, list |
-| Energy Corridor | 22.5 | 1363 | Energy Corridor District, Houston Energy Corridor | category, list |
-| Fourth Ward | 20.0 | 1256 | 4th Ward, Freedman's Town, Freedmen's Town | SN, category, list |
-| Memorial | 19.0 | 1228 | Memorial District | SN, category, list |
-| Chinatown | 18.0 | 1073 | Chinatown Houston, Houston Chinatown, New Chinatown | category, list |
-| Hiram Clarke | 17.0 | 1080 | Hiram Clark | category, list |
-| Greenway Plaza | 17.0 | 1041 | Eight Greenway Plaza, Eleven Greenway Plaza, Greenway | SN, list |
-| Sharpstown | 16.0 | 1097 |  | SN, category, list |
-| Tanglewood | 15.0 | 1060 |  | category, list |
-| Greenspoint | 15.0 | 932 | Greater Greenspoint, Greater Greenspoint District | SN, category, list |
-| Harrisburg | 14.5 | 906 | Harrisburg, Harris County, Harrisburg, Tx | SN, category, list |
-| Museum District | 13.5 | 832 | Houston Museum District | category, list |
-| Little Saigon | 13.5 | 812 |  | category, list |
-| Oak Forest | 13.0 | 779 |  | category, list |
-| Meyerland | 12.0 | 788 |  | SN, category, list |
-| Midtown | 12.0 | 783 | Midtown Houston | SN, category, list |
-| Memorial Park | 12.0 | 772 |  | SN, category, list |
-| Westchase | 12.0 | 744 | Westchase district, Westchase Houston | SN, category |
+| # | Name | Houston articles mentioning | Views/day | Predicted share | Also accepts | Notes |
+|---|---|---|---|---|---|---|
+| 37 | Upper Kirby | 22 | 8.5 | 0.36% | Upper Kirby District | trap-rule: common 'insider' answer, heavily marketed district |
+| 40 | East Downtown | 21 | 8.0 | 0.33% | EaDo, East Downtown Houston | trap-rule: EaDo is the stock 'I know Houston' answer |
+| 74 | Rice Military | 4 | 7.0 | 0.16% |  | trap-rule: trendy townhome pick people reach for to sound local |
 
-## 60 points (48)
+## 10 points: Tourist (7)
 
-| Name | Views/day (median) | Views (60d) | Also accepts | Sources |
-|---|---|---|---|---|
-| Second Ward | 10.0 | 657 | 2nd Ward | SN, category, list |
-| West Oaks | 10.0 | 640 |  | SN, category, list |
-| Sixth Ward | 9.0 | 675 | 6th Ward, Old Sixth Ward Neighborhood | category, list |
-| Mahatma Gandhi District | 9.0 | 561 | Gandhi District, Hillcroft, Little India | category, list |
-| Gulfton | 9.0 | 530 |  | SN, category, list |
-| Upper Kirby | 8.5 | 562 | Upper Kirby District | SN, category, list |
-| East End | 8.5 | 542 |  | category, list |
-| Magnolia Park | 8.0 | 509 | Parque Magnolia | SN, category, list |
-| East Downtown | 8.0 | 494 | EaDo, East Downtown Houston | category, list |
-| CityCentre | 8.0 | 493 |  | list |
-| Riverside Terrace | 7.5 | 544 | Riverside | category, list |
-| Memorial City | 7.0 | 491 | Memorial City District | category, list |
-| Rice Military | 7.0 | 487 |  | category, list |
-| First Ward | 7.0 | 458 | 1st Ward | category, list |
-| Neartown | 7.0 | 455 | Neartown Houston | SN, category, list |
-| Cloverland | 7.0 | 447 | Cloverland Houston Texas | category, list |
-| Independence Heights | 7.0 | 431 | Independence Hts. | SN, category, list |
-| Rice Village | 7.0 | 407 | The Village | category, list |
-| Woodland Heights | 6.0 | 378 | Woodland Hts | category, list |
-| Kashmere Gardens | 6.0 | 376 | Kashmere Gdns | SN, category, list |
-| Broadacres | 6.0 | 365 | Broadacres Historic District | category, list |
-| Northside | 6.0 | 357 | Northside District | SN, category, list |
-| Denver Harbor | 6.0 | 356 |  | SN, category, list |
-| Courtlandt Place | 5.0 | 423 |  | list |
-| Willowbrook | 5.0 | 339 |  | SN, category, list |
-| Garden Oaks | 5.0 | 301 |  | category, list |
-| Westbury | 5.0 | 282 |  | SN, category, list |
-| Afton Oaks | 4.5 | 299 |  | SN, category, list |
-| Royal Oaks Country Club | 4.0 | 320 | Royal Oaks, Royal Oaks C.C. | category, list |
-| Settegast | 4.0 | 299 |  | SN, category, list |
-| Braeswood Place | 4.0 | 283 | Braeswood | SN, category, list |
-| Washington Avenue | 4.0 | 277 | Washington Avenue Coalition | SN, list |
-| Frenchtown | 4.0 | 246 |  | category, list |
-| Almeda | 4.0 | 231 | Almeda Town | category, list |
-| Near Northside | 3.5 | 241 | Near Northside Houston, Northside Village | SN, category, list |
-| Shadyside | 3.0 | 245 |  | category, list |
-| Bordersville | 3.0 | 243 |  | category, list |
-| Eastwood | 3.0 | 233 | Greater Eastwood | SN, category, list |
-| Addicks | 3.0 | 230 | Addicks/Park Ten, Park Ten | SN, category, list |
-| Brays Oaks | 3.0 | 221 | Brays Oaks District, Greater Fondren S.W. | SN, category, list |
-| North Shore | 3.0 | 211 |  | SN, category, list |
-| Houston Gardens | 3.0 | 198 |  | SN, category, list |
-| Hyde Park | 3.0 | 192 | Hyde Park Montrose Houston | category, list |
-| Fairbanks | 3.0 | 187 |  | SN, category, list |
-| Richmond Strip | 3.0 | 184 | Richmond Avenue Entertainment District, Richmond Avenue strip, Richmond strip area | category, list |
-| Mykawa | 3.0 | 165 |  | category, list |
-| Pecan Park | 2.5 | 183 |  | SN, category, list |
-| Glenbrook Valley | 2.0 | 206 |  | category, list |
+| # | Name | Houston articles mentioning | Views/day | Predicted share | Also accepts | Notes |
+|---|---|---|---|---|---|---|
+| 1 | Medical Center | 100 | 127.0 | 22.80% | Texas Medical Center, Texas Medical Ctr, TMC |  |
+| 2 | Downtown | 183 | 72.0 | 10.27% | Downtown Houston |  |
+| 3 | River Oaks | 58 | 96.5 | 6.44% |  |  |
+| 4 | Third Ward | 65 | 85.0 | 4.63% | 3rd Ward, Dirty third, Greater Third Ward |  |
+| 5 | Houston Heights | 80 | 50.0 | 3.58% | Greater Heights, Heights, The Heights |  |
+| 6 | Uptown | 89 | 32.0 | 2.90% | Galleria, Galleria Area, Greater Uptown, The Galleria, Uptown District, Uptown Houston, Uptown Houston District |  |
+| 8 | Montrose | 71 | 31.0 | 2.09% |  |  |
 
-## 85 points (171)
+## 30 points: Commuter (19)
 
-| Name | Views/day (median) | Views (60d) | Also accepts | Sources |
-|---|---|---|---|---|
-| Boulevard Oaks | 2.0 | 165 | Boulevard Oaks Historic District | category, list |
-| Norhill | 2.0 | 165 |  | category, list |
-| Lazybrook/Timbergrove | 2.0 | 155 | Lazybrook, Houston, TX, Timbergrove | SN, category, list |
-| Park Place | 2.0 | 154 |  | SN, category, list |
-| Pleasantville | 2.0 | 154 | Pleasantville Area | SN, category, list |
-| Southampton | 2.0 | 148 | Southampton Place | category, list |
-| Willowbend | 2.0 | 148 |  | SN, category, list |
-| Inwood Forest | 2.0 | 144 | Greater Inwood, Inwood | SN, category, list |
-| City Park | 2.0 | 143 |  | category, list |
-| Cottage Grove | 2.0 | 143 |  | category, list |
-| St. George Place | 2.0 | 142 | Saint George Place, St. George's Place | category, list |
-| Briargrove | 2.0 | 140 |  | category, list |
-| Clinton Park | 2.0 | 139 |  | SN, category, list |
-| Manchester | 2.0 | 139 | Manchester, Harris County | SN, category, list |
-| Southbelt/Ellington | 2.0 | 135 | Ellington, South Belt | SN, category, list |
-| Lindale Park | 2.0 | 124 |  | category, list |
-| Shenandoah | 2.0 | 118 |  | category, list |
-| West End | 2.0 | 117 |  | category, list |
-| Link Valley | 2.0 | 116 | Death Valley, Stella Link Valley | category, list |
-| Brentwood | 1.5 | 109 |  | category, list |
-| Sagemont | 1.5 | 107 |  | category, list |
-| Yellowstone | 1.0 | 120 |  | category, list |
-| Briarmeadow | 1.0 | 108 |  | category, list |
-| Lower Westheimer | 1.0 | 101 |  | category, list |
-| Near Northwest | 1.0 | 101 |  | category, list |
-| International District | 1.0 | 98 |  | category, list |
-| Maplewood | 1.0 | 97 |  | category, list |
-| Westmoreland | 1.0 | 97 | Westmoreland Historic District (Houston, Texas) | category, list |
-| Westwood | 1.0 | 96 |  | SN, category, list |
-| Braeburn | 1.0 | 95 |  | SN, category, list |
-| University Oaks | 1.0 | 94 |  | category, list |
-| Highland Village | 1.0 | 93 |  | category, list |
-| Idylwood | 1.0 | 93 |  | category, list |
-| Corinthian Pointe | 1.0 | 90 |  | category, list |
-| Genoa | 1.0 | 90 | Genoa Township, TX | category, list |
-| Village at Glen Iris | 1.0 | 88 | Glen Iris, Village of Glen Iris | category, list |
-| East Houston | 1.0 | 87 |  | SN, category, list |
-| Old Braeswood | 1.0 | 86 |  | category, list |
-| Scenic Woods | 1.0 | 86 |  | category, list |
-| Windsor Village | 1.0 | 86 |  | category, list |
-| Southgate | 1.0 | 84 |  | category, list |
-| Sunset Heights | 1.0 | 80 |  | category |
-| Willow Meadows | 1.0 | 80 |  | SN, category, list |
-| Lakes of Parkway | 1.0 | 78 | Lakes of Pkwy | category, list |
-| Blue Ridge | 1.0 | 74 | Blue Ridge, Fort Bend County | category, list |
-| Brooke Smith | 1.0 | 72 |  | category, list |
-| Northline | 1.0 | 72 |  | SN, category, list |
-| Walnut Bend | 1.0 | 72 |  | category, list |
-| Forum Park | 1.0 | 67 |  | category, list |
-| Morningside Place | 1.0 | 67 |  | category, list |
-| Crestwood/Glen Cove | 1.0 | 65 | Crestwood, Glen Cove | category, list |
-| Moonshine Hill | 1.0 | 65 |  | category, list |
-| Briargrove Park | 1.0 | 64 |  | category, list |
-| Robindell | 1.0 | 64 |  | category, list |
-| Sunset Terrace/Montclair | 1.0 | 64 | Montclair, Montclair Place, Montclair/Sunset Terrace, Sunset Terr, Sunset Terrace, Sunset Terrace/Montclair Place | category, list |
-| Port Houston | 1.0 | 60 |  | SN, category, list |
-| Allendale | — | — |  | SN |
-| Astrodome | — | — | Astrodome Area | SN |
-| Audubon Place | — | — |  | list |
-| Avondale East | — | — |  | list |
-| Barrett Station | — | — |  | list |
-| Bear Creek 1 & 2 | — | — |  | list |
-| Bellfort | — | — |  | SN |
-| Briar Forest | — | — |  | SN |
-| Brookline | — | — |  | list |
-| Camden Park | — | — |  | list |
-| Camino South | — | — |  | list |
-| Candlelight Estates | — | — |  | list |
-| Candlelight Forest West | — | — |  | list |
-| Candlelight Place | — | — |  | list |
-| Carverdale | — | — |  | SN, list |
-| Central Northwest | — | — |  | SN |
-| Central Southwest | — | — |  | SN |
-| Chasewood | — | — |  | list |
-| Cherryhurst | — | — |  | list |
-| Chevy Chase | — | — |  | list |
-| Cole Creek Manor | — | — |  | list |
-| Crestmont Park | — | — |  | SN |
-| East Little York | — | — |  | SN, list |
-| Eastex | — | — |  | list |
-| Edgebrook | — | — |  | SN, list |
-| El Dorado | — | — |  | SN, list |
-| Eldridge | — | — |  | SN, list |
-| Fondren Gardens | — | — |  | SN |
-| Fondren Southwest | — | — |  | list |
-| Forest West | — | — |  | list |
-| Forrest Lake | — | — |  | list |
-| Fort Bend/Houston | — | — |  | SN |
-| Foster Place | — | — |  | list |
-| Frostwood | — | — |  | list |
-| Gaywood | — | — |  | list |
-| Golfcrest | — | — |  | SN, list |
-| Greenwood | — | — |  | list |
-| Gulfgate Riverview | — | — | Gulfgate | SN, list |
-| Gulfway Terrace | — | — |  | list |
-| Heather Glen | — | — |  | list |
-| Herschellwood | — | — |  | list |
-| Hidden Valley | — | — |  | SN, list |
-| Hillwood | — | — |  | list |
-| Hobby | — | — | Greater Hobby Area | SN |
-| Homestead | — | — |  | SN, list |
-| Hunters Glen | — | — |  | list |
-| Hunters Point | — | — |  | list |
-| Hunterwood | — | — |  | SN, list |
-| IAH Airport | — | — |  | SN |
-| Ingrando Park | — | — |  | list |
-| Jensen | — | — |  | SN, list |
-| Kleinbrook | — | — |  | list |
-| Lake Houston | — | — |  | SN, list |
-| Lakewood | — | — |  | list |
-| Langwood | — | — |  | SN, list |
-| Lawndale | — | — |  | SN, list |
-| Lincoln Greens | — | — |  | list |
-| Linkwood | — | — |  | list |
-| MacGregor | — | — |  | SN |
-| Marilyn Estates | — | — |  | category, list |
-| Meadowbrook | — | — |  | SN |
-| Meadowcreek Village | — | — |  | category, list |
-| Mid-West | — | — | Woodlake | SN |
-| Minnetex | — | — |  | SN |
-| Museum Park | — | — | Binz | SN, list |
-| North Central | — | — |  | list |
-| North Lindale | — | — |  | list |
-| Northcliffe | — | — |  | list |
-| Northcliffe Manor | — | — |  | list |
-| Northfield | — | — |  | list |
-| Northwest Crossing | — | — |  | SN, list |
-| Nottingham Forest | — | — |  | list |
-| Nottingham West | — | — |  | list |
-| Oak Brook | — | — |  | list |
-| Oak Estates | — | — |  | list |
-| Oak Manor–University Woods | — | — |  | list |
-| Oates Prairie | — | — |  | SN, list |
-| OST/South Union | — | — | Greater OST, Greater OST/South Union, OST, South Union | SN, list |
-| Overbrook | — | — |  | list |
-| Paradise Valley | — | — |  | list |
-| Pinemont | — | — |  | list |
-| Ponderosa Forest | — | — |  | list |
-| Prestonwood Forest | — | — |  | list |
-| Recreation Acres | — | — |  | list |
-| Reveille | — | — |  | SN |
-| Ridgegate | — | — |  | list |
-| Ridgemont | — | — |  | list |
-| Rivercrest Estates | — | — |  | list |
-| Shady Acres | — | — |  | list |
-| Shepherd Park Plaza | — | — |  | list |
-| Sherwood Forest | — | — |  | list |
-| Sherwood Oaks | — | — |  | list |
-| South Acres | — | — |  | SN, list |
-| South Bank | — | — |  | list |
-| South Main | — | — |  | SN, list |
-| Spring Branch Central | — | — |  | SN |
-| Spring Branch East | — | — |  | SN |
-| Spring Lakes | — | — |  | list |
-| Sugar Valley | — | — |  | list |
-| Tanglewilde | — | — |  | list |
-| Townhouse Manor | — | — |  | list |
-| Tri-Community | — | — |  | SN |
-| Trinity | — | — |  | SN |
-| University Place | — | — |  | SN |
-| Wayside | — | — |  | SN, list |
-| West Eleventh Place | — | — |  | list |
-| Westbranch | — | — |  | SN |
-| Westmoreland Farms | — | — |  | list |
-| Windemere | — | — |  | list |
-| Woodland Trails | — | — |  | list |
-| Woodshire | — | — |  | list |
-| Woodside | — | — |  | list |
-| Wrenwood | — | — |  | list |
-| Yorkshire | — | — |  | list |
-| Yorkwood | — | — |  | list |
+| # | Name | Houston articles mentioning | Views/day | Predicted share | Also accepts | Notes |
+|---|---|---|---|---|---|---|
+| 9 | Alief | 36 | 55.5 | 1.82% | Alief District |  |
+| 10 | Fifth Ward | 33 | 59.5 | 1.61% | 5th Ward, Greater Fifth Ward, Houston's Fifth Ward |  |
+| 11 | Clear Lake City | 42 | 24.0 | 1.45% | Clear Lake |  |
+| 12 | Memorial | 44 | 19.0 | 1.31% | Memorial District |  |
+| 13 | Kingwood | 24 | 45.5 | 1.19% | Kingwood TX, Kingwood, Harris County |  |
+| 14 | Spring Branch | 36 | 23.0 | 1.10% | Koreatown, Spring Branch North, Spring Branch West |  |
+| 15 | Fourth Ward | 38 | 20.0 | 1.01% | 4th Ward, Freedman's Town, Freedmen's Town |  |
+| 16 | Sunnyside | 22 | 24.5 | 0.94% | Sunnyside, Harris County |  |
+| 17 | Midtown | 55 | 12.0 | 0.88% | Midtown Houston |  |
+| 18 | Sharpstown | 34 | 16.0 | 0.82% |  | set by hand in overrides.json |
+| 19 | Museum District | 40 | 13.5 | 0.77% | Houston Museum District |  |
+| 20 | Greenway Plaza | 26 | 17.0 | 0.73% | Eight Greenway Plaza, Eleven Greenway Plaza, Greenway |  |
+| 21 | Chinatown | 20 | 18.0 | 0.69% | Chinatown Houston, Houston Chinatown, New Chinatown |  |
+| 22 | Energy Corridor | 18 | 22.5 | 0.65% | Energy Corridor District, Houston Energy Corridor |  |
+| 23 | Greenspoint | 22 | 15.0 | 0.62% | Greater Greenspoint, Greater Greenspoint District |  |
+| 24 | Westchase | 32 | 12.0 | 0.59% | Westchase District, Westchase Houston |  |
+| 25 | East End | 43 | 8.5 | 0.56% |  |  |
+| 26 | Hobby | 19 | — | 0.54% | Greater Hobby Area | set by hand in overrides.json |
+| 27 | Meyerland | 24 | 12.0 | 0.52% |  |  |
 
-## 100 points (25)
+## 60 points: Local (48)
 
-| Name | Views/day (median) | Views (60d) | Also accepts | Sources |
-|---|---|---|---|---|
-| Avenida Houston | 1.0 | 56 |  | category, list |
-| Stablewood | 1.0 | 54 |  | category |
-| Bay Glen | 1.0 | 52 |  | category, list |
-| Washington Terrace | 1.0 | 52 |  | category, list |
-| Garden Villas | 1.0 | 48 |  | category, list |
-| Greenfield Village | 1.0 | 48 |  | category, list |
-| Central City | 1.0 | 47 |  | category, list |
-| Pine Valley | 1.0 | 45 |  | SN, category, list |
-| Pierce Junction | 0.5 | 57 |  | category, list |
-| Timbergrove Manor | 0.5 | 51 |  | category, list |
-| Bay Forest | 0.5 | 38 |  | category, list |
-| Knollwood Village | 0.0 | 68 | Knollwood | category, list |
-| Parkway Villages | 0.0 | 63 |  | category, list |
-| Briarhills | 0.0 | 59 |  | category, list |
-| Somerset Green | 0.0 | 44 |  | category, list |
-| Magnolia Grove | 0.0 | 43 |  | category, list |
-| Glenshire | 0.0 | 40 |  | category, list |
-| Larchmont | 0.0 | 40 |  | category, list |
-| Willowood | 0.0 | 39 |  | list |
-| Jeanetta | 0.0 | 34 |  | category, list |
-| Bay Knoll | 0.0 | 31 |  | category, list |
-| Memorial Bend | 0.0 | 31 |  | category, list |
-| Southcrest | 0.0 | 31 |  | category, list |
-| Maplewood South–North | 0.0 | 29 | Maplewood North, Maplewood South | category, list |
-| Willowick Place | 0.0 | 15 | Willowick Place at River Oaks | category, list |
+| # | Name | Houston articles mentioning | Views/day | Predicted share | Also accepts | Notes |
+|---|---|---|---|---|---|---|
+| 7 | Astrodome | 49 | — | 2.43% | Astrodome Area | override: its mentions are mostly the stadium, not the Astrodome Area neighborhood; set by hand in overrides.json |
+| 28 | Acres Homes | 15 | 23.0 | 0.49% | Acre Homes, Acres Home |  |
+| 29 | Memorial Park | 23 | 12.0 | 0.47% |  |  |
+| 30 | Harrisburg | 20 | 14.5 | 0.46% | Harrisburg, Harris County, Harrisburg, Tx |  |
+| 31 | Second Ward | 23 | 10.0 | 0.44% | 2nd Ward |  |
+| 32 | South Park | 9 | 65.0 | 0.42% |  |  |
+| 33 | MacGregor | 16 | — | 0.41% |  |  |
+| 34 | Neartown | 40 | 7.0 | 0.40% | Neartown Houston |  |
+| 35 | Gulfton | 22 | 9.0 | 0.38% |  |  |
+| 36 | Gulfgate Riverview | 15 | — | 0.37% | Gulfgate |  |
+| 38 | Tanglewood | 13 | 15.0 | 0.35% |  |  |
+| 39 | Hiram Clarke | 11 | 17.0 | 0.34% | Hiram Clark |  |
+| 41 | Mahatma Gandhi District | 15 | 9.0 | 0.32% | Gandhi District, Hillcroft, Little India | set by hand in overrides.json |
+| 42 | Trinity | 11 | — | 0.31% |  |  |
+| 43 | Rice Village | 19 | 7.0 | 0.30% | The Village |  |
+| 44 | Magnolia Park | 15 | 8.0 | 0.29% | Parque Magnolia |  |
+| 45 | Oak Forest | 9 | 13.0 | 0.29% |  |  |
+| 46 | Sixth Ward | 10 | 9.0 | 0.28% | 6th Ward, Old Sixth Ward Neighborhood |  |
+| 47 | Greenwood | 9 | — | 0.27% |  |  |
+| 48 | Lakewood | 9 | — | 0.27% |  |  |
+| 49 | Riverside Terrace | 13 | 7.5 | 0.26% | Riverside |  |
+| 50 | Northside | 17 | 6.0 | 0.25% | Northside District |  |
+| 51 | Denver Harbor | 14 | 6.0 | 0.25% |  |  |
+| 52 | Memorial City | 11 | 7.0 | 0.24% | Memorial City District |  |
+| 53 | Fondren Southwest | 8 | — | 0.24% |  | link goes to 'Brays Oaks, Houston', not its own article |
+| 54 | Westbury | 15 | 5.0 | 0.23% |  |  |
+| 55 | Washington Avenue | 18 | 4.0 | 0.23% | Washington Avenue Coalition |  |
+| 56 | First Ward | 9 | 7.0 | 0.22% | 1st Ward |  |
+| 57 | Little Saigon | 5 | 13.5 | 0.22% |  | set by hand in overrides.json |
+| 58 | Near Northside | 16 | 3.5 | 0.21% | Near Northside Houston, Northside Village |  |
+| 59 | Independence Heights | 8 | 7.0 | 0.21% | Independence Hts. |  |
+| 60 | Bellfort | 7 | — | 0.21% |  |  |
+| 61 | Lake Houston | 7 | — | 0.20% |  | set by hand in overrides.json |
+| 62 | Almeda | 13 | 4.0 | 0.20% | Almeda Town |  |
+| 63 | Braeswood Place | 13 | 4.0 | 0.19% | Braeswood |  |
+| 64 | Woodland Heights | 8 | 6.0 | 0.19% | Woodland Hts |  |
+| 65 | Jensen | 6 | — | 0.19% |  | set by hand in overrides.json |
+| 66 | CityCentre | 5 | 8.0 | 0.18% |  |  |
+| 67 | Eastwood | 13 | 3.0 | 0.18% | Greater Eastwood |  |
+| 68 | Afton Oaks | 8 | 4.5 | 0.18% |  |  |
+| 69 | Garden Oaks | 7 | 5.0 | 0.18% |  |  |
+| 70 | Eldridge | 5 | — | 0.17% |  |  |
+| 71 | Lawndale | 5 | — | 0.17% |  |  |
+| 72 | South Main | 5 | — | 0.17% |  |  |
+| 73 | Kashmere Gardens | 5 | 6.0 | 0.16% | Kashmere Gdns |  |
+| 75 | Addicks | 7 | 3.0 | 0.16% | Addicks/Park Ten, Park Ten |  |
+| 77 | Southampton | 10 | 2.0 | 0.15% | Southampton Place |  |
+| 78 | Hyde Park | 6 | 3.0 | 0.15% | Hyde Park Montrose Houston |  |
+
+## 85 points: Native (198)
+
+| # | Name | Houston articles mentioning | Views/day | Predicted share | Also accepts | Notes |
+|---|---|---|---|---|---|---|
+| 79 | Briar Forest | 4 | — | 0.15% |  |  |
+| 80 | University Place | 4 | — | 0.15% |  |  |
+| 81 | Shadyside | 5 | 3.0 | 0.15% |  |  |
+| 82 | Royal Oaks Country Club | 4 | 4.0 | 0.14% | Royal Oaks, Royal Oaks C.C. |  |
+| 83 | Briargrove | 7 | 2.0 | 0.14% |  |  |
+| 84 | Pleasantville | 7 | 2.0 | 0.14% | Pleasantville Area |  |
+| 85 | Willowbend | 7 | 2.0 | 0.14% |  |  |
+| 86 | Broadacres | 3 | 6.0 | 0.14% | Broadacres Historic District |  |
+| 87 | Brays Oaks | 4 | 3.0 | 0.13% | Brays Oaks District, Greater Fondren S.W. |  |
+| 88 | Courtlandt Place | 3 | 5.0 | 0.13% |  |  |
+| 89 | Willowbrook | 3 | 5.0 | 0.13% |  |  |
+| 90 | Shenandoah | 5 | 2.0 | 0.13% |  |  |
+| 91 | St. George Place | 5 | 2.0 | 0.13% | Saint George Place, St. George's Place |  |
+| 92 | West Oaks | 2 | 10.0 | 0.13% |  |  |
+| 93 | Pecan Park | 4 | 2.5 | 0.12% |  |  |
+| 94 | Settegast | 3 | 4.0 | 0.12% |  |  |
+| 95 | Brookline | 3 | — | 0.12% |  |  |
+| 96 | Cherryhurst | 3 | — | 0.12% |  |  |
+| 97 | Oak Estates | 3 | — | 0.12% |  |  |
+| 98 | OST/South Union | 3 | — | 0.12% | Greater OST, Greater OST/South Union, OST, South Union | set by hand in overrides.json |
+| 99 | Boulevard Oaks | 4 | 2.0 | 0.12% | Boulevard Oaks Historic District |  |
+| 100 | Lazybrook/Timbergrove | 4 | 2.0 | 0.11% | Lazybrook, Timbergrove |  |
+| 101 | Manchester | 4 | 2.0 | 0.11% | Manchester, Harris County |  |
+| 102 | West End | 4 | 2.0 | 0.11% |  |  |
+| 103 | Fairbanks | 3 | 3.0 | 0.11% |  |  |
+| 104 | Mykawa | 3 | 3.0 | 0.11% |  |  |
+| 105 | Westmoreland | 8 | 1.0 | 0.11% | Westmoreland Historic District (Houston, Texas) |  |
+| 106 | Westwood | 8 | 1.0 | 0.11% |  | set by hand in overrides.json |
+| 107 | Southgate | 7 | 1.0 | 0.11% |  |  |
+| 108 | Clinton Park | 3 | 2.0 | 0.10% |  |  |
+| 109 | Cottage Grove | 3 | 2.0 | 0.10% |  |  |
+| 110 | Lindale Park | 3 | 2.0 | 0.10% |  |  |
+| 111 | Norhill | 3 | 2.0 | 0.10% |  |  |
+| 112 | Park Place | 3 | 2.0 | 0.10% |  |  |
+| 113 | Southbelt/Ellington | 3 | 2.0 | 0.10% | Ellington, South Belt |  |
+| 114 | Braeburn | 5 | 1.0 | 0.10% |  |  |
+| 115 | Bordersville | 2 | 3.0 | 0.10% |  |  |
+| 116 | North Shore | 2 | 3.0 | 0.10% |  |  |
+| 117 | Richmond Strip | 2 | 3.0 | 0.10% | Richmond Avenue Entertainment District, Richmond Avenue strip, Richmond strip area |  |
+| 118 | Crestwood/Glen Cove | 4 | 1.0 | 0.09% | Crestwood, Glen Cove |  |
+| 119 | East Houston | 4 | 1.0 | 0.09% |  |  |
+| 120 | International District | 4 | 1.0 | 0.09% |  |  |
+| 121 | Maplewood | 4 | 1.0 | 0.09% |  |  |
+| 122 | Northline | 4 | 1.0 | 0.09% |  |  |
+| 123 | Washington Terrace | 4 | 1.0 | 0.09% |  |  |
+| 124 | Audubon Place | 2 | — | 0.09% |  |  |
+| 125 | Central Southwest | 2 | — | 0.09% |  |  |
+| 126 | IAH Airport | 2 | — | 0.09% |  | set by hand in overrides.json |
+| 127 | Linkwood | 2 | — | 0.09% |  |  |
+| 128 | Nottingham Forest | 2 | — | 0.09% |  |  |
+| 129 | Ponderosa Forest | 2 | — | 0.08% |  |  |
+| 130 | Shady Acres | 2 | — | 0.08% |  |  |
+| 131 | South Acres | 2 | — | 0.08% |  |  |
+| 132 | Woodshire | 2 | — | 0.08% |  |  |
+| 133 | Woodside | 2 | — | 0.08% |  |  |
+| 134 | City Park | 2 | 2.0 | 0.08% |  |  |
+| 135 | Glenbrook Valley | 2 | 2.0 | 0.08% |  |  |
+| 136 | Link Valley | 2 | 2.0 | 0.08% | Death Valley, Stella Link Valley |  |
+| 137 | Briarmeadow | 3 | 1.0 | 0.08% |  |  |
+| 138 | Genoa | 3 | 1.0 | 0.08% | Genoa Township, TX |  |
+| 139 | Highland Village | 3 | 1.0 | 0.08% |  |  |
+| 140 | Port Houston | 3 | 1.0 | 0.08% |  |  |
+| 141 | Robindell | 3 | 1.0 | 0.08% |  |  |
+| 142 | University Oaks | 3 | 1.0 | 0.08% |  |  |
+| 143 | Sagemont | 2 | 1.5 | 0.08% |  |  |
+| 144 | Houston Gardens | 1 | 3.0 | 0.07% |  |  |
+| 145 | Timbergrove Manor | 4 | 0.5 | 0.07% |  |  |
+| 146 | Garden Villas | 2 | 1.0 | 0.07% |  |  |
+| 147 | Idylwood | 2 | 1.0 | 0.07% |  |  |
+| 148 | Lower Westheimer | 2 | 1.0 | 0.07% |  |  |
+| 149 | Morningside Place | 2 | 1.0 | 0.07% |  |  |
+| 150 | Near Northwest | 2 | 1.0 | 0.07% |  |  |
+| 151 | Old Braeswood | 2 | 1.0 | 0.07% |  |  |
+| 152 | Sunset Heights | 2 | 1.0 | 0.07% |  |  |
+| 153 | Sunset Terrace/Montclair | 2 | 1.0 | 0.07% | Montclair, Montclair Place, Montclair/Sunset Terrace, Sunset Terr, Sunset Terrace, Sunset Terrace/Montclair Place |  |
+| 154 | Walnut Bend | 2 | 1.0 | 0.07% |  |  |
+| 155 | Willow Meadows | 2 | 1.0 | 0.07% |  |  |
+| 156 | Yellowstone | 2 | 1.0 | 0.07% |  |  |
+| 157 | Cloverland | 0 | 7.0 | 0.07% | Cloverland Houston Texas |  |
+| 158 | Briarhills | 3 | 0.0 | 0.07% |  |  |
+| 159 | Larchmont | 3 | 0.0 | 0.07% |  |  |
+| 160 | Maplewood South–North | 3 | 0.0 | 0.07% | Maplewood North, Maplewood South |  |
+| 161 | Parkway Villages | 3 | 0.0 | 0.07% |  |  |
+| 162 | Brentwood | 1 | 1.5 | 0.07% |  |  |
+| 163 | Avondale East | 1 | — | 0.07% |  |  |
+| 164 | Carverdale | 1 | — | 0.07% |  |  |
+| 165 | Chevy Chase | 1 | — | 0.06% |  |  |
+| 166 | Crestmont Park | 1 | — | 0.06% |  |  |
+| 167 | Eastex | 1 | — | 0.06% |  |  |
+| 168 | Edgebrook | 1 | — | 0.06% |  |  |
+| 169 | El Dorado | 1 | — | 0.06% |  |  |
+| 170 | Frostwood | 1 | — | 0.06% |  |  |
+| 171 | Ingrando Park | 1 | — | 0.06% |  |  |
+| 172 | Mid-West | 1 | — | 0.06% | Woodlake |  |
+| 173 | Minnetex | 1 | — | 0.06% |  |  |
+| 174 | Museum Park | 1 | — | 0.06% | Binz | set by hand in overrides.json |
+| 175 | Northcliffe Manor | 1 | — | 0.06% |  |  |
+| 176 | Northfield | 1 | — | 0.06% |  |  |
+| 177 | Pinemont | 1 | — | 0.06% |  |  |
+| 178 | Reveille | 1 | — | 0.06% |  |  |
+| 179 | Ridgegate | 1 | — | 0.06% |  |  |
+| 180 | Ridgemont | 1 | — | 0.06% |  |  |
+| 181 | Spring Branch Central | 1 | — | 0.06% |  |  |
+| 182 | Spring Branch East | 1 | — | 0.06% |  |  |
+| 183 | Tanglewilde | 1 | — | 0.06% |  |  |
+| 184 | Wayside | 1 | — | 0.06% |  |  |
+| 185 | Westbranch | 1 | — | 0.06% |  |  |
+| 186 | Pierce Junction | 2 | 0.5 | 0.06% |  |  |
+| 187 | Avenida Houston | 1 | 1.0 | 0.06% |  |  |
+| 188 | Bay Glen | 1 | 1.0 | 0.06% |  |  |
+| 189 | Briargrove Park | 1 | 1.0 | 0.06% |  |  |
+| 190 | Corinthian Pointe | 1 | 1.0 | 0.06% |  |  |
+| 191 | Forum Park | 1 | 1.0 | 0.05% |  |  |
+| 192 | Lakes of Parkway | 1 | 1.0 | 0.05% | Lakes of Pkwy |  |
+| 193 | Village at Glen Iris | 1 | 1.0 | 0.05% | Glen Iris, Village of Glen Iris |  |
+| 194 | Windsor Village | 1 | 1.0 | 0.05% |  |  |
+| 195 | Bay Knoll | 2 | 0.0 | 0.05% |  |  |
+| 196 | Memorial Bend | 2 | 0.0 | 0.05% |  |  |
+| 197 | Inwood Forest | 0 | 2.0 | 0.05% | Greater Inwood, Inwood |  |
+| 198 | Knollwood Village | 1 | 0.0 | 0.05% | Knollwood |  |
+| 199 | Blue Ridge | 0 | 1.0 | 0.05% | Blue Ridge, Fort Bend County |  |
+| 200 | Brooke Smith | 0 | 1.0 | 0.05% |  |  |
+| 201 | Central City | 0 | 1.0 | 0.05% |  |  |
+| 202 | Greenfield Village | 0 | 1.0 | 0.05% |  |  |
+| 203 | Moonshine Hill | 0 | 1.0 | 0.05% |  |  |
+| 204 | Pine Valley | 0 | 1.0 | 0.05% |  |  |
+| 205 | Scenic Woods | 0 | 1.0 | 0.05% |  |  |
+| 206 | Stablewood | 0 | 1.0 | 0.05% |  |  |
+| 207 | Allendale | 0 | — | 0.05% |  |  |
+| 208 | Barrett Station | 0 | — | 0.05% |  |  |
+| 209 | Bear Creek 1 & 2 | 0 | — | 0.05% |  |  |
+| 210 | Camden Park | 0 | — | 0.05% |  |  |
+| 211 | Camino South | 0 | — | 0.05% |  |  |
+| 212 | Candlelight Estates | 0 | — | 0.05% |  |  |
+| 213 | Candlelight Forest West | 0 | — | 0.05% |  |  |
+| 214 | Candlelight Place | 0 | — | 0.05% |  |  |
+| 215 | Central Northwest | 0 | — | 0.05% |  |  |
+| 216 | Chasewood | 0 | — | 0.05% |  |  |
+| 217 | Cole Creek Manor | 0 | — | 0.05% |  |  |
+| 218 | East Little York | 0 | — | 0.05% |  |  |
+| 219 | Fondren Gardens | 0 | — | 0.05% |  |  |
+| 220 | Forest West | 0 | — | 0.05% |  |  |
+| 221 | Forrest Lake | 0 | — | 0.05% |  |  |
+| 222 | Fort Bend/Houston | 0 | — | 0.05% |  |  |
+| 223 | Foster Place | 0 | — | 0.04% |  |  |
+| 224 | Gaywood | 0 | — | 0.04% |  |  |
+| 225 | Golfcrest | 0 | — | 0.04% |  |  |
+| 226 | Gulfway Terrace | 0 | — | 0.04% |  |  |
+| 227 | Heather Glen | 0 | — | 0.04% |  |  |
+| 228 | Herschellwood | 0 | — | 0.04% |  |  |
+| 229 | Hidden Valley | 0 | — | 0.04% |  |  |
+| 230 | Hillwood | 0 | — | 0.04% |  |  |
+| 231 | Homestead | 0 | — | 0.04% |  |  |
+| 232 | Hunters Glen | 0 | — | 0.04% |  |  |
+| 233 | Hunters Point | 0 | — | 0.04% |  |  |
+| 234 | Hunterwood | 0 | — | 0.04% |  |  |
+| 235 | Kleinbrook | 0 | — | 0.04% |  |  |
+| 236 | Langwood | 0 | — | 0.04% |  |  |
+| 237 | Lincoln Greens | 0 | — | 0.04% |  |  |
+| 238 | Marilyn Estates | 0 | — | 0.04% |  | link goes to 'List of neighborhoods in Houston', not its own article |
+| 239 | Meadowbrook | 0 | — | 0.04% |  |  |
+| 240 | Meadowcreek Village | 0 | — | 0.04% |  | link goes to 'List of neighborhoods in Houston', not its own article |
+| 241 | North Central | 0 | — | 0.04% |  |  |
+| 242 | North Lindale | 0 | — | 0.04% |  |  |
+| 243 | Northcliffe | 0 | — | 0.04% |  |  |
+| 244 | Northwest Crossing | 0 | — | 0.04% |  |  |
+| 245 | Nottingham West | 0 | — | 0.04% |  |  |
+| 246 | Oak Brook | 0 | — | 0.04% |  |  |
+| 247 | Oak Manor–University Woods | 0 | — | 0.04% |  |  |
+| 248 | Oates Prairie | 0 | — | 0.04% |  |  |
+| 249 | Overbrook | 0 | — | 0.04% |  | set by hand in overrides.json |
+| 250 | Paradise Valley | 0 | — | 0.04% |  |  |
+| 251 | Prestonwood Forest | 0 | — | 0.04% |  |  |
+| 252 | Recreation Acres | 0 | — | 0.04% |  |  |
+| 253 | Rivercrest Estates | 0 | — | 0.04% |  |  |
+| 254 | Shepherd Park Plaza | 0 | — | 0.04% |  |  |
+| 255 | Sherwood Forest | 0 | — | 0.04% |  |  |
+| 256 | Sherwood Oaks | 0 | — | 0.04% |  |  |
+| 257 | South Bank | 0 | — | 0.04% |  |  |
+| 258 | Spring Lakes | 0 | — | 0.04% |  |  |
+| 259 | Sugar Valley | 0 | — | 0.04% |  |  |
+| 260 | Townhouse Manor | 0 | — | 0.04% |  |  |
+| 261 | Tri-Community | 0 | — | 0.04% |  |  |
+| 262 | West Eleventh Place | 0 | — | 0.04% |  |  |
+| 263 | Westmoreland Farms | 0 | — | 0.04% |  |  |
+| 264 | Windemere | 0 | — | 0.04% |  |  |
+| 265 | Woodland Trails | 0 | — | 0.04% |  |  |
+| 266 | Wrenwood | 0 | — | 0.04% |  |  |
+| 267 | Yorkshire | 0 | — | 0.04% |  |  |
+| 268 | Yorkwood | 0 | — | 0.04% |  |  |
+| 269 | Bay Forest | 0 | 0.5 | 0.04% |  |  |
+| 270 | Glenshire | 0 | 0.0 | 0.04% |  |  |
+| 271 | Jeanetta | 0 | 0.0 | 0.04% |  |  |
+| 272 | Magnolia Grove | 0 | 0.0 | 0.04% |  |  |
+| 273 | Somerset Green | 0 | 0.0 | 0.04% |  |  |
+| 274 | Southcrest | 0 | 0.0 | 0.04% |  |  |
+| 275 | Willowick Place | 0 | 0.0 | 0.04% | Willowick Place at River Oaks |  |
+| 276 | Willowood | 0 | 0.0 | 0.04% |  |  |
 
 ## Excluded
 

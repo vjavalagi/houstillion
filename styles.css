@@ -114,6 +114,8 @@ body {
 .reveal-answer b { color: var(--white); }
 .reveal-stat { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
 .reveal.tier-0 { border-left-color: #555; }
+.reveal.tier-15 { border-left-color: var(--muted); }
+.tier-list span { color: var(--muted); font-size: 14px; }
 .reveal.tier-85 { border-left-color: var(--orange-2); }
 .reveal.tier-100 { border-left-color: var(--gold); }
 .facts dt { color: var(--muted); font-size: 14px; margin-top: 10px; }
