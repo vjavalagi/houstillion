@@ -1,0 +1,133 @@
+{
+  "_about": "Hand decisions applied on top of the Wikipedia sources by scripts/build_neighborhoods.py. Every exclusion has a reason so it can be reversed.",
+  "exclude": {
+    "Aldine": "unincorporated area, outside Houston city limits",
+    "Atascocita": "unincorporated area, outside Houston city limits",
+    "Humble": "separate city",
+    "Missouri City": "separate city",
+    "Champion Forest": "unincorporated area, outside Houston city limits",
+    "Copperfield": "unincorporated area, outside Houston city limits",
+    "Camp Logan": "former WWI army camp, not a neighborhood",
+    "Houston Arrow": "a socioeconomic pattern, not a place",
+    "Five Corners District": "management district; its neighborhoods are listed separately",
+    "Southwest Management District": "management district; Sharpstown is listed separately",
+    "Montrose District": "management district; same place as Montrose",
+    "Wards of Houston": "overview article",
+    "List of neighborhoods in Houston": "overview article",
+    "Southwest": "compass region, too vague",
+    "Southwest Houston": "compass region, too vague",
+    "Southeast Houston": "compass region, too vague"
+  },
+  "article": {
+    "_about": "Force the Wikipedia article used for a name (null = no article of its own). Fixes links in the source that point to the wrong page or to a much bigger topic.",
+    "Mahatma Gandhi District": "Mahatma Gandhi District, Houston",
+    "Sharpstown": "Sharpstown, Houston",
+    "Museum Park": null,
+    "Binz": null,
+    "Greater OST/South Union": null,
+    "Greater OST": null,
+    "South Union": null,
+    "Westwood": "Westwood (subdivision), Houston",
+    "IAH Airport": null,
+    "Greater Hobby Area": null,
+    "Lake Houston": null,
+    "Astrodome Area": null,
+    "Little Saigon": "Little Saigon, Houston",
+    "Jensen": null,
+    "Overbrook": null
+  },
+  "aliases": {
+    "_about": "Extra names players might type, keyed by canonical name.",
+    "Houston Heights": [
+      "The Heights",
+      "Heights",
+      "Greater Heights"
+    ],
+    "East Downtown": [
+      "EaDo",
+      "East Downtown Houston"
+    ],
+    "Uptown": [
+      "Galleria",
+      "The Galleria",
+      "Galleria Area",
+      "Greater Uptown",
+      "Uptown Houston"
+    ],
+    "Third Ward": [
+      "3rd Ward",
+      "Greater Third Ward"
+    ],
+    "Fifth Ward": [
+      "5th Ward",
+      "Greater Fifth Ward"
+    ],
+    "Fourth Ward": [
+      "4th Ward"
+    ],
+    "Second Ward": [
+      "2nd Ward"
+    ],
+    "First Ward": [
+      "1st Ward"
+    ],
+    "Sixth Ward": [
+      "6th Ward"
+    ],
+    "Downtown": [
+      "Downtown Houston"
+    ],
+    "Medical Center": [
+      "Texas Medical Center",
+      "TMC"
+    ],
+    "Museum District": [
+      "Houston Museum District"
+    ],
+    "Energy Corridor": [
+      "Houston Energy Corridor"
+    ],
+    "Acres Homes": [
+      "Acres Home"
+    ],
+    "Greenspoint": [
+      "Greater Greenspoint"
+    ],
+    "Near Northside": [
+      "Northside Village"
+    ],
+    "Clear Lake": [
+      "Clear Lake City"
+    ],
+    "Rice Village": [
+      "The Village"
+    ],
+    "Mahatma Gandhi District": [
+      "Hillcroft",
+      "Little India",
+      "Gandhi District"
+    ],
+    "Spring Branch": [
+      "Koreatown"
+    ],
+    "Gulfgate Riverview": [
+      "Gulfgate"
+    ]
+  },
+  "extra": [
+    {
+      "name": "Freedmen's Town",
+      "article": "Freedmen's Town, Houston",
+      "aliases": [
+        "Freedmens Town"
+      ]
+    }
+  ],
+  "drop_aliases": [
+    "Memorial Villages",
+    "Memorial Park Golf Course",
+    "Spring Branch District",
+    "Clear Lake City, Pasadena",
+    "Clear Lake, Pasadena"
+  ]
+}

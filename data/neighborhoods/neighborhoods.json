@@ -1,0 +1,3840 @@
+{
+ "prompt": "Name a Houston neighborhood",
+ "built": "2026-12-21",
+ "rule": "A named neighborhood inside Houston city limits. Separate cities, unincorporated areas, management districts and compass regions are excluded.",
+ "rarity": "Median daily English Wikipedia page views (users only), 2026-10-22 to 2026-12-20. Places with their own article are ranked: top 10% = 10, next 20% = 30, next 30% = 60, rest = 85. Places with no article = 100.",
+ "sources": {
+  "wikipedia_page": "List of neighborhoods in Houston (revision 1390327435)",
+  "categories": [
+   "Category:Neighborhoods in Houston",
+   "Category:Gated communities in Houston"
+  ]
+ },
+ "count": 277,
+ "answers": [
+  {
+   "name": "Medical Center",
+   "aliases": [
+    "Texas Medical Center",
+    "Texas Medical Ctr",
+    "TMC"
+   ],
+   "points": 10,
+   "views": {
+    "median_daily": 127.0,
+    "total": 7591
+   },
+   "article": "Texas Medical Center",
+   "sources": [
+    "super_neighborhood #33 (Medical Center)"
+   ]
+  },
+  {
+   "name": "River Oaks",
+   "aliases": [],
+   "points": 10,
+   "views": {
+    "median_daily": 96.5,
+    "total": 7060
+   },
+   "article": "River Oaks, Houston",
+   "sources": [
+    "super_neighborhood #23 (Afton Oaks/River Oaks)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Third Ward",
+   "aliases": [
+    "3rd Ward",
+    "Dirty third",
+    "Greater Third Ward"
+   ],
+   "points": 10,
+   "views": {
+    "median_daily": 85.0,
+    "total": 5335
+   },
+   "article": "Third Ward, Houston",
+   "sources": [
+    "super_neighborhood #67 (Greater Third Ward)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Downtown",
+   "aliases": [
+    "Downtown Houston"
+   ],
+   "points": 10,
+   "views": {
+    "median_daily": 72.0,
+    "total": 4305
+   },
+   "article": "Downtown Houston",
+   "sources": [
+    "super_neighborhood #61 (Downtown)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "South Park",
+   "aliases": [],
+   "points": 10,
+   "views": {
+    "median_daily": 65.0,
+    "total": 3910
+   },
+   "article": "South Park, Houston",
+   "sources": [
+    "super_neighborhood #72 (South Park)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Fifth Ward",
+   "aliases": [
+    "5th Ward",
+    "Greater Fifth Ward",
+    "Houston's Fifth Ward"
+   ],
+   "points": 10,
+   "views": {
+    "median_daily": 59.5,
+    "total": 3745
+   },
+   "article": "Fifth Ward, Houston",
+   "sources": [
+    "super_neighborhood #55 (Greater Fifth Ward)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Alief",
+   "aliases": [
+    "Alief District"
+   ],
+   "points": 10,
+   "views": {
+    "median_daily": 55.5,
+    "total": 4631
+   },
+   "article": "Alief, Houston",
+   "sources": [
+    "super_neighborhood #25 (Alief)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Houston Heights",
+   "aliases": [
+    "Greater Heights",
+    "Heights",
+    "The Heights"
+   ],
+   "points": 10,
+   "views": {
+    "median_daily": 50.0,
+    "total": 2946
+   },
+   "article": "Houston Heights",
+   "sources": [
+    "super_neighborhood #15 (Greater Heights)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Kingwood",
+   "aliases": [
+    "Kingwood TX",
+    "Kingwood, Harris County"
+   ],
+   "points": 10,
+   "views": {
+    "median_daily": 45.5,
+    "total": 2790
+   },
+   "article": "Kingwood, Houston",
+   "sources": [
+    "super_neighborhood #43 (Kingwood)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Uptown",
+   "aliases": [
+    "Galleria",
+    "Galleria Area",
+    "Greater Uptown",
+    "The Galleria",
+    "Uptown District",
+    "Uptown Houston",
+    "Uptown Houston District"
+   ],
+   "points": 10,
+   "views": {
+    "median_daily": 32.0,
+    "total": 1980
+   },
+   "article": "Uptown Houston",
+   "sources": [
+    "super_neighborhood #21 (Greater Uptown)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Montrose",
+   "aliases": [],
+   "points": 10,
+   "views": {
+    "median_daily": 31.0,
+    "total": 1973
+   },
+   "article": "Montrose, Houston",
+   "sources": [
+    "super_neighborhood #24 (Neartown/Montrose)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Sunnyside",
+   "aliases": [
+    "Sunnyside, Harris County"
+   ],
+   "points": 10,
+   "views": {
+    "median_daily": 24.5,
+    "total": 1504
+   },
+   "article": "Sunnyside, Houston",
+   "sources": [
+    "super_neighborhood #71 (Sunnyside)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Clear Lake City",
+   "aliases": [
+    "Clear Lake"
+   ],
+   "points": 10,
+   "views": {
+    "median_daily": 24.0,
+    "total": 1541
+   },
+   "article": "Clear Lake City (Greater Houston)",
+   "sources": [
+    "super_neighborhood #81 (Clear Lake)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Acres Homes",
+   "aliases": [
+    "Acre Homes",
+    "Acres Home"
+   ],
+   "points": 10,
+   "views": {
+    "median_daily": 23.0,
+    "total": 1442
+   },
+   "article": "Acres Homes, Houston",
+   "sources": [
+    "super_neighborhood #6 (Acres Home)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Spring Branch",
+   "aliases": [
+    "Koreatown",
+    "Spring Branch North",
+    "Spring Branch West"
+   ],
+   "points": 10,
+   "views": {
+    "median_daily": 23.0,
+    "total": 1439
+   },
+   "article": "Spring Branch, Houston",
+   "sources": [
+    "super_neighborhood #10 (Spring Branch West)",
+    "super_neighborhood #84 (Spring Branch North)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Energy Corridor",
+   "aliases": [
+    "Energy Corridor District",
+    "Houston Energy Corridor"
+   ],
+   "points": 10,
+   "views": {
+    "median_daily": 22.5,
+    "total": 1363
+   },
+   "article": "Houston Energy Corridor",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Fourth Ward",
+   "aliases": [
+    "4th Ward"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 20.0,
+    "total": 1256
+   },
+   "article": "Fourth Ward, Houston",
+   "sources": [
+    "super_neighborhood #60 (Fourth Ward)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Memorial",
+   "aliases": [
+    "Memorial District"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 19.0,
+    "total": 1228
+   },
+   "article": "Memorial, Houston",
+   "sources": [
+    "super_neighborhood #16 (Memorial)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Chinatown",
+   "aliases": [
+    "Chinatown Houston",
+    "Houston Chinatown",
+    "New Chinatown"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 18.0,
+    "total": 1073
+   },
+   "article": "Chinatown, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Hiram Clarke",
+   "aliases": [
+    "Hiram Clark"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 17.0,
+    "total": 1080
+   },
+   "article": "Hiram Clarke, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Greenway Plaza",
+   "aliases": [
+    "Eight Greenway Plaza",
+    "Eleven Greenway Plaza",
+    "Greenway"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 17.0,
+    "total": 1041
+   },
+   "article": "Greenway Plaza",
+   "sources": [
+    "super_neighborhood #87 (Greenway/Upper Kirby)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Sharpstown",
+   "aliases": [],
+   "points": 30,
+   "views": {
+    "median_daily": 16.0,
+    "total": 1097
+   },
+   "article": "Sharpstown, Houston",
+   "sources": [
+    "super_neighborhood #26 (Sharpstown)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ],
+   "notes": [
+    "set by hand in overrides.json"
+   ]
+  },
+  {
+   "name": "Tanglewood",
+   "aliases": [],
+   "points": 30,
+   "views": {
+    "median_daily": 15.0,
+    "total": 1060
+   },
+   "article": "Tanglewood, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Greenspoint",
+   "aliases": [
+    "Greater Greenspoint",
+    "Greater Greenspoint District"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 15.0,
+    "total": 932
+   },
+   "article": "Greenspoint, Houston",
+   "sources": [
+    "super_neighborhood #2 (Greater Greenspoint)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Harrisburg",
+   "aliases": [
+    "Harrisburg, Harris County",
+    "Harrisburg, Tx"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 14.5,
+    "total": 906
+   },
+   "article": "Harrisburg, Houston",
+   "sources": [
+    "super_neighborhood #65 (Harrisburg/Manchester)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Museum District",
+   "aliases": [
+    "Houston Museum District"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 13.5,
+    "total": 832
+   },
+   "article": "Houston Museum District",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Little Saigon",
+   "aliases": [],
+   "points": 30,
+   "views": {
+    "median_daily": 13.5,
+    "total": 812
+   },
+   "article": "Little Saigon, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ],
+   "notes": [
+    "set by hand in overrides.json"
+   ]
+  },
+  {
+   "name": "Oak Forest",
+   "aliases": [],
+   "points": 30,
+   "views": {
+    "median_daily": 13.0,
+    "total": 779
+   },
+   "article": "Oak Forest, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Meyerland",
+   "aliases": [],
+   "points": 30,
+   "views": {
+    "median_daily": 12.0,
+    "total": 788
+   },
+   "article": "Meyerland, Houston",
+   "sources": [
+    "super_neighborhood #31 (Meyerland)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Midtown",
+   "aliases": [
+    "Midtown Houston"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 12.0,
+    "total": 783
+   },
+   "article": "Midtown, Houston",
+   "sources": [
+    "super_neighborhood #62 (Midtown)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Memorial Park",
+   "aliases": [],
+   "points": 30,
+   "views": {
+    "median_daily": 12.0,
+    "total": 772
+   },
+   "article": "Memorial Park, Houston",
+   "sources": [
+    "super_neighborhood #22 (Washington Avenue Coalition/Memorial Park)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Westchase",
+   "aliases": [
+    "Westchase District",
+    "Westchase Houston"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 12.0,
+    "total": 744
+   },
+   "article": "Westchase, Houston",
+   "sources": [
+    "super_neighborhood #19 (Westchase)",
+    "wikipedia_category"
+   ]
+  },
+  {
+   "name": "Second Ward",
+   "aliases": [
+    "2nd Ward"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 10.0,
+    "total": 657
+   },
+   "article": "Second Ward, Houston",
+   "sources": [
+    "super_neighborhood #63 (Second Ward)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "West Oaks",
+   "aliases": [],
+   "points": 30,
+   "views": {
+    "median_daily": 10.0,
+    "total": 640
+   },
+   "article": "West Oaks, Houston",
+   "sources": [
+    "super_neighborhood #17 (Eldridge/West Oaks)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Sixth Ward",
+   "aliases": [
+    "6th Ward",
+    "Old Sixth Ward Neighborhood"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 9.0,
+    "total": 675
+   },
+   "article": "Sixth Ward, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Mahatma Gandhi District",
+   "aliases": [
+    "Gandhi District",
+    "Hillcroft",
+    "Little India"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 9.0,
+    "total": 561
+   },
+   "article": "Mahatma Gandhi District, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ],
+   "notes": [
+    "set by hand in overrides.json"
+   ]
+  },
+  {
+   "name": "Gulfton",
+   "aliases": [],
+   "points": 30,
+   "views": {
+    "median_daily": 9.0,
+    "total": 530
+   },
+   "article": "Gulfton, Houston",
+   "sources": [
+    "super_neighborhood #27 (Gulfton)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Upper Kirby",
+   "aliases": [
+    "Upper Kirby District"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 8.5,
+    "total": 562
+   },
+   "article": "Upper Kirby",
+   "sources": [
+    "super_neighborhood #87 (Greenway/Upper Kirby)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "East End",
+   "aliases": [],
+   "points": 30,
+   "views": {
+    "median_daily": 8.5,
+    "total": 542
+   },
+   "article": "East End, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Magnolia Park",
+   "aliases": [
+    "Parque Magnolia"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 8.0,
+    "total": 509
+   },
+   "article": "Magnolia Park, Houston",
+   "sources": [
+    "super_neighborhood #82 (Magnolia Park)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "East Downtown",
+   "aliases": [
+    "EaDo",
+    "East Downtown Houston"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 8.0,
+    "total": 494
+   },
+   "article": "East Downtown Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "CityCentre",
+   "aliases": [],
+   "points": 30,
+   "views": {
+    "median_daily": 8.0,
+    "total": 493
+   },
+   "article": "CityCentre",
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Riverside Terrace",
+   "aliases": [
+    "Riverside"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 7.5,
+    "total": 544
+   },
+   "article": "Riverside Terrace, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Memorial City",
+   "aliases": [
+    "Memorial City District"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 7.0,
+    "total": 491
+   },
+   "article": "Memorial City, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Rice Military",
+   "aliases": [],
+   "points": 30,
+   "views": {
+    "median_daily": 7.0,
+    "total": 487
+   },
+   "article": "Rice Military, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "First Ward",
+   "aliases": [
+    "1st Ward"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 7.0,
+    "total": 458
+   },
+   "article": "First Ward, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Neartown",
+   "aliases": [
+    "Neartown Houston"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 7.0,
+    "total": 455
+   },
+   "article": "Neartown Houston",
+   "sources": [
+    "super_neighborhood #24 (Neartown/Montrose)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Cloverland",
+   "aliases": [
+    "Cloverland Houston Texas"
+   ],
+   "points": 30,
+   "views": {
+    "median_daily": 7.0,
+    "total": 447
+   },
+   "article": "Cloverland, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Independence Heights",
+   "aliases": [
+    "Independence Hts."
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 7.0,
+    "total": 431
+   },
+   "article": "Independence Heights, Houston",
+   "sources": [
+    "super_neighborhood #13 (Independence Heights)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Rice Village",
+   "aliases": [
+    "The Village"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 7.0,
+    "total": 407
+   },
+   "article": "Rice Village",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Woodland Heights",
+   "aliases": [
+    "Woodland Hts"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 6.0,
+    "total": 378
+   },
+   "article": "Woodland Heights, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Kashmere Gardens",
+   "aliases": [
+    "Kashmere Gdns"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 6.0,
+    "total": 376
+   },
+   "article": "Kashmere Gardens, Houston",
+   "sources": [
+    "super_neighborhood #52 (Kashmere Gardens)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Broadacres",
+   "aliases": [
+    "Broadacres Historic District"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 6.0,
+    "total": 365
+   },
+   "article": "Broadacres, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Northside",
+   "aliases": [
+    "Northside District"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 6.0,
+    "total": 357
+   },
+   "article": "Northside, Houston",
+   "sources": [
+    "super_neighborhood #45 (Northside/Northline)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Denver Harbor",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 6.0,
+    "total": 356
+   },
+   "article": "Denver Harbor, Houston",
+   "sources": [
+    "super_neighborhood #56 (Denver Harbor/Port Houston)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Courtlandt Place",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 5.0,
+    "total": 423
+   },
+   "article": "Courtlandt Place, Houston",
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Willowbrook",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 5.0,
+    "total": 339
+   },
+   "article": "Willowbrook, Houston",
+   "sources": [
+    "super_neighborhood #1 (Willowbrook)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Garden Oaks",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 5.0,
+    "total": 301
+   },
+   "article": "Garden Oaks, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Westbury",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 5.0,
+    "total": 282
+   },
+   "article": "Westbury, Houston",
+   "sources": [
+    "super_neighborhood #37 (Westbury)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Afton Oaks",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 4.5,
+    "total": 299
+   },
+   "article": "Afton Oaks, Houston",
+   "sources": [
+    "super_neighborhood #23 (Afton Oaks/River Oaks)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Royal Oaks Country Club",
+   "aliases": [
+    "Royal Oaks",
+    "Royal Oaks C.C."
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 4.0,
+    "total": 320
+   },
+   "article": "Royal Oaks Country Club",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Settegast",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 4.0,
+    "total": 299
+   },
+   "article": "Settegast, Houston",
+   "sources": [
+    "super_neighborhood #50 (Settegast)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Braeswood Place",
+   "aliases": [
+    "Braeswood"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 4.0,
+    "total": 283
+   },
+   "article": "Braeswood Place, Houston",
+   "sources": [
+    "super_neighborhood #32 (Braeswood)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Washington Avenue",
+   "aliases": [
+    "Washington Avenue Coalition"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 4.0,
+    "total": 277
+   },
+   "article": "Washington Avenue (Houston, Texas)",
+   "sources": [
+    "super_neighborhood #22 (Washington Avenue Coalition/Memorial Park)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Frenchtown",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 4.0,
+    "total": 246
+   },
+   "article": "Frenchtown, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Almeda",
+   "aliases": [
+    "Almeda Town"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 4.0,
+    "total": 231
+   },
+   "article": "Almeda, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Near Northside",
+   "aliases": [
+    "Near Northside Houston",
+    "Northside Village"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 3.5,
+    "total": 241
+   },
+   "article": "Near Northside, Houston",
+   "sources": [
+    "super_neighborhood #51 (Northside Village)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Shadyside",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 3.0,
+    "total": 245
+   },
+   "article": "Shadyside, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Bordersville",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 3.0,
+    "total": 243
+   },
+   "article": "Bordersville, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Eastwood",
+   "aliases": [
+    "Greater Eastwood"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 3.0,
+    "total": 233
+   },
+   "article": "Eastwood, Houston",
+   "sources": [
+    "super_neighborhood #64 (Greater Eastwood)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Addicks",
+   "aliases": [
+    "Addicks/Park Ten",
+    "Park Ten"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 3.0,
+    "total": 230
+   },
+   "article": "Addicks, Houston",
+   "sources": [
+    "super_neighborhood #9 (Addicks/Park Ten)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Brays Oaks",
+   "aliases": [
+    "Brays Oaks District",
+    "Greater Fondren S.W."
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 3.0,
+    "total": 221
+   },
+   "article": "Brays Oaks, Houston",
+   "sources": [
+    "super_neighborhood #36 (Brays Oaks)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "North Shore",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 3.0,
+    "total": 211
+   },
+   "article": "North Shore, Houston",
+   "sources": [
+    "super_neighborhood #58 (Northshore)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Houston Gardens",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 3.0,
+    "total": 198
+   },
+   "article": "Houston Gardens, Houston",
+   "sources": [
+    "super_neighborhood #48 (Trinity/Houston Gardens)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Hyde Park",
+   "aliases": [
+    "Hyde Park Montrose Houston"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 3.0,
+    "total": 192
+   },
+   "article": "Hyde Park, Montrose, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Fairbanks",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 3.0,
+    "total": 187
+   },
+   "article": "Fairbanks, Houston",
+   "sources": [
+    "super_neighborhood #4 (Fairbanks/Northwest Crossing)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Richmond Strip",
+   "aliases": [
+    "Richmond Avenue Entertainment District",
+    "Richmond Avenue strip",
+    "Richmond strip area"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 3.0,
+    "total": 184
+   },
+   "article": "Richmond Strip",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Mykawa",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 3.0,
+    "total": 165
+   },
+   "article": "Mykawa, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Pecan Park",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 2.5,
+    "total": 183
+   },
+   "article": "Pecan Park, Houston",
+   "sources": [
+    "super_neighborhood #70 (Pecan Park)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Glenbrook Valley",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 206
+   },
+   "article": "Glenbrook Valley, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Boulevard Oaks",
+   "aliases": [
+    "Boulevard Oaks Historic District"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 165
+   },
+   "article": "Boulevard Oaks, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Norhill",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 165
+   },
+   "article": "Norhill, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Lazybrook/Timbergrove",
+   "aliases": [
+    "Lazybrook, Houston, TX",
+    "Timbergrove"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 155
+   },
+   "article": "Lazybrook/Timbergrove, Houston",
+   "sources": [
+    "super_neighborhood #14 (Lazybrook/Timbergrove)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Park Place",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 154
+   },
+   "article": "Park Place, Houston",
+   "sources": [
+    "super_neighborhood #74 (Park Place)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Pleasantville",
+   "aliases": [
+    "Pleasantville Area"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 154
+   },
+   "article": "Pleasantville, Houston",
+   "sources": [
+    "super_neighborhood #57 (Pleasantville Area)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Southampton",
+   "aliases": [
+    "Southampton Place"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 148
+   },
+   "article": "Southampton, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Willowbend",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 148
+   },
+   "article": "Willowbend, Houston",
+   "sources": [
+    "super_neighborhood #38 (Willow Meadows/Willowbend)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Inwood Forest",
+   "aliases": [
+    "Greater Inwood",
+    "Inwood"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 144
+   },
+   "article": "Inwood Forest, Houston",
+   "sources": [
+    "super_neighborhood #5 (Greater Inwood)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "City Park",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 143
+   },
+   "article": "City Park, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Cottage Grove",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 143
+   },
+   "article": "Cottage Grove, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "St. George Place",
+   "aliases": [
+    "Saint George Place",
+    "St. George's Place"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 142
+   },
+   "article": "St. George Place, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Briargrove",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 140
+   },
+   "article": "Briargrove, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Clinton Park",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 139
+   },
+   "article": "Clinton Park, Houston",
+   "sources": [
+    "super_neighborhood #59 (Clinton Park/Tri-Community)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Manchester",
+   "aliases": [
+    "Manchester, Harris County"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 139
+   },
+   "article": "Manchester, Houston",
+   "sources": [
+    "super_neighborhood #65 (Harrisburg/Manchester)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Southbelt/Ellington",
+   "aliases": [
+    "Ellington",
+    "South Belt"
+   ],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 135
+   },
+   "article": "Southbelt/Ellington, Houston",
+   "sources": [
+    "super_neighborhood #80 (South Belt/Ellington)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Lindale Park",
+   "aliases": [],
+   "points": 60,
+   "views": {
+    "median_daily": 2.0,
+    "total": 124
+   },
+   "article": "Lindale Park, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Shenandoah",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 2.0,
+    "total": 118
+   },
+   "article": "Shenandoah, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "West End",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 2.0,
+    "total": 117
+   },
+   "article": "West End (Houston)",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Link Valley",
+   "aliases": [
+    "Death Valley",
+    "Stella Link Valley"
+   ],
+   "points": 85,
+   "views": {
+    "median_daily": 2.0,
+    "total": 116
+   },
+   "article": "Link Valley, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Brentwood",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.5,
+    "total": 109
+   },
+   "article": "Brentwood, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Sagemont",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.5,
+    "total": 107
+   },
+   "article": "Sagemont, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Yellowstone",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 120
+   },
+   "article": "Yellowstone, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Briarmeadow",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 108
+   },
+   "article": "Briarmeadow, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Lower Westheimer",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 101
+   },
+   "article": "Lower Westheimer, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Near Northwest",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 101
+   },
+   "article": "Near Northwest, Texas",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "International District",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 98
+   },
+   "article": "International District (Greater Houston)",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Maplewood",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 97
+   },
+   "article": "Maplewood, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Westmoreland",
+   "aliases": [
+    "Westmoreland Historic District (Houston, Texas)"
+   ],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 97
+   },
+   "article": "Westmoreland, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Westwood",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 96
+   },
+   "article": "Westwood (subdivision), Houston",
+   "sources": [
+    "super_neighborhood #29 (Westwood)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ],
+   "notes": [
+    "set by hand in overrides.json"
+   ]
+  },
+  {
+   "name": "Braeburn",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 95
+   },
+   "article": "Braeburn, Houston",
+   "sources": [
+    "super_neighborhood #30 (Braeburn)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "University Oaks",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 94
+   },
+   "article": "University Oaks, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Highland Village",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 93
+   },
+   "article": "Highland Village, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Idylwood",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 93
+   },
+   "article": "Idylwood, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Corinthian Pointe",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 90
+   },
+   "article": "Corinthian Pointe, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Genoa",
+   "aliases": [
+    "Genoa Township, Houston, TX"
+   ],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 90
+   },
+   "article": "Genoa, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Village at Glen Iris",
+   "aliases": [
+    "Glen Iris",
+    "Village of Glen Iris"
+   ],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 88
+   },
+   "article": "Village at Glen Iris, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "East Houston",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 87
+   },
+   "article": "East Houston",
+   "sources": [
+    "super_neighborhood #49 (East Houston)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Old Braeswood",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 86
+   },
+   "article": "Old Braeswood, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Scenic Woods",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 86
+   },
+   "article": "Scenic Woods, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Windsor Village",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 86
+   },
+   "article": "Windsor Village, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Southgate",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 84
+   },
+   "article": "Southgate, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Sunset Heights",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 80
+   },
+   "article": "Sunset Heights, Houston",
+   "sources": [
+    "wikipedia_category"
+   ]
+  },
+  {
+   "name": "Willow Meadows",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 80
+   },
+   "article": "Willow Meadows, Houston",
+   "sources": [
+    "super_neighborhood #38 (Willow Meadows/Willowbend)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Lakes of Parkway",
+   "aliases": [
+    "Lakes of Pkwy"
+   ],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 78
+   },
+   "article": "Lakes of Parkway, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Blue Ridge",
+   "aliases": [
+    "Blue Ridge, Fort Bend County"
+   ],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 74
+   },
+   "article": "Blue Ridge, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Brooke Smith",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 72
+   },
+   "article": "Brooke Smith, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Northline",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 72
+   },
+   "article": "Northline, Houston",
+   "sources": [
+    "super_neighborhood #45 (Northside/Northline)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Walnut Bend",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 72
+   },
+   "article": "Walnut Bend, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Forum Park",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 67
+   },
+   "article": "Forum Park, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Morningside Place",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 67
+   },
+   "article": "Morningside Place, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Crestwood/Glen Cove",
+   "aliases": [
+    "Crestwood",
+    "Glen Cove"
+   ],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 65
+   },
+   "article": "Crestwood/Glen Cove, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Moonshine Hill",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 65
+   },
+   "article": "Moonshine Hill, Texas",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Briargrove Park",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 64
+   },
+   "article": "Briargrove Park, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Robindell",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 64
+   },
+   "article": "Robindell, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Sunset Terrace/Montclair",
+   "aliases": [
+    "Montclair",
+    "Montclair Place",
+    "Montclair/Sunset Terrace",
+    "Sunset Terr",
+    "Sunset Terrace",
+    "Sunset Terrace/Montclair Place"
+   ],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 64
+   },
+   "article": "Sunset Terrace/Montclair, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Port Houston",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 60
+   },
+   "article": "Port Houston",
+   "sources": [
+    "super_neighborhood #56 (Denver Harbor/Port Houston)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Avenida Houston",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 56
+   },
+   "article": "Avenida Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Stablewood",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 54
+   },
+   "article": "Stablewood, Houston",
+   "sources": [
+    "wikipedia_category"
+   ]
+  },
+  {
+   "name": "Bay Glen",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 52
+   },
+   "article": "Bay Glen, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Washington Terrace",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 52
+   },
+   "article": "Washington Terrace, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Garden Villas",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 48
+   },
+   "article": "Garden Villas, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Greenfield Village",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 48
+   },
+   "article": "Greenfield Village (Houston)",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Central City",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 47
+   },
+   "article": "Central City, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Pine Valley",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 1.0,
+    "total": 45
+   },
+   "article": "Pine Valley, Houston",
+   "sources": [
+    "super_neighborhood #69 (Gulfgate Riverview/Pine Valley)",
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Pierce Junction",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 0.5,
+    "total": 57
+   },
+   "article": "Pierce Junction, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Timbergrove Manor",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 0.5,
+    "total": 51
+   },
+   "article": "Timbergrove Manor, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Bay Forest",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 0.5,
+    "total": 38
+   },
+   "article": "Bay Forest, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Knollwood Village",
+   "aliases": [
+    "Knollwood"
+   ],
+   "points": 85,
+   "views": {
+    "median_daily": 0.0,
+    "total": 68
+   },
+   "article": "Knollwood Village, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Parkway Villages",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 0.0,
+    "total": 63
+   },
+   "article": "Parkway Villages, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Briarhills",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 0.0,
+    "total": 59
+   },
+   "article": "Briarhills, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Somerset Green",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 0.0,
+    "total": 44
+   },
+   "article": "Somerset Green, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Magnolia Grove",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 0.0,
+    "total": 43
+   },
+   "article": "Magnolia Grove, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Glenshire",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 0.0,
+    "total": 40
+   },
+   "article": "Glenshire, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Larchmont",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 0.0,
+    "total": 40
+   },
+   "article": "Larchmont, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Willowood",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 0.0,
+    "total": 39
+   },
+   "article": "Willowood, Texas",
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Jeanetta",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 0.0,
+    "total": 34
+   },
+   "article": "Jeanetta, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Bay Knoll",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 0.0,
+    "total": 31
+   },
+   "article": "Bay Knoll, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Memorial Bend",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 0.0,
+    "total": 31
+   },
+   "article": "Memorial Bend, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Southcrest",
+   "aliases": [],
+   "points": 85,
+   "views": {
+    "median_daily": 0.0,
+    "total": 31
+   },
+   "article": "Southcrest, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Maplewood South–North",
+   "aliases": [
+    "Maplewood North",
+    "Maplewood South"
+   ],
+   "points": 85,
+   "views": {
+    "median_daily": 0.0,
+    "total": 29
+   },
+   "article": "Maplewood South–North, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Willowick Place",
+   "aliases": [
+    "Willowick Place at River Oaks"
+   ],
+   "points": 85,
+   "views": {
+    "median_daily": 0.0,
+    "total": 15
+   },
+   "article": "Willowick Place, Houston",
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Allendale",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #75 (Meadowbrook/Allendale)"
+   ]
+  },
+  {
+   "name": "Astrodome",
+   "aliases": [
+    "Astrodome Area"
+   ],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #34 (Astrodome Area)"
+   ],
+   "notes": [
+    "set by hand in overrides.json"
+   ]
+  },
+  {
+   "name": "Audubon Place",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Avondale East",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Barrett Station",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Bear Creek 1 & 2",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Bellfort",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #73 (Golfcrest/Bellfort/Reveille)"
+   ]
+  },
+  {
+   "name": "Briar Forest",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #18 (Briar Forest)"
+   ]
+  },
+  {
+   "name": "Brookline",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Camden Park",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Camino South",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Candlelight Estates",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Candlelight Forest West",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Candlelight Place",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Carverdale",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #3 (Carverdale)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Central Northwest",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #12 (Central Northwest)"
+   ]
+  },
+  {
+   "name": "Central Southwest",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #40 (Central Southwest)"
+   ]
+  },
+  {
+   "name": "Chasewood",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Cherryhurst",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Chevy Chase",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Cole Creek Manor",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Crestmont Park",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #76 (South Acres/Crestmont Park)"
+   ]
+  },
+  {
+   "name": "East Little York",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #47 (East Little York/Homestead)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Eastex",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Edgebrook",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #79 (Edgebrook)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "El Dorado",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #53 (El Dorado/Oates Prairie)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Eldridge",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #17 (Eldridge/West Oaks)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Fondren Gardens",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #39 (Fondren Gardens)"
+   ]
+  },
+  {
+   "name": "Fondren Southwest",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ],
+   "notes": [
+    "link goes to 'Brays Oaks, Houston', not its own article"
+   ]
+  },
+  {
+   "name": "Forest West",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Forrest Lake",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Fort Bend/Houston",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #41 (Fort Bend/Houston)"
+   ]
+  },
+  {
+   "name": "Foster Place",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Freedmen's Town",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "manual"
+   ]
+  },
+  {
+   "name": "Frostwood",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Gaywood",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Golfcrest",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #73 (Golfcrest/Bellfort/Reveille)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Greenwood",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Gulfgate Riverview",
+   "aliases": [
+    "Gulfgate"
+   ],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #69 (Gulfgate Riverview/Pine Valley)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Gulfway Terrace",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Heather Glen",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Herschellwood",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Hidden Valley",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #7 (Hidden Valley)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Hillwood",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Hobby",
+   "aliases": [
+    "Greater Hobby Area"
+   ],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #78 (Greater Hobby Area)"
+   ],
+   "notes": [
+    "set by hand in overrides.json"
+   ]
+  },
+  {
+   "name": "Homestead",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #47 (East Little York/Homestead)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Hunters Glen",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Hunters Point",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Hunterwood",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #54 (Hunterwood)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "IAH Airport",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #42 (IAH Airport)"
+   ],
+   "notes": [
+    "set by hand in overrides.json"
+   ]
+  },
+  {
+   "name": "Ingrando Park",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Jensen",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #46 (Jensen)",
+    "wikipedia_list"
+   ],
+   "notes": [
+    "set by hand in overrides.json"
+   ]
+  },
+  {
+   "name": "Kleinbrook",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Lake Houston",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #44 (Lake Houston)",
+    "wikipedia_list"
+   ],
+   "notes": [
+    "set by hand in overrides.json"
+   ]
+  },
+  {
+   "name": "Lakewood",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Langwood",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #11 (Langwood)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Lawndale",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #88 (Lawndale/Wayside)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Lincoln Greens",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Linkwood",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "MacGregor",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #83 (MacGregor)"
+   ]
+  },
+  {
+   "name": "Marilyn Estates",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ],
+   "notes": [
+    "link goes to 'List of neighborhoods in Houston', not its own article"
+   ]
+  },
+  {
+   "name": "Meadowbrook",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #75 (Meadowbrook/Allendale)"
+   ]
+  },
+  {
+   "name": "Meadowcreek Village",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_category",
+    "wikipedia_list"
+   ],
+   "notes": [
+    "link goes to 'List of neighborhoods in Houston', not its own article"
+   ]
+  },
+  {
+   "name": "Mid-West",
+   "aliases": [
+    "Woodlake"
+   ],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #20 (Mid-West)"
+   ]
+  },
+  {
+   "name": "Minnetex",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #77 (Minnetex)"
+   ]
+  },
+  {
+   "name": "Museum Park",
+   "aliases": [
+    "Binz"
+   ],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #66 (Museum Park)",
+    "wikipedia_list"
+   ],
+   "notes": [
+    "set by hand in overrides.json"
+   ]
+  },
+  {
+   "name": "North Central",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "North Lindale",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Northcliffe",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Northcliffe Manor",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Northfield",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Northwest Crossing",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #4 (Fairbanks/Northwest Crossing)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Nottingham Forest",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Nottingham West",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Oak Brook",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Oak Estates",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Oak Manor–University Woods",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Oates Prairie",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #53 (El Dorado/Oates Prairie)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "OST/South Union",
+   "aliases": [
+    "Greater OST",
+    "Greater OST/South Union",
+    "OST",
+    "South Union"
+   ],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #68 (Greater OST/South Union)",
+    "wikipedia_list"
+   ],
+   "notes": [
+    "set by hand in overrides.json"
+   ]
+  },
+  {
+   "name": "Overbrook",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ],
+   "notes": [
+    "set by hand in overrides.json"
+   ]
+  },
+  {
+   "name": "Paradise Valley",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Pinemont",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Ponderosa Forest",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Prestonwood Forest",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Recreation Acres",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Reveille",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #73 (Golfcrest/Bellfort/Reveille)"
+   ]
+  },
+  {
+   "name": "Ridgegate",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Ridgemont",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Rivercrest Estates",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Shady Acres",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Shepherd Park Plaza",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Sherwood Forest",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Sherwood Oaks",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "South Acres",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #76 (South Acres/Crestmont Park)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "South Bank",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "South Main",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #35 (South Main)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Spring Branch Central",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #85 (Spring Branch Central)"
+   ]
+  },
+  {
+   "name": "Spring Branch East",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #86 (Spring Branch East)"
+   ]
+  },
+  {
+   "name": "Spring Lakes",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Sugar Valley",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Tanglewilde",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Townhouse Manor",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Tri-Community",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #59 (Clinton Park/Tri-Community)"
+   ]
+  },
+  {
+   "name": "Trinity",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #48 (Trinity/Houston Gardens)"
+   ]
+  },
+  {
+   "name": "University Place",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #28 (University Place)"
+   ]
+  },
+  {
+   "name": "Wayside",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #88 (Lawndale/Wayside)",
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "West Eleventh Place",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Westbranch",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "super_neighborhood #8 (Westbranch)"
+   ]
+  },
+  {
+   "name": "Westmoreland Farms",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Windemere",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Woodland Trails",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Woodshire",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Woodside",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Wrenwood",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Yorkshire",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  },
+  {
+   "name": "Yorkwood",
+   "aliases": [],
+   "points": 100,
+   "views": null,
+   "article": null,
+   "sources": [
+    "wikipedia_list"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "name": "Aldine",
+   "source": "wikipedia_list",
+   "reason": "unincorporated area, outside Houston city limits"
+  },
+  {
+   "name": "Atascocita",
+   "source": "wikipedia_list",
+   "reason": "unincorporated area, outside Houston city limits"
+  },
+  {
+   "name": "Camp Logan",
+   "source": "wikipedia_list",
+   "reason": "former WWI army camp, not a neighborhood"
+  },
+  {
+   "name": "Camp Logan",
+   "source": "wikipedia_category",
+   "reason": "former WWI army camp, not a neighborhood"
+  },
+  {
+   "name": "Champion Forest",
+   "source": "wikipedia_list",
+   "reason": "unincorporated area, outside Houston city limits"
+  },
+  {
+   "name": "Copperfield",
+   "source": "wikipedia_list",
+   "reason": "unincorporated area, outside Houston city limits"
+  },
+  {
+   "name": "Five Corners District",
+   "source": "wikipedia_category",
+   "reason": "management district; its neighborhoods are listed separately"
+  },
+  {
+   "name": "Houston Arrow",
+   "source": "wikipedia_category",
+   "reason": "a socioeconomic pattern, not a place"
+  },
+  {
+   "name": "Humble",
+   "source": "wikipedia_list",
+   "reason": "separate city"
+  },
+  {
+   "name": "List of neighborhoods in Houston",
+   "source": "wikipedia_category",
+   "reason": "overview article"
+  },
+  {
+   "name": "Missouri City",
+   "source": "wikipedia_list",
+   "reason": "separate city"
+  },
+  {
+   "name": "Montrose District",
+   "source": "wikipedia_category",
+   "reason": "management district; same place as Montrose"
+  },
+  {
+   "name": "Southeast Houston",
+   "source": "wikipedia_category",
+   "reason": "compass region, too vague"
+  },
+  {
+   "name": "Southwest",
+   "source": "wikipedia_list",
+   "reason": "compass region, too vague"
+  },
+  {
+   "name": "Southwest Houston",
+   "source": "wikipedia_category",
+   "reason": "compass region, too vague"
+  },
+  {
+   "name": "Southwest Management District",
+   "source": "wikipedia_category",
+   "reason": "management district; Sharpstown is listed separately"
+  },
+  {
+   "name": "Wards of Houston",
+   "source": "wikipedia_category",
+   "reason": "overview article"
+  }
+ ]
+}
