@@ -95,15 +95,34 @@ body {
 .reveal-deep { font-size: 15px; line-height: 1.6; }
 .reveal-deep b { color: var(--gold); }
 
-.result-mode { color: var(--muted); font-weight: 700; }
 .result-score { font-size: 64px; font-weight: 900; color: var(--orange); font-variant-numeric: tabular-nums; }
 .result-rank { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
 .result-grid { font-size: 30px; letter-spacing: 4px; margin: 8px 0 16px; }
 .result-list { padding-left: 20px; line-height: 1.5; }
 .result-list li { margin-bottom: 8px; }
-.result-list .q { color: var(--muted); font-size: 14px; }
 .result-list .pts { color: var(--orange-2); font-weight: 800; }
 .toast { color: var(--gold); font-weight: 700; }
+
+.kicker { margin: 0 0 4px; color: var(--orange-2); font-weight: 900; letter-spacing: 2px; text-transform: uppercase; font-size: 14px; }
+.collection { color: var(--gold); font-weight: 700; }
+.fine { font-size: 13px; }
+.note { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,0.08); line-height: 1.4; }
+.note.ask { border-left: 4px solid var(--gold); }
+.note.warn { border-left: 4px solid var(--red); }
+.note b { color: var(--gold); }
+#note-actions { margin: 10px 0 0; }
+.reveal-answer b { color: var(--white); }
+.reveal-stat { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+.reveal.tier-0 { border-left-color: #555; }
+.reveal.tier-85 { border-left-color: var(--orange-2); }
+.reveal.tier-100 { border-left-color: var(--gold); }
+.facts dt { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.facts dd { margin: 2px 0 0; font-weight: 700; }
+.full-list h4 { margin: 16px 0 6px; color: var(--orange-2); }
+.full-list small { color: var(--muted); font-weight: 400; }
+.full-list ul { list-style: none; padding: 0; margin: 0; columns: 2; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.full-list li.got { color: var(--gold); font-weight: 700; }
+.full-list li.got::before { content: "✓ "; }
 
 .foot { margin-top: 32px; font-size: 12px; color: var(--muted); text-align: center; }
 

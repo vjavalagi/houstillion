@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Houstillion</title>
-  <meta name="description" content="A daily Houston trivia game. Seven prompts, 25 seconds each. The rarer your answer, the deeper you go." />
+  <meta name="description" content="Name a Houston neighborhood. Five answers, no repeats. The more obscure, the deeper you go." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -19,27 +19,34 @@
 
     <!-- Start -->
     <section id="screen-start" class="screen">
-      <p class="tagline">Seven Houston prompts. 25 seconds each.<br />Obvious answers keep you shallow. <strong>Rare ones take you deep.</strong></p>
+      <p class="kicker">Neighborhood Dive</p>
+      <p class="tagline">Name a Houston neighborhood. Five answers, no repeats.<br />The obvious ones keep you shallow. <strong>The obscure ones take you deep.</strong></p>
+      <p class="collection" id="collection">Loading the list…</p>
       <div class="actions">
-        <button class="btn primary" id="btn-daily">Play today's dive</button>
-        <button class="btn" id="btn-unlimited">Unlimited</button>
+        <button class="btn primary" id="btn-start">Start diving</button>
       </div>
-      <label class="toggle"><input type="checkbox" id="opt-timer" checked /> Timer on</label>
+      <label class="toggle"><input type="checkbox" id="opt-timer" checked /> 25-second timer</label>
 
       <details class="how">
         <summary>How scoring works</summary>
         <ul class="tier-list" id="tier-legend"></ul>
-        <p>One answer per prompt. Typos are forgiven, and last names work for people. An answer not on the list sinks to Dry Land.</p>
+        <p>Answers are ranked by how often people look them up on Wikipedia. Fewer lookups, more feet. Nicknames like "EaDo" or "the Galleria" count, and small typos get a "did you mean?".</p>
+        <p class="fine" id="rarity-note"></p>
       </details>
     </section>
 
     <!-- Play -->
     <section id="screen-play" class="screen" hidden>
       <div class="progress" id="progress"></div>
-      <h2 class="prompt" id="prompt"></h2>
+      <h2 class="prompt">Name a Houston neighborhood</h2>
       <div class="timer" id="timer"><div class="timer-fill" id="timer-fill"></div></div>
       <form id="answer-form" autocomplete="off">
-        <input id="answer" type="text" placeholder="Your answer…" autocapitalize="words" spellcheck="false" />
+        <input id="answer" type="text" placeholder="Your answer…" autocapitalize="words" spellcheck="false" enterkeyhint="go" />
+        <div class="note" id="note" role="status" hidden></div>
+        <div class="actions" id="note-actions" hidden>
+          <button class="btn primary" type="button" id="btn-yes">Yes</button>
+          <button class="btn" type="button" id="btn-no">No</button>
+        </div>
         <div class="actions">
           <button class="btn primary" type="submit">Submit</button>
           <button class="btn ghost" type="button" id="btn-pass">Pass</button>
@@ -49,31 +56,37 @@
       <div class="reveal" id="reveal" hidden>
         <div class="reveal-tier" id="reveal-tier"></div>
         <div class="reveal-answer" id="reveal-answer"></div>
-        <div class="reveal-deep" id="reveal-deep"></div>
+        <div class="reveal-stat" id="reveal-stat"></div>
         <button class="btn primary" id="btn-next">Next</button>
       </div>
     </section>
 
     <!-- Results -->
     <section id="screen-results" class="screen" hidden>
-      <div class="result-mode" id="result-mode"></div>
       <div class="result-score"><span id="result-ft">0</span> ft</div>
       <div class="result-rank" id="result-rank"></div>
       <div class="result-grid" id="result-grid"></div>
       <ol class="result-list" id="result-list"></ol>
+      <p class="collection" id="result-collection"></p>
+      <dl class="facts">
+        <dt>Most people say</dt><dd id="result-popular"></dd>
+        <dt>Deep cuts you could have said</dt><dd id="result-deep"></dd>
+      </dl>
       <div class="actions">
-        <button class="btn primary" id="btn-share">Share</button>
-        <button class="btn" id="btn-again">Play unlimited</button>
+        <button class="btn primary" id="btn-again">Dive again</button>
+        <button class="btn" id="btn-share">Share</button>
         <button class="btn ghost" id="btn-home">Home</button>
       </div>
       <p class="toast" id="toast" hidden>Copied to clipboard</p>
+      <details class="how">
+        <summary>The full list (spoilers)</summary>
+        <div class="full-list" id="full-list"></div>
+      </details>
     </section>
 
-    <footer class="foot">Independent fan project. Not affiliated with Krillion, the Houston Astros or MLB.</footer>
+    <footer class="foot">Independent fan project. Not affiliated with Krillion, the Houston Astros or MLB. Rarity from Wikipedia page views.</footer>
   </main>
 
-  <script src="js/prompts.js"></script>
-  <script src="js/match.js"></script>
-  <script src="js/game.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

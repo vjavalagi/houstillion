@@ -1,12 +1,12 @@
 # Houston neighborhoods: answer set review
 
-277 answers. Built 2026-12-21.
+276 answers. Built 2026-12-21.
 
 **Rule:** A named neighborhood inside Houston city limits. Separate cities, unincorporated areas, management districts and compass regions are excluded.
 
-**Rarity:** Median daily English Wikipedia page views (users only), 2026-10-22 to 2026-12-20. Places with their own article are ranked: top 10% = 10, next 20% = 30, next 30% = 60, rest = 85. Places with no article = 100.
+**Rarity:** Median daily English Wikipedia page views (users only), 2026-10-22 to 2026-12-20. Places with their own article are ranked: top 8% = 10, next 12% = 30, next 30% = 60, next 35% = 85, bottom 15% = 100. Places with no article = 85. A few points are set by hand (see notes).
 
-## 10 points (16)
+## 10 points (12)
 
 | Name | Views/day (median) | Views (60d) | Also accepts | Sources |
 |---|---|---|---|---|
@@ -22,16 +22,16 @@
 | Uptown | 32.0 | 1980 | Galleria, Galleria Area, Greater Uptown, The Galleria, Uptown District, Uptown Houston, Uptown Houston District | SN, list |
 | Montrose | 31.0 | 1973 |  | SN, category, list |
 | Sunnyside | 24.5 | 1504 | Sunnyside, Harris County | SN, category, list |
+
+## 30 points (20)
+
+| Name | Views/day (median) | Views (60d) | Also accepts | Sources |
+|---|---|---|---|---|
 | Clear Lake City | 24.0 | 1541 | Clear Lake | SN, category, list |
 | Acres Homes | 23.0 | 1442 | Acre Homes, Acres Home | SN, category, list |
 | Spring Branch | 23.0 | 1439 | Koreatown, Spring Branch North, Spring Branch West | SN, SN, category, list |
 | Energy Corridor | 22.5 | 1363 | Energy Corridor District, Houston Energy Corridor | category, list |
-
-## 30 points (32)
-
-| Name | Views/day (median) | Views (60d) | Also accepts | Sources |
-|---|---|---|---|---|
-| Fourth Ward | 20.0 | 1256 | 4th Ward | SN, category, list |
+| Fourth Ward | 20.0 | 1256 | 4th Ward, Freedman's Town, Freedmen's Town | SN, category, list |
 | Memorial | 19.0 | 1228 | Memorial District | SN, category, list |
 | Chinatown | 18.0 | 1073 | Chinatown Houston, Houston Chinatown, New Chinatown | category, list |
 | Hiram Clarke | 17.0 | 1080 | Hiram Clark | category, list |
@@ -46,7 +46,12 @@
 | Meyerland | 12.0 | 788 |  | SN, category, list |
 | Midtown | 12.0 | 783 | Midtown Houston | SN, category, list |
 | Memorial Park | 12.0 | 772 |  | SN, category, list |
-| Westchase | 12.0 | 744 | Westchase District, Westchase Houston | SN, category |
+| Westchase | 12.0 | 744 | Westchase district, Westchase Houston | SN, category |
+
+## 60 points (48)
+
+| Name | Views/day (median) | Views (60d) | Also accepts | Sources |
+|---|---|---|---|---|
 | Second Ward | 10.0 | 657 | 2nd Ward | SN, category, list |
 | West Oaks | 10.0 | 640 |  | SN, category, list |
 | Sixth Ward | 9.0 | 675 | 6th Ward, Old Sixth Ward Neighborhood | category, list |
@@ -63,11 +68,6 @@
 | First Ward | 7.0 | 458 | 1st Ward | category, list |
 | Neartown | 7.0 | 455 | Neartown Houston | SN, category, list |
 | Cloverland | 7.0 | 447 | Cloverland Houston Texas | category, list |
-
-## 60 points (48)
-
-| Name | Views/day (median) | Views (60d) | Also accepts | Sources |
-|---|---|---|---|---|
 | Independence Heights | 7.0 | 431 | Independence Hts. | SN, category, list |
 | Rice Village | 7.0 | 407 | The Village | category, list |
 | Woodland Heights | 6.0 | 378 | Woodland Hts | category, list |
@@ -100,6 +100,11 @@
 | Mykawa | 3.0 | 165 |  | category, list |
 | Pecan Park | 2.5 | 183 |  | SN, category, list |
 | Glenbrook Valley | 2.0 | 206 |  | category, list |
+
+## 85 points (171)
+
+| Name | Views/day (median) | Views (60d) | Also accepts | Sources |
+|---|---|---|---|---|
 | Boulevard Oaks | 2.0 | 165 | Boulevard Oaks Historic District | category, list |
 | Norhill | 2.0 | 165 |  | category, list |
 | Lazybrook/Timbergrove | 2.0 | 155 | Lazybrook, Houston, TX, Timbergrove | SN, category, list |
@@ -116,11 +121,6 @@
 | Manchester | 2.0 | 139 | Manchester, Harris County | SN, category, list |
 | Southbelt/Ellington | 2.0 | 135 | Ellington, South Belt | SN, category, list |
 | Lindale Park | 2.0 | 124 |  | category, list |
-
-## 85 points (65)
-
-| Name | Views/day (median) | Views (60d) | Also accepts | Sources |
-|---|---|---|---|---|
 | Shenandoah | 2.0 | 118 |  | category, list |
 | West End | 2.0 | 117 |  | category, list |
 | Link Valley | 2.0 | 116 | Death Valley, Stella Link Valley | category, list |
@@ -139,7 +139,7 @@
 | Highland Village | 1.0 | 93 |  | category, list |
 | Idylwood | 1.0 | 93 |  | category, list |
 | Corinthian Pointe | 1.0 | 90 |  | category, list |
-| Genoa | 1.0 | 90 | Genoa Township, Houston, TX | category, list |
+| Genoa | 1.0 | 90 | Genoa Township, TX | category, list |
 | Village at Glen Iris | 1.0 | 88 | Glen Iris, Village of Glen Iris | category, list |
 | East Houston | 1.0 | 87 |  | SN, category, list |
 | Old Braeswood | 1.0 | 86 |  | category, list |
@@ -161,36 +161,6 @@
 | Robindell | 1.0 | 64 |  | category, list |
 | Sunset Terrace/Montclair | 1.0 | 64 | Montclair, Montclair Place, Montclair/Sunset Terrace, Sunset Terr, Sunset Terrace, Sunset Terrace/Montclair Place | category, list |
 | Port Houston | 1.0 | 60 |  | SN, category, list |
-| Avenida Houston | 1.0 | 56 |  | category, list |
-| Stablewood | 1.0 | 54 |  | category |
-| Bay Glen | 1.0 | 52 |  | category, list |
-| Washington Terrace | 1.0 | 52 |  | category, list |
-| Garden Villas | 1.0 | 48 |  | category, list |
-| Greenfield Village | 1.0 | 48 |  | category, list |
-| Central City | 1.0 | 47 |  | category, list |
-| Pine Valley | 1.0 | 45 |  | SN, category, list |
-| Pierce Junction | 0.5 | 57 |  | category, list |
-| Timbergrove Manor | 0.5 | 51 |  | category, list |
-| Bay Forest | 0.5 | 38 |  | category, list |
-| Knollwood Village | 0.0 | 68 | Knollwood | category, list |
-| Parkway Villages | 0.0 | 63 |  | category, list |
-| Briarhills | 0.0 | 59 |  | category, list |
-| Somerset Green | 0.0 | 44 |  | category, list |
-| Magnolia Grove | 0.0 | 43 |  | category, list |
-| Glenshire | 0.0 | 40 |  | category, list |
-| Larchmont | 0.0 | 40 |  | category, list |
-| Willowood | 0.0 | 39 |  | list |
-| Jeanetta | 0.0 | 34 |  | category, list |
-| Bay Knoll | 0.0 | 31 |  | category, list |
-| Memorial Bend | 0.0 | 31 |  | category, list |
-| Southcrest | 0.0 | 31 |  | category, list |
-| Maplewood South–North | 0.0 | 29 | Maplewood North, Maplewood South | category, list |
-| Willowick Place | 0.0 | 15 | Willowick Place at River Oaks | category, list |
-
-## 100 points (116)
-
-| Name | Views/day (median) | Views (60d) | Also accepts | Sources |
-|---|---|---|---|---|
 | Allendale | — | — |  | SN |
 | Astrodome | — | — | Astrodome Area | SN |
 | Audubon Place | — | — |  | list |
@@ -224,7 +194,6 @@
 | Forrest Lake | — | — |  | list |
 | Fort Bend/Houston | — | — |  | SN |
 | Foster Place | — | — |  | list |
-| Freedmen's Town | — | — |  | manual |
 | Frostwood | — | — |  | list |
 | Gaywood | — | — |  | list |
 | Golfcrest | — | — |  | SN, list |
@@ -307,6 +276,36 @@
 | Wrenwood | — | — |  | list |
 | Yorkshire | — | — |  | list |
 | Yorkwood | — | — |  | list |
+
+## 100 points (25)
+
+| Name | Views/day (median) | Views (60d) | Also accepts | Sources |
+|---|---|---|---|---|
+| Avenida Houston | 1.0 | 56 |  | category, list |
+| Stablewood | 1.0 | 54 |  | category |
+| Bay Glen | 1.0 | 52 |  | category, list |
+| Washington Terrace | 1.0 | 52 |  | category, list |
+| Garden Villas | 1.0 | 48 |  | category, list |
+| Greenfield Village | 1.0 | 48 |  | category, list |
+| Central City | 1.0 | 47 |  | category, list |
+| Pine Valley | 1.0 | 45 |  | SN, category, list |
+| Pierce Junction | 0.5 | 57 |  | category, list |
+| Timbergrove Manor | 0.5 | 51 |  | category, list |
+| Bay Forest | 0.5 | 38 |  | category, list |
+| Knollwood Village | 0.0 | 68 | Knollwood | category, list |
+| Parkway Villages | 0.0 | 63 |  | category, list |
+| Briarhills | 0.0 | 59 |  | category, list |
+| Somerset Green | 0.0 | 44 |  | category, list |
+| Magnolia Grove | 0.0 | 43 |  | category, list |
+| Glenshire | 0.0 | 40 |  | category, list |
+| Larchmont | 0.0 | 40 |  | category, list |
+| Willowood | 0.0 | 39 |  | list |
+| Jeanetta | 0.0 | 34 |  | category, list |
+| Bay Knoll | 0.0 | 31 |  | category, list |
+| Memorial Bend | 0.0 | 31 |  | category, list |
+| Southcrest | 0.0 | 31 |  | category, list |
+| Maplewood South–North | 0.0 | 29 | Maplewood North, Maplewood South | category, list |
+| Willowick Place | 0.0 | 15 | Willowick Place at River Oaks | category, list |
 
 ## Excluded
 

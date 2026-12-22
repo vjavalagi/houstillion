@@ -2,7 +2,7 @@
  "prompt": "Name a Houston neighborhood",
  "built": "2026-12-21",
  "rule": "A named neighborhood inside Houston city limits. Separate cities, unincorporated areas, management districts and compass regions are excluded.",
- "rarity": "Median daily English Wikipedia page views (users only), 2026-10-22 to 2026-12-20. Places with their own article are ranked: top 10% = 10, next 20% = 30, next 30% = 60, rest = 85. Places with no article = 100.",
+ "rarity": "Median daily English Wikipedia page views (users only), 2026-10-22 to 2026-12-20. Places with their own article are ranked: top 8% = 10, next 12% = 30, next 30% = 60, next 35% = 85, bottom 15% = 100. Places with no article = 85. A few points are set by hand (see notes).",
  "sources": {
   "wikipedia_page": "List of neighborhoods in Houston (revision 1390327435)",
   "categories": [
@@ -10,7 +10,7 @@
    "Category:Gated communities in Houston"
   ]
  },
- "count": 277,
+ "count": 276,
  "answers": [
   {
    "name": "Medical Center",
@@ -226,7 +226,7 @@
    "aliases": [
     "Clear Lake"
    ],
-   "points": 10,
+   "points": 30,
    "views": {
     "median_daily": 24.0,
     "total": 1541
@@ -244,7 +244,7 @@
     "Acre Homes",
     "Acres Home"
    ],
-   "points": 10,
+   "points": 30,
    "views": {
     "median_daily": 23.0,
     "total": 1442
@@ -263,7 +263,7 @@
     "Spring Branch North",
     "Spring Branch West"
    ],
-   "points": 10,
+   "points": 30,
    "views": {
     "median_daily": 23.0,
     "total": 1439
@@ -282,7 +282,7 @@
     "Energy Corridor District",
     "Houston Energy Corridor"
    ],
-   "points": 10,
+   "points": 30,
    "views": {
     "median_daily": 22.5,
     "total": 1363
@@ -296,7 +296,9 @@
   {
    "name": "Fourth Ward",
    "aliases": [
-    "4th Ward"
+    "4th Ward",
+    "Freedman's Town",
+    "Freedmen's Town"
    ],
    "points": 30,
    "views": {
@@ -544,7 +546,7 @@
   {
    "name": "Westchase",
    "aliases": [
-    "Westchase District",
+    "Westchase district",
     "Westchase Houston"
    ],
    "points": 30,
@@ -563,7 +565,7 @@
    "aliases": [
     "2nd Ward"
    ],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 10.0,
     "total": 657
@@ -578,7 +580,7 @@
   {
    "name": "West Oaks",
    "aliases": [],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 10.0,
     "total": 640
@@ -596,7 +598,7 @@
     "6th Ward",
     "Old Sixth Ward Neighborhood"
    ],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 9.0,
     "total": 675
@@ -614,7 +616,7 @@
     "Hillcroft",
     "Little India"
    ],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 9.0,
     "total": 561
@@ -631,7 +633,7 @@
   {
    "name": "Gulfton",
    "aliases": [],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 9.0,
     "total": 530
@@ -648,7 +650,7 @@
    "aliases": [
     "Upper Kirby District"
    ],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 8.5,
     "total": 562
@@ -663,7 +665,7 @@
   {
    "name": "East End",
    "aliases": [],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 8.5,
     "total": 542
@@ -679,7 +681,7 @@
    "aliases": [
     "Parque Magnolia"
    ],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 8.0,
     "total": 509
@@ -697,7 +699,7 @@
     "EaDo",
     "East Downtown Houston"
    ],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 8.0,
     "total": 494
@@ -711,7 +713,7 @@
   {
    "name": "CityCentre",
    "aliases": [],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 8.0,
     "total": 493
@@ -726,7 +728,7 @@
    "aliases": [
     "Riverside"
    ],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 7.5,
     "total": 544
@@ -742,7 +744,7 @@
    "aliases": [
     "Memorial City District"
    ],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 7.0,
     "total": 491
@@ -756,7 +758,7 @@
   {
    "name": "Rice Military",
    "aliases": [],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 7.0,
     "total": 487
@@ -772,7 +774,7 @@
    "aliases": [
     "1st Ward"
    ],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 7.0,
     "total": 458
@@ -788,7 +790,7 @@
    "aliases": [
     "Neartown Houston"
    ],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 7.0,
     "total": 455
@@ -805,7 +807,7 @@
    "aliases": [
     "Cloverland Houston Texas"
    ],
-   "points": 30,
+   "points": 60,
    "views": {
     "median_daily": 7.0,
     "total": 447
@@ -1323,7 +1325,7 @@
    "aliases": [
     "Boulevard Oaks Historic District"
    ],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 165
@@ -1337,7 +1339,7 @@
   {
    "name": "Norhill",
    "aliases": [],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 165
@@ -1354,7 +1356,7 @@
     "Lazybrook, Houston, TX",
     "Timbergrove"
    ],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 155
@@ -1369,7 +1371,7 @@
   {
    "name": "Park Place",
    "aliases": [],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 154
@@ -1386,7 +1388,7 @@
    "aliases": [
     "Pleasantville Area"
    ],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 154
@@ -1403,7 +1405,7 @@
    "aliases": [
     "Southampton Place"
    ],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 148
@@ -1417,7 +1419,7 @@
   {
    "name": "Willowbend",
    "aliases": [],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 148
@@ -1435,7 +1437,7 @@
     "Greater Inwood",
     "Inwood"
    ],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 144
@@ -1450,7 +1452,7 @@
   {
    "name": "City Park",
    "aliases": [],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 143
@@ -1464,7 +1466,7 @@
   {
    "name": "Cottage Grove",
    "aliases": [],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 143
@@ -1481,7 +1483,7 @@
     "Saint George Place",
     "St. George's Place"
    ],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 142
@@ -1495,7 +1497,7 @@
   {
    "name": "Briargrove",
    "aliases": [],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 140
@@ -1509,7 +1511,7 @@
   {
    "name": "Clinton Park",
    "aliases": [],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 139
@@ -1526,7 +1528,7 @@
    "aliases": [
     "Manchester, Harris County"
    ],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 139
@@ -1544,7 +1546,7 @@
     "Ellington",
     "South Belt"
    ],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 135
@@ -1559,7 +1561,7 @@
   {
    "name": "Lindale Park",
    "aliases": [],
-   "points": 60,
+   "points": 85,
    "views": {
     "median_daily": 2.0,
     "total": 124
@@ -1835,7 +1837,7 @@
   {
    "name": "Genoa",
    "aliases": [
-    "Genoa Township, Houston, TX"
+    "Genoa Township, TX"
    ],
    "points": 85,
    "views": {
@@ -2165,7 +2167,7 @@
   {
    "name": "Avenida Houston",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 1.0,
     "total": 56
@@ -2179,7 +2181,7 @@
   {
    "name": "Stablewood",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 1.0,
     "total": 54
@@ -2192,7 +2194,7 @@
   {
    "name": "Bay Glen",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 1.0,
     "total": 52
@@ -2206,7 +2208,7 @@
   {
    "name": "Washington Terrace",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 1.0,
     "total": 52
@@ -2220,7 +2222,7 @@
   {
    "name": "Garden Villas",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 1.0,
     "total": 48
@@ -2234,7 +2236,7 @@
   {
    "name": "Greenfield Village",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 1.0,
     "total": 48
@@ -2248,7 +2250,7 @@
   {
    "name": "Central City",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 1.0,
     "total": 47
@@ -2262,7 +2264,7 @@
   {
    "name": "Pine Valley",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 1.0,
     "total": 45
@@ -2277,7 +2279,7 @@
   {
    "name": "Pierce Junction",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.5,
     "total": 57
@@ -2291,7 +2293,7 @@
   {
    "name": "Timbergrove Manor",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.5,
     "total": 51
@@ -2305,7 +2307,7 @@
   {
    "name": "Bay Forest",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.5,
     "total": 38
@@ -2321,7 +2323,7 @@
    "aliases": [
     "Knollwood"
    ],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.0,
     "total": 68
@@ -2335,7 +2337,7 @@
   {
    "name": "Parkway Villages",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.0,
     "total": 63
@@ -2349,7 +2351,7 @@
   {
    "name": "Briarhills",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.0,
     "total": 59
@@ -2363,7 +2365,7 @@
   {
    "name": "Somerset Green",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.0,
     "total": 44
@@ -2377,7 +2379,7 @@
   {
    "name": "Magnolia Grove",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.0,
     "total": 43
@@ -2391,7 +2393,7 @@
   {
    "name": "Glenshire",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.0,
     "total": 40
@@ -2405,7 +2407,7 @@
   {
    "name": "Larchmont",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.0,
     "total": 40
@@ -2419,7 +2421,7 @@
   {
    "name": "Willowood",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.0,
     "total": 39
@@ -2432,7 +2434,7 @@
   {
    "name": "Jeanetta",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.0,
     "total": 34
@@ -2446,7 +2448,7 @@
   {
    "name": "Bay Knoll",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.0,
     "total": 31
@@ -2460,7 +2462,7 @@
   {
    "name": "Memorial Bend",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.0,
     "total": 31
@@ -2474,7 +2476,7 @@
   {
    "name": "Southcrest",
    "aliases": [],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.0,
     "total": 31
@@ -2491,7 +2493,7 @@
     "Maplewood North",
     "Maplewood South"
    ],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.0,
     "total": 29
@@ -2507,7 +2509,7 @@
    "aliases": [
     "Willowick Place at River Oaks"
    ],
-   "points": 85,
+   "points": 100,
    "views": {
     "median_daily": 0.0,
     "total": 15
@@ -2521,7 +2523,7 @@
   {
    "name": "Allendale",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2533,7 +2535,7 @@
    "aliases": [
     "Astrodome Area"
    ],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2546,7 +2548,7 @@
   {
    "name": "Audubon Place",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2556,7 +2558,7 @@
   {
    "name": "Avondale East",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2566,7 +2568,7 @@
   {
    "name": "Barrett Station",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2576,7 +2578,7 @@
   {
    "name": "Bear Creek 1 & 2",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2586,7 +2588,7 @@
   {
    "name": "Bellfort",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2596,7 +2598,7 @@
   {
    "name": "Briar Forest",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2606,7 +2608,7 @@
   {
    "name": "Brookline",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2616,7 +2618,7 @@
   {
    "name": "Camden Park",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2626,7 +2628,7 @@
   {
    "name": "Camino South",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2636,7 +2638,7 @@
   {
    "name": "Candlelight Estates",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2646,7 +2648,7 @@
   {
    "name": "Candlelight Forest West",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2656,7 +2658,7 @@
   {
    "name": "Candlelight Place",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2666,7 +2668,7 @@
   {
    "name": "Carverdale",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2677,7 +2679,7 @@
   {
    "name": "Central Northwest",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2687,7 +2689,7 @@
   {
    "name": "Central Southwest",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2697,7 +2699,7 @@
   {
    "name": "Chasewood",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2707,7 +2709,7 @@
   {
    "name": "Cherryhurst",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2717,7 +2719,7 @@
   {
    "name": "Chevy Chase",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2727,7 +2729,7 @@
   {
    "name": "Cole Creek Manor",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2737,7 +2739,7 @@
   {
    "name": "Crestmont Park",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2747,7 +2749,7 @@
   {
    "name": "East Little York",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2758,7 +2760,7 @@
   {
    "name": "Eastex",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2768,7 +2770,7 @@
   {
    "name": "Edgebrook",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2779,7 +2781,7 @@
   {
    "name": "El Dorado",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2790,7 +2792,7 @@
   {
    "name": "Eldridge",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2801,7 +2803,7 @@
   {
    "name": "Fondren Gardens",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2811,7 +2813,7 @@
   {
    "name": "Fondren Southwest",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2824,7 +2826,7 @@
   {
    "name": "Forest West",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2834,7 +2836,7 @@
   {
    "name": "Forrest Lake",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2844,7 +2846,7 @@
   {
    "name": "Fort Bend/Houston",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2854,7 +2856,7 @@
   {
    "name": "Foster Place",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2862,19 +2864,9 @@
    ]
   },
   {
-   "name": "Freedmen's Town",
-   "aliases": [],
-   "points": 100,
-   "views": null,
-   "article": null,
-   "sources": [
-    "manual"
-   ]
-  },
-  {
    "name": "Frostwood",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2884,7 +2876,7 @@
   {
    "name": "Gaywood",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2894,7 +2886,7 @@
   {
    "name": "Golfcrest",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2905,7 +2897,7 @@
   {
    "name": "Greenwood",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2917,7 +2909,7 @@
    "aliases": [
     "Gulfgate"
    ],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2928,7 +2920,7 @@
   {
    "name": "Gulfway Terrace",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2938,7 +2930,7 @@
   {
    "name": "Heather Glen",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2948,7 +2940,7 @@
   {
    "name": "Herschellwood",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2958,7 +2950,7 @@
   {
    "name": "Hidden Valley",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2969,7 +2961,7 @@
   {
    "name": "Hillwood",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2981,7 +2973,7 @@
    "aliases": [
     "Greater Hobby Area"
    ],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -2994,7 +2986,7 @@
   {
    "name": "Homestead",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3005,7 +2997,7 @@
   {
    "name": "Hunters Glen",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3015,7 +3007,7 @@
   {
    "name": "Hunters Point",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3025,7 +3017,7 @@
   {
    "name": "Hunterwood",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3036,7 +3028,7 @@
   {
    "name": "IAH Airport",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3049,7 +3041,7 @@
   {
    "name": "Ingrando Park",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3059,7 +3051,7 @@
   {
    "name": "Jensen",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3073,7 +3065,7 @@
   {
    "name": "Kleinbrook",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3083,7 +3075,7 @@
   {
    "name": "Lake Houston",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3097,7 +3089,7 @@
   {
    "name": "Lakewood",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3107,7 +3099,7 @@
   {
    "name": "Langwood",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3118,7 +3110,7 @@
   {
    "name": "Lawndale",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3129,7 +3121,7 @@
   {
    "name": "Lincoln Greens",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3139,7 +3131,7 @@
   {
    "name": "Linkwood",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3149,7 +3141,7 @@
   {
    "name": "MacGregor",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3159,7 +3151,7 @@
   {
    "name": "Marilyn Estates",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3173,7 +3165,7 @@
   {
    "name": "Meadowbrook",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3183,7 +3175,7 @@
   {
    "name": "Meadowcreek Village",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3199,7 +3191,7 @@
    "aliases": [
     "Woodlake"
    ],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3209,7 +3201,7 @@
   {
    "name": "Minnetex",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3221,7 +3213,7 @@
    "aliases": [
     "Binz"
    ],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3235,7 +3227,7 @@
   {
    "name": "North Central",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3245,7 +3237,7 @@
   {
    "name": "North Lindale",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3255,7 +3247,7 @@
   {
    "name": "Northcliffe",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3265,7 +3257,7 @@
   {
    "name": "Northcliffe Manor",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3275,7 +3267,7 @@
   {
    "name": "Northfield",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3285,7 +3277,7 @@
   {
    "name": "Northwest Crossing",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3296,7 +3288,7 @@
   {
    "name": "Nottingham Forest",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3306,7 +3298,7 @@
   {
    "name": "Nottingham West",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3316,7 +3308,7 @@
   {
    "name": "Oak Brook",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3326,7 +3318,7 @@
   {
    "name": "Oak Estates",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3336,7 +3328,7 @@
   {
    "name": "Oak Manor–University Woods",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3346,7 +3338,7 @@
   {
    "name": "Oates Prairie",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3362,7 +3354,7 @@
     "OST",
     "South Union"
    ],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3376,7 +3368,7 @@
   {
    "name": "Overbrook",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3389,7 +3381,7 @@
   {
    "name": "Paradise Valley",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3399,7 +3391,7 @@
   {
    "name": "Pinemont",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3409,7 +3401,7 @@
   {
    "name": "Ponderosa Forest",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3419,7 +3411,7 @@
   {
    "name": "Prestonwood Forest",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3429,7 +3421,7 @@
   {
    "name": "Recreation Acres",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3439,7 +3431,7 @@
   {
    "name": "Reveille",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3449,7 +3441,7 @@
   {
    "name": "Ridgegate",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3459,7 +3451,7 @@
   {
    "name": "Ridgemont",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3469,7 +3461,7 @@
   {
    "name": "Rivercrest Estates",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3479,7 +3471,7 @@
   {
    "name": "Shady Acres",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3489,7 +3481,7 @@
   {
    "name": "Shepherd Park Plaza",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3499,7 +3491,7 @@
   {
    "name": "Sherwood Forest",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3509,7 +3501,7 @@
   {
    "name": "Sherwood Oaks",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3519,7 +3511,7 @@
   {
    "name": "South Acres",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3530,7 +3522,7 @@
   {
    "name": "South Bank",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3540,7 +3532,7 @@
   {
    "name": "South Main",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3551,7 +3543,7 @@
   {
    "name": "Spring Branch Central",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3561,7 +3553,7 @@
   {
    "name": "Spring Branch East",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3571,7 +3563,7 @@
   {
    "name": "Spring Lakes",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3581,7 +3573,7 @@
   {
    "name": "Sugar Valley",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3591,7 +3583,7 @@
   {
    "name": "Tanglewilde",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3601,7 +3593,7 @@
   {
    "name": "Townhouse Manor",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3611,7 +3603,7 @@
   {
    "name": "Tri-Community",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3621,7 +3613,7 @@
   {
    "name": "Trinity",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3631,7 +3623,7 @@
   {
    "name": "University Place",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3641,7 +3633,7 @@
   {
    "name": "Wayside",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3652,7 +3644,7 @@
   {
    "name": "West Eleventh Place",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3662,7 +3654,7 @@
   {
    "name": "Westbranch",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3672,7 +3664,7 @@
   {
    "name": "Westmoreland Farms",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3682,7 +3674,7 @@
   {
    "name": "Windemere",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3692,7 +3684,7 @@
   {
    "name": "Woodland Trails",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3702,7 +3694,7 @@
   {
    "name": "Woodshire",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3712,7 +3704,7 @@
   {
    "name": "Woodside",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3722,7 +3714,7 @@
   {
    "name": "Wrenwood",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3732,7 +3724,7 @@
   {
    "name": "Yorkshire",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3742,7 +3734,7 @@
   {
    "name": "Yorkwood",
    "aliases": [],
-   "points": 100,
+   "points": 85,
    "views": null,
    "article": null,
    "sources": [
@@ -3835,6 +3827,358 @@
    "name": "Wards of Houston",
    "source": "wikipedia_category",
    "reason": "overview article"
+  }
+ ],
+ "rejects": [
+  {
+   "name": "Aldine",
+   "aliases": [],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Alvin",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Atascocita",
+   "aliases": [],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Barker",
+   "aliases": [],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Baytown",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Bellaire",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Bridgeland",
+   "aliases": [],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Bunker Hill Village",
+   "aliases": [
+    "Bunker Hill"
+   ],
+   "reason": "one of the Memorial Villages, its own city"
+  },
+  {
+   "name": "Camp Logan",
+   "aliases": [],
+   "reason": "former WWI army camp, not a neighborhood"
+  },
+  {
+   "name": "Champion Forest",
+   "aliases": [],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Channelview",
+   "aliases": [],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Cinco Ranch",
+   "aliases": [],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Conroe",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Copperfield",
+   "aliases": [],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Crosby",
+   "aliases": [],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Cy-Fair",
+   "aliases": [
+    "Cy Fair",
+    "Cypress-Fairbanks"
+   ],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Cypress",
+   "aliases": [],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Deer Park",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Dickinson",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Five Corners District",
+   "aliases": [],
+   "reason": "management district; its neighborhoods are listed separately"
+  },
+  {
+   "name": "Four Corners",
+   "aliases": [],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Friendswood",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Fulshear",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Galena Park",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Galveston",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Hedwig Village",
+   "aliases": [
+    "Hedwig"
+   ],
+   "reason": "one of the Memorial Villages, its own city"
+  },
+  {
+   "name": "Hilshire Village",
+   "aliases": [],
+   "reason": "one of the Memorial Villages, its own city"
+  },
+  {
+   "name": "Houston Arrow",
+   "aliases": [],
+   "reason": "a socioeconomic pattern, not a place"
+  },
+  {
+   "name": "Huffman",
+   "aliases": [],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Humble",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Hunters Creek Village",
+   "aliases": [
+    "Hunters Creek"
+   ],
+   "reason": "one of the Memorial Villages, its own city"
+  },
+  {
+   "name": "Jacinto City",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Jersey Village",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Katy",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Kemah",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Klein",
+   "aliases": [],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "La Porte",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "League City",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "List of neighborhoods in Houston",
+   "aliases": [],
+   "reason": "overview article"
+  },
+  {
+   "name": "Manvel",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Mission Bend",
+   "aliases": [],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Missouri City",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Montrose District",
+   "aliases": [],
+   "reason": "management district; same place as Montrose"
+  },
+  {
+   "name": "Pasadena",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Pearland",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Piney Point Village",
+   "aliases": [
+    "Piney Point"
+   ],
+   "reason": "one of the Memorial Villages, its own city"
+  },
+  {
+   "name": "Richmond",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Rosenberg",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Seabrook",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Sienna",
+   "aliases": [
+    "Sienna Plantation"
+   ],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "South Houston",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Southeast Houston",
+   "aliases": [],
+   "reason": "compass region, too vague"
+  },
+  {
+   "name": "Southside Place",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Southwest",
+   "aliases": [],
+   "reason": "compass region, too vague"
+  },
+  {
+   "name": "Southwest Houston",
+   "aliases": [],
+   "reason": "compass region, too vague"
+  },
+  {
+   "name": "Southwest Management District",
+   "aliases": [],
+   "reason": "management district; Sharpstown is listed separately"
+  },
+  {
+   "name": "Spring",
+   "aliases": [],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Spring Valley Village",
+   "aliases": [
+    "Spring Valley"
+   ],
+   "reason": "one of the Memorial Villages, its own city"
+  },
+  {
+   "name": "Stafford",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Sugar Land",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Texas City",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "The Woodlands",
+   "aliases": [
+    "Woodlands"
+   ],
+   "reason": "unincorporated area outside Houston city limits"
+  },
+  {
+   "name": "Tomball",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "Wards of Houston",
+   "aliases": [],
+   "reason": "overview article"
+  },
+  {
+   "name": "Webster",
+   "aliases": [],
+   "reason": "its own city, not part of Houston"
+  },
+  {
+   "name": "West University Place",
+   "aliases": [
+    "West U",
+    "West University"
+   ],
+   "reason": "its own city, not part of Houston"
   }
  ]
 }

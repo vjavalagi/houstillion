@@ -1,0 +1,9 @@
+{
+  "name": "houstillion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build:data": "python3 scripts/build_neighborhoods.py"
+  }
+}

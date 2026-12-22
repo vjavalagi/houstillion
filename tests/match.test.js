@@ -1,31 +1,54 @@
-// Run: node tests/match.test.js
-global.window = {};
-require("../js/prompts.js");
-const M = require("../js/match.js");
-const P = Object.fromEntries(window.HOUSTILLION_PROMPTS.map(p => [p.id, p]));
-let fail = 0;
-const ids = new Set();
-for (const p of window.HOUSTILLION_PROMPTS) {
-  if (ids.has(p.id)) { console.log("dup id", p.id); fail++; } ids.add(p.id);
-  const idx = M.buildIndex(p);
-  for (const e of idx.entries) {
-    const r = M.match(idx, e.canon);
-    if (!r || r.entry !== e) { console.log(`[${p.id}] canonical "${e.canon}" does not match itself`); fail++; }
-  }
-}
+// Run: npm test   (Node 18+, no dependencies)
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { buildIndex, judge, exact } from "../js/match.js";
+
+const data = JSON.parse(readFileSync(new URL("../data/neighborhoods/neighborhoods.json", import.meta.url)));
+const STRIP = ["houston", "tx", "texas", "neighborhood"];
+const answers = buildIndex(data.answers, STRIP);
+const rejects = buildIndex(data.rejects, STRIP);
+
+test("every answer matches its own name", () => {
+  const broken = data.answers.filter((a) => exact(answers, a.name) !== a).map((a) => a.name);
+  assert.deepEqual(broken, []);
+});
+
+test("every point value is a tier", () => {
+  for (const a of data.answers) assert.ok([10, 30, 60, 85, 100].includes(a.points), a.name);
+});
+
+test("no answer is also a near miss", () => {
+  const clash = data.rejects.filter((r) => exact(answers, r.name)).map((r) => r.name);
+  assert.deepEqual(clash, []);
+});
+
 const cases = [
-  ["bayous", "brays", "Brays Bayou"], ["bayous", "Bufalo bayou", "Buffalo Bayou"],
-  ["rockets", "olajuwon", "Hakeem Olajuwon"], ["rockets", "smith", null], ["rockets", "sengun", "Alperen Sengun"],
-  ["astros", "altuv", "Jose Altuve"], ["astros", "pena", "Jeremy Pena"], ["streets", "westheimer rd", "Westheimer"],
-  ["freeways", "i10", "I-10"], ["freeways", "the loop", "Loop 610"], ["storms", "harvey", "Hurricane Harvey"],
-  ["famous", "beyonce", "Beyonce"], ["mayors", "whitmire", null], ["airports", "iah", "George Bush Intercontinental"],
-  ["neighborhoods", "the heights", "The Heights"], ["neighborhoods", "pizza", null], ["parks", "hermann", "Hermann Park"],
-  ["texans", "jj watt", "JJ Watt"], ["museums", "mfah", "Museum of Fine Arts"],
+  // [input, expected kind, expected name]
+  ["Montrose", "exact", "Montrose"],
+  ["montrose houston", "exact", "Montrose"],
+  ["The Heights", "exact", "Houston Heights"],
+  ["heights", "exact", "Houston Heights"],
+  ["Galleria", "alias", "Uptown"],
+  ["EaDo", "alias", "East Downtown"],
+  ["3rd ward", "alias", "Third Ward"],
+  ["Freedmen's Town", "alias", "Fourth Ward"],
+  ["TMC", "alias", "Medical Center"],
+  ["Clear Lake", "alias", "Clear Lake City"],
+  ["Montrsoe", "typo", "Montrose"],
+  ["River Oaks", "exact", "River Oaks"],
+  ["Galeria", "typo", "Uptown"],
+  ["Shenandoah", "exact", "Shenandoah"],
+  ["Bellaire", "reject", "Bellaire"],
+  ["West U", "reject", "West University Place"],
+  ["the woodlands", "reject", "The Woodlands"],
+  ["Sugarland", "reject", "Sugar Land"],
+  ["Narnia", "none", null],
 ];
-for (const [id, input, want] of cases) {
-  const r = M.match(M.buildIndex(P[id]), input);
-  const got = r ? r.entry.canon : null;
-  if (got !== want) { console.log(`[${id}] "${input}" -> ${got}, want ${want}`); fail++; }
+for (const [input, kind, name] of cases) {
+  test(`"${input}" → ${kind} ${name ?? ""}`, () => {
+    const r = judge(answers, rejects, input);
+    assert.equal(r.kind === "reject-typo" ? "reject" : r.kind, kind);
+    assert.equal(r.item?.name ?? null, name);
+  });
 }
-console.log(fail ? `${fail} failures` : `ok: ${window.HOUSTILLION_PROMPTS.length} prompts`);
-process.exit(fail ? 1 : 0);

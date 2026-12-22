@@ -36,8 +36,10 @@ VIEW_DAYS = 60
 REFRESH = "--refresh" in sys.argv
 
 # Tiers for places that have their own article, by page-view rank (share of the list, most viewed first).
-# Places without an article go to 100.
-TIER_CUTS = [(0.10, 10), (0.30, 30), (0.60, 60), (1.00, 85)]
+# Same shape as doomscrillion's NYC lists: about 8 / 12 / 30 / 35 / 15 %.
+TIER_CUTS = [(0.08, 10), (0.20, 30), (0.50, 60), (0.85, 85), (1.00, 100)]
+# Places without an article of their own: real but unmeasurable, so they sit in the middle-deep tier.
+NO_ARTICLE_POINTS = 85
 
 
 # ---------------------------------------------------------------- fetching
@@ -342,7 +344,12 @@ def main():
         p["aliases"] = sorted(keep.values(), key=str.lower)
 
     # Page views.
-    end = dt.date.today() - dt.timedelta(days=1)
+    # The window is pinned to the newest cached snapshot so rebuilds are repeatable; --refresh takes a new one.
+    snaps = sorted(RAW.glob("pageviews_daily_*.json"))
+    if snaps and not REFRESH:
+        end = dt.datetime.strptime(snaps[-1].stem.rsplit("_", 1)[1], "%Y%m%d").date()
+    else:
+        end = dt.date.today() - dt.timedelta(days=1)
     start = end - dt.timedelta(days=VIEW_DAYS - 1)
     articles = sorted({p["article"] for p in places.values() if p["article"]})
     views = cached(f"pageviews_daily_{end:%Y%m%d}.json", lambda: fetch_views(articles))
@@ -365,7 +372,14 @@ def main():
     for p in places.values():
         if not p["article"]:
             p["views"] = None
-            p["points"] = 100
+            p["points"] = NO_ARTICLE_POINTS
+    # Hand point fixes where page views clearly disagree with how often people say a name.
+    fixes = {k: v for k, v in overrides.get("points", {}).items() if not k.startswith("_")}
+    for p in places.values():
+        if p["name"] in fixes:
+            p["computed_points"] = p["points"]
+            p["points"] = fixes[p["name"]]["points"]
+            p["notes"].add("points set by hand: " + fixes[p["name"]]["reason"])
 
     result = sorted(places.values(), key=lambda p: (-(p["views"]["median_daily"] if p["views"] else -1),
                                                 -(p["views"]["total"] if p["views"] else 0), p["name"].lower()))
@@ -375,7 +389,8 @@ def main():
         "rule": "A named neighborhood inside Houston city limits. Separate cities, unincorporated areas, "
                 "management districts and compass regions are excluded.",
         "rarity": f"Median daily English Wikipedia page views (users only), {start} to {end}. Places with their own article are ranked: "
-                  "top 10% = 10, next 20% = 30, next 30% = 60, rest = 85. Places with no article = 100.",
+                  "top 8% = 10, next 12% = 30, next 30% = 60, next 35% = 85, bottom 15% = 100. "
+                  f"Places with no article = {NO_ARTICLE_POINTS}. A few points are set by hand (see notes).",
         "sources": {"wikipedia_page": f"{page['title']} (revision {page['revid']})", "categories": CATEGORIES},
         "count": len(result),
         "answers": [
@@ -384,6 +399,7 @@ def main():
             for p in result
         ],
         "excluded": sorted(excluded, key=lambda e: e["name"]),
+        "rejects": rejects(excluded, overrides),
     }
     (DIR / "neighborhoods.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     write_review(out)
@@ -391,6 +407,19 @@ def main():
     for a in out["answers"]:
         tiers[a["points"]] = tiers.get(a["points"], 0) + 1
     print(f"{out['count']} answers, {len(excluded)} excluded rows. Tiers: {dict(sorted(tiers.items()))}")
+
+
+def rejects(excluded, overrides):
+    """Near misses the game explains: hand list (name|alias|...) plus rows excluded from the sources."""
+    out = {}
+    for key, reason in overrides.get("near_miss", {}).items():
+        if key.startswith("_"):
+            continue
+        name, *aliases = [x.strip() for x in key.split("|")]
+        out[name] = {"name": name, "aliases": aliases, "reason": reason}
+    for e in excluded:
+        out.setdefault(e["name"], {"name": e["name"], "aliases": [], "reason": e["reason"]})
+    return sorted(out.values(), key=lambda r: r["name"])
 
 
 def write_review(out):

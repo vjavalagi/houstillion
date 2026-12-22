@@ -1,53 +1,56 @@
 # Houstillion
 
-A daily Houston trivia game. You get seven prompts with 25 seconds each, like "Name a Houston bayou" or "Name a Houston Astro". Any correct answer counts, but the rarer the answer, the deeper you dive.
+**Neighborhood Dive:** name a Houston neighborhood, five times, no repeats. Any real neighborhood counts, but the less known it is, the deeper you dive.
 
 Independent fan project, inspired by the rare-answer format of games like Krillion. Not affiliated with Krillion, the Houston Astros or MLB.
 
 **Play it:** https://vjavalagi.github.io/houstillion/
 
-## Play
+## Run locally
 
-Open `index.html` in a browser. There is no build step and nothing to install.
-
-To serve it locally (needed for the share link to include a URL):
+The game loads its answer list with `fetch`, so serve the folder rather than opening the file:
 
 ```sh
-python3 -m http.server 8000
-# then open http://localhost:8000
+python3 -m http.server 8000   # then open http://localhost:8000
+npm test                      # matcher + data checks (Node 18+, no dependencies)
 ```
 
-It is a static site, so it deploys as-is to GitHub Pages, Netlify or Vercel.
+## How rarity works
 
-## Modes
+Same idea as the NYC Krillion on doomscrillion.app: each answer is ranked by English Wikipedia page views over 60 days (median daily views).
 
-- **Daily dive**: the same 7 prompts for everyone, picked from the date in Houston time (America/Chicago). One attempt per day, saved in the browser.
-- **Unlimited**: 7 random prompts, as many rounds as you want.
-- The timer can be turned off on the start screen.
-
-## Scoring
-
-| Points | Tier | Share emoji |
+| Points | Tier | Who gets it |
 |---|---|---|
-| 100 | Houstillion | 🚀 |
-| 85 | Deep Bayou | 🟧 |
-| 60 | Feeder Road | 🟨 |
-| 30 | Inside the Loop | 🟦 |
-| 10 | Rush Hour | ⬜ |
-| 0 | Dry Land (wrong, pass or time out) | ⬛ |
+| 10 | Rush Hour ⬜ | top 8% by views |
+| 30 | Inside the Loop 🟦 | next 12% |
+| 60 | Feeder Road 🟨 | next 30% |
+| 85 | Deep Bayou 🟧 | next 35%, plus places with no Wikipedia article of their own |
+| 100 | Houstillion 🚀 | bottom 15% |
+| 0 | Dry Land ⬛ | not on the list, pass, or time out |
 
-Each point is one foot of depth, so the maximum is 700 ft. Ranks: Tourist (0+), Transplant (150+), Local (300+), Born & Raised (450+), Houstillionaire (600+).
+Near misses such as Bellaire or The Woodlands are explained ("its own city") and you get to try again. Small typos get a "Did you mean…?".
 
-## Adding or editing prompts
+## The answer list
 
-Everything lives in `js/prompts.js`. Each answer is written as `"Canonical Name|alias|alias"` under its point tier. Matching ignores case, accents, punctuation and a leading "the", and forgives small typos. Set `people: true` to accept unique last names, and use `strip` for filler words like "bayou" or "park".
+`data/neighborhoods/neighborhoods.json` is built by `scripts/build_neighborhoods.py` (Python standard library only) from:
 
-After editing, run the checks:
+- the 88 super neighborhoods and the A–Z list on Wikipedia's *List of neighborhoods in Houston*,
+- Category:Neighborhoods in Houston and Category:Gated communities in Houston,
+- redirects to each article (as accepted nicknames, filtered),
+- hand decisions in `data/neighborhoods/overrides.json`: exclusions, article fixes, aliases, near misses and point fixes, each with a reason.
 
-```sh
-node tests/match.test.js
+`REVIEW.md` next to it is the same list as readable tables. API responses are cached in `raw/`, so rebuilds are repeatable; `--refresh` fetches new page views.
+
+## Layout
+
+```
+index.html, styles.css
+js/main.js     game flow and screens
+js/match.js    normalization, aliases, typo tolerance, near misses
+js/store.js    collection and settings in localStorage (nothing leaves the browser)
+scripts/       data build
+data/          answer lists
+docs/PLAN.md   roadmap
 ```
 
-## About the rarity tiers
-
-The tiers are hand-estimated for now. A good next step is to rank answers by real data, for example Wikipedia page views over the last 60 days: the most-viewed answers get 10, the least-viewed get 100. Even better, once the game has players, rank by how often people actually give each answer.
+The original 20-prompt daily MVP is kept at the git tag `v0.1.0-mvp`.

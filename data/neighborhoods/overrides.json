@@ -63,7 +63,10 @@
       "Greater Fifth Ward"
     ],
     "Fourth Ward": [
-      "4th Ward"
+      "4th Ward",
+      "Freedmen's Town",
+      "Freedmens Town",
+      "Freedman's Town"
     ],
     "Second Ward": [
       "2nd Ward"
@@ -96,9 +99,6 @@
     "Near Northside": [
       "Northside Village"
     ],
-    "Clear Lake": [
-      "Clear Lake City"
-    ],
     "Rice Village": [
       "The Village"
     ],
@@ -112,22 +112,79 @@
     ],
     "Gulfgate Riverview": [
       "Gulfgate"
+    ],
+    "Clear Lake City": [
+      "Clear Lake City"
     ]
   },
-  "extra": [
-    {
-      "name": "Freedmen's Town",
-      "article": "Freedmen's Town, Houston",
-      "aliases": [
-        "Freedmens Town"
-      ]
-    }
-  ],
+  "extra": [],
   "drop_aliases": [
     "Memorial Villages",
     "Memorial Park Golf Course",
     "Spring Branch District",
     "Clear Lake City, Pasadena",
     "Clear Lake, Pasadena"
-  ]
+  ],
+  "points": {
+    "_about": "Hand point fixes where page views clearly disagree with how often people name a place. Each has a reason; the computed value is kept in the output."
+  },
+  "near_miss": {
+    "_about": "Names players will try that are not Houston neighborhoods. The game explains why instead of just saying no.",
+    "Bellaire": "its own city, not part of Houston",
+    "West University Place|West U|West University": "its own city, not part of Houston",
+    "Pasadena": "its own city, not part of Houston",
+    "Sugar Land": "its own city, not part of Houston",
+    "Katy": "its own city, not part of Houston",
+    "Pearland": "its own city, not part of Houston",
+    "League City": "its own city, not part of Houston",
+    "Baytown": "its own city, not part of Houston",
+    "Missouri City": "its own city, not part of Houston",
+    "Humble": "its own city, not part of Houston",
+    "Tomball": "its own city, not part of Houston",
+    "Friendswood": "its own city, not part of Houston",
+    "Galveston": "its own city, not part of Houston",
+    "Jersey Village": "its own city, not part of Houston",
+    "Stafford": "its own city, not part of Houston",
+    "Webster": "its own city, not part of Houston",
+    "Seabrook": "its own city, not part of Houston",
+    "Kemah": "its own city, not part of Houston",
+    "Conroe": "its own city, not part of Houston",
+    "Deer Park": "its own city, not part of Houston",
+    "La Porte": "its own city, not part of Houston",
+    "South Houston": "its own city, not part of Houston",
+    "Galena Park": "its own city, not part of Houston",
+    "Jacinto City": "its own city, not part of Houston",
+    "Southside Place": "its own city, not part of Houston",
+    "Rosenberg": "its own city, not part of Houston",
+    "Richmond": "its own city, not part of Houston",
+    "Manvel": "its own city, not part of Houston",
+    "Alvin": "its own city, not part of Houston",
+    "Dickinson": "its own city, not part of Houston",
+    "Texas City": "its own city, not part of Houston",
+    "Fulshear": "its own city, not part of Houston",
+    "Hunters Creek Village|Hunters Creek": "one of the Memorial Villages, its own city",
+    "Piney Point Village|Piney Point": "one of the Memorial Villages, its own city",
+    "Bunker Hill Village|Bunker Hill": "one of the Memorial Villages, its own city",
+    "Hedwig Village|Hedwig": "one of the Memorial Villages, its own city",
+    "Spring Valley Village|Spring Valley": "one of the Memorial Villages, its own city",
+    "Hilshire Village": "one of the Memorial Villages, its own city",
+    "The Woodlands|Woodlands": "unincorporated area outside Houston city limits",
+    "Spring": "unincorporated area outside Houston city limits",
+    "Cypress": "unincorporated area outside Houston city limits",
+    "Cy-Fair|Cy Fair|Cypress-Fairbanks": "unincorporated area outside Houston city limits",
+    "Atascocita": "unincorporated area outside Houston city limits",
+    "Aldine": "unincorporated area outside Houston city limits",
+    "Channelview": "unincorporated area outside Houston city limits",
+    "Klein": "unincorporated area outside Houston city limits",
+    "Champion Forest": "unincorporated area outside Houston city limits",
+    "Copperfield": "unincorporated area outside Houston city limits",
+    "Mission Bend": "unincorporated area outside Houston city limits",
+    "Four Corners": "unincorporated area outside Houston city limits",
+    "Sienna|Sienna Plantation": "unincorporated area outside Houston city limits",
+    "Cinco Ranch": "unincorporated area outside Houston city limits",
+    "Bridgeland": "unincorporated area outside Houston city limits",
+    "Crosby": "unincorporated area outside Houston city limits",
+    "Huffman": "unincorporated area outside Houston city limits",
+    "Barker": "unincorporated area outside Houston city limits"
+  }
 }
