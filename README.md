@@ -19,7 +19,7 @@ npm test                      # matcher + data checks (Node 18+, no dependencies
 
 Modeled on Newyorkcillion, plus what the Krillion developer has said about curation: rarity is how often a name turns up in what people read and write, then a manual pass.
 
-1. **Signals.** For each place: how many Houston-related Wikipedia articles mention it (about 5,000 articles from Houston's geography, history, culture, transportation, education and other categories), and median daily page views of its own article over 60 days, if it has one.
+1. **Signals.** For each place: how many Houston-related Wikipedia articles mention it (about 2,500 articles from Houston's geography, history, culture, transportation, education and other categories), and median daily page views of its own article over 60 days, if it has one.
 2. **Familiarity.** The signals are combined as weighted percentiles (mentions 0.6, page views 0.4).
 3. **Predicted share.** The familiarity ranking becomes an estimated share of players who would say each answer (Zipf curve, alpha 1.15), and the share sets the tier.
 4. **Manual pass.** "Too Clever" traps and the single gem are picked by hand, and a few points are fixed by hand. Every one has a reason in `overrides.json`.
