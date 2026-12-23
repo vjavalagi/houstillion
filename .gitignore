@@ -1,1 +1,8 @@
 .DS_Store
+__pycache__/
+# Ralph working files (generated during runs)
+scripts/ralph/prd.json
+scripts/ralph/progress.txt
+scripts/ralph/.last-branch
+# Local secrets
+.env
