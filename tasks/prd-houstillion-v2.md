@@ -76,15 +76,26 @@ Names, emojis and zone names are placeholders until confirmed (see Open Question
 
 ## 5. Week 1 Prompts (launch set)
 
-| # | Prompt | Category | Main sources | Signals |
-|---|---|---|---|---|
-| 1 | Name a Houston neighborhood | geography | Wikipedia "List of neighborhoods in Houston" (88 super neighborhoods + A–Z list), Category:Neighborhoods in Houston | Houston-corpus mentions, page views |
-| 2 | Name a METRORail station | transit | Wikipedia articles for the Red, Green and Purple lines | page views; ridership if METRO publishes per-station numbers |
-| 3 | Name a city or town in Greater Houston | geography | Wikipedia list of cities in the Houston–The Woodlands–Sugar Land metro area (incorporated places and CDPs in its counties) | population, page views |
-| 4 | Name a mayor of Houston | history | Wikipedia "List of mayors of Houston" | page views |
-| 5 | Name a Houston Astros (or Colt .45s) player | sports | Wikipedia Category:Houston Astros players and Category:Houston Colt .45s players | page views |
+Week 1 mixes five categories, the way Newyorkcillion does, and leans on things Houstonians argue about.
 
-Prompt 5 is a "people" prompt: unique last names are accepted ("Altuve" for Jose Altuve), suffixes like Jr. are optional, and a last name shared by two players is not accepted on its own.
+| # | Prompt | Category | Main sources | Signals | How rarity is set |
+|---|---|---|---|---|---|
+| 1 | Name a Houston neighborhood | geography | Wikipedia "List of neighborhoods in Houston" (88 super neighborhoods + A–Z list), Category:Neighborhoods in Houston | Houston-corpus mentions, page views | computed |
+| 2 | Name a Houston-area high school | education | NCES Common Core of Data (every public school) and NCES Private School Survey, for schools in the 9-county Houston metro; Wikipedia for aliases | enrollment, Houston-corpus mentions, page views | computed |
+| 3 | Name a Houston coffee shop | food | OpenStreetMap cafés inside Houston city limits, plus a hand-curated list of well-known shops OpenStreetMap is missing | number of locations, manual familiarity score | computed, then a required manual pass |
+| 4 | Name a rapper from Houston | culture | Wikipedia Category:Rappers from Houston and the "Houston hip hop" article, plus hand additions from the metro area (e.g. Travis Scott, Missouri City) | page views, Houston-corpus mentions | computed |
+| 5 | Name a Houston Astros (or Colt .45s) player | sports | Wikipedia Category:Houston Astros players and Category:Houston Colt .45s players | page views | computed |
+
+**Why these:** high schools and coffee shops are personal: everyone has theirs, so deep cuts are common and satisfying. Rappers and the Astros are core Houston identity. Neighborhoods anchor the set.
+
+**Backlog for later weeks** (sources checked, all good): METRORail stations, cities and towns in Greater Houston, mayors of Houston, tallest buildings (height signal), parks (acreage signal), Houston Rockets players, shopping malls, music venues, festivals, freeways.
+
+### Prompt-specific rules
+
+- **High schools:** a "high school" is a campus that serves grade 12. Public and private both count. Answers are accepted with or without "High School", "HS" or "High" ("Lamar", "Lamar High", "Lamar HS"). Many names repeat across districts (Memorial, Westside, Lamar), so a shared name goes to the most familiar school, and the reveal says which ("Memorial → Memorial High School, Spring Branch ISD"). Middle schools, colleges and closed schools are near misses or exclusions with reasons.
+- **Coffee shops:** a coffee shop is a place whose main business is coffee drinks. Boba and tea shops, frozen yogurt, donut and kolache shops, bakeries and restaurants are excluded or near misses with reasons. Chains count once ("Starbucks" is one answer). Shops that have closed are excluded. OpenStreetMap data is © OpenStreetMap contributors (ODbL), and the site credits it.
+- **Rappers:** individual artists only. Groups (UGK, Geto Boys, Screwed Up Click) are near misses: "a group: name one of its members". Stage names and real names are both accepted ("Travis Scott" or "Jacques Webster"). The last-name rule for people does not apply to stage names.
+- **Astros:** a "people" prompt: unique last names are accepted ("Altuve"), suffixes like Jr. are optional, and a last name shared by several players requires the full name.
 
 ## 6. User Stories
 
@@ -114,7 +125,8 @@ Stories are in build order. Each one must be completable in one focused session.
   - `Signal`: `{ source, value, asOf }`
   - `Answer`: `{ id, name, aliases, signals, familiarity, predictedShare, tier, points, tierSource: computed | trap | gem | override, notes?, fact? }`
   - `NearMiss`: `{ name, aliases, reason }`
-  - `PromptFile`: `{ id, text, category, people, stripWords, built, sources, answers, nearMisses }`
+  - `PromptFile`: `{ id, text, category, people, ambiguity: most-familiar | reject, stripWords, built, sources, credits, answers, nearMisses }`
+  - `Signal.source` includes `manual` (a hand-set familiarity score from 1 to 5)
   - `Schedule`: list of `{ weekId, promptIds }`
 - [ ] Each type exported both as a zod schema and a TypeScript type
 - [ ] Tests: a valid sample parses; a prompt file with two gems, or a points value that does not match its tier, fails
@@ -127,9 +139,9 @@ Stories are in build order. Each one must be completable in one focused session.
 **Acceptance Criteria:**
 - [ ] `src/shared/match.ts` exports `normalize(text, stripWords)`: lowercase, accents removed, `&` → "and", punctuation removed, leading "the" removed, prompt strip words removed (e.g. "houston"), spaces squashed
 - [ ] `buildIndex(prompt)` builds a lookup from every name and alias, with and without strip words
-- [ ] A key shared by two answers is ambiguous and is removed from both
+- [ ] A key shared by two answers follows the prompt's `ambiguity` setting: `reject` removes it from both, `most-familiar` gives it to the answer with the higher familiarity
 - [ ] `exactMatch(index, text)` returns the answer, and whether the text was its own name or an alias
-- [ ] Tests cover: case, accents ("Peña" = "pena"), "&", leading "the", strip words, aliases, ambiguous keys
+- [ ] Tests cover: case, accents ("Peña" = "pena"), "&", leading "the", strip words, aliases, both ambiguity modes
 - [ ] Typecheck passes
 - [ ] Tests pass
 
@@ -230,50 +242,63 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-### US-011: Prompt 2, METRORail stations
-**Description:** As a player, I want every METRORail station accepted so that transit fans are rewarded.
+### US-011: Prompt 2, Houston-area high schools (data)
+**Description:** As a developer, I want a complete list of high schools in the Houston metro so that any real school counts.
 
 **Acceptance Criteria:**
-- [ ] Sources: Wikipedia articles for the Red Line, Green Line and Purple Line station lists; closed and planned stations excluded with reasons
-- [ ] Aliases: station names with and without "station", common short names (e.g. "TMC Transit Center" for Texas Medical Center Transit Center)
-- [ ] Near misses: METRO bus transit centers that are not rail stations, and future or cancelled lines
-- [ ] Signals: page views; per-station ridership if a public METRO source exists (record the source in `sources`)
-- [ ] Every current station is in the list (count checked against the source pages); REVIEW.md written
+- [ ] `pipeline/sources/nces.ts` downloads the NCES Common Core of Data public school file and the Private School Survey file (cached in `raw/`), and keeps schools that serve grade 12 in the 9 metro counties: Harris, Fort Bend, Montgomery, Brazoria, Galveston, Liberty, Waller, Chambers, Austin
+- [ ] Each answer records district (or "private"), city and enrollment
+- [ ] Closed schools, and alternative or online-only campuses with no physical school, are excluded with reasons
+- [ ] Tests with a small fixture file check the county and grade-12 filters
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-### US-012: Prompt 3, cities and towns in Greater Houston
-**Description:** As a player, I want suburbs and towns of Greater Houston accepted so that the prompt rewards knowing the region.
+### US-012: Prompt 2, Houston-area high schools (prompt)
+**Description:** As a player, I want "Lamar", "Lamar High" and "Lamar HS" all accepted and shared names resolved sensibly.
 
 **Acceptance Criteria:**
-- [ ] Sources: the counties of the Houston–The Woodlands–Sugar Land metro area, with incorporated places and census-designated places from Wikipedia
-- [ ] Houston itself is a near miss ("the prompt asks for places other than Houston")
-- [ ] Houston neighborhoods are near misses with the reason "a Houston neighborhood, not a separate city"
-- [ ] Signals: population (latest census figure on Wikipedia), page views
-- [ ] Sugar Land, The Woodlands, Katy, Pearland and Pasadena are tourist or commuter tier; REVIEW.md written
+- [ ] `pipeline/prompts/high-schools.ts` builds on US-011 with strip words "high school", "high", "hs", "senior high", "secondary", and `ambiguity: most-familiar`
+- [ ] Wikipedia redirects add aliases (e.g. "St. John's" for St. John's School, "Kinkaid")
+- [ ] The judge result for a shared name includes the district so the reveal can say which school was counted
+- [ ] Near misses: Houston-area colleges and universities (Rice, University of Houston, Texas Southern, HCC, Lone Star College) with the reason "a college, not a high school"
+- [ ] Signals: enrollment 0.3, Houston mentions 0.4, page views 0.3
+- [ ] Bellaire, Lamar, Carnegie Vanguard, St. John's, Kinkaid, Strake Jesuit and Katy High are in the list; REVIEW.md written; traps and gem left as proposals
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-### US-013: Prompt 4, mayors of Houston
-**Description:** As a player, I want every Houston mayor accepted so that history buffs can dive deep.
+### US-013: Prompt 3, Houston coffee shops
+**Description:** As a player, I want every real Houston coffee shop accepted, from Starbucks to the corner roaster.
 
 **Acceptance Criteria:**
-- [ ] Source: Wikipedia "List of mayors of Houston", every mayor once even if they served several terms
-- [ ] `people: true`: unique last names accepted
-- [ ] Signals: page views (mayors without an article get the lowest percentile)
-- [ ] Recent mayors (e.g. Sylvester Turner, Annise Parker) are tourist or commuter tier; REVIEW.md written
+- [ ] `pipeline/sources/osm.ts` queries the Overpass API once for `amenity=cafe` inside the City of Houston boundary and caches the result
+- [ ] `data/prompts/coffee-shops/overrides.json` holds:
+  - `extra`: well-known shops missing from OpenStreetMap. Start with Inversion, Paper Co., Retrospect, Greenway Coffee, Throughgood and Day 6, each with a source note.
+  - `exclude`: non-coffee places (boba and tea, frozen yogurt, donuts and kolaches, bakeries, restaurants), each with a reason
+  - `manual`: a familiarity score from 1 to 5 for every independent shop
+- [ ] Chains are merged to one answer per brand, with location count as a signal
+- [ ] Signals: location count 0.4, manual familiarity 0.6
+- [ ] `REVIEW.md` has a "Needs a human" section listing every answer with no manual score and every exclusion made by name pattern rather than by hand
+- [ ] `credits` includes "© OpenStreetMap contributors (ODbL)"
+- [ ] Starbucks is tourist tier; Catalina Coffee, Blacksmith and Boomtown Coffee are in the list
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-### US-014: Prompt 5, Houston Astros and Colt .45s players
-**Description:** As an Astros fan, I want any player who appeared for the team accepted so that deep-cut fans score big.
+### US-014: Prompts 4 and 5, Houston rappers and Astros players
+**Description:** As a player, I want rapper and Astros answer lists built from Wikipedia so that culture and sports are in week 1.
 
 **Acceptance Criteria:**
-- [ ] Sources: Category:Houston Astros players and Category:Houston Colt .45s players, with subcategories followed only if they are player lists
-- [ ] Display names drop Wikipedia disambiguators ("Chris Young (pitcher)" → "Chris Young")
-- [ ] `people: true`: unique last names accepted; shared last names (several Smiths) require the full name
-- [ ] Signals: page views
-- [ ] Jose Altuve, Jeff Bagwell, Craig Biggio, Nolan Ryan and Justin Verlander are tourist tier; REVIEW.md written
+- [ ] `pipeline/prompts/rappers.ts`:
+  - sources: Category:Rappers from Houston, the "Houston hip hop" article, and `extra` in overrides for metro-area artists (Travis Scott)
+  - aliases: Wikipedia redirects (real names, short names such as "Megan" for Megan Thee Stallion)
+  - groups as near misses; `people: false` (no last-name rule)
+  - signals: page views 0.6, Houston mentions 0.4
+  - Megan Thee Stallion, Travis Scott, Bun B, Paul Wall, Slim Thug, Z-Ro and DJ Screw are in the list
+- [ ] `pipeline/prompts/astros.ts`:
+  - sources: Category:Houston Astros players and Category:Houston Colt .45s players
+  - display names drop Wikipedia disambiguators ("Chris Young (pitcher)" → "Chris Young"); `people: true`
+  - signals: page views
+  - Jose Altuve, Jeff Bagwell, Craig Biggio, Nolan Ryan and Justin Verlander are tourist tier
+- [ ] REVIEW.md written for both; traps and gems left as proposals
 - [ ] Typecheck passes
 - [ ] Tests pass
 
@@ -382,7 +407,7 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Start screen: logo "HOUSTILLION", tagline, "Week N", countdown to the next reset, Play button, How to Play button
 - [ ] If this week's official run is finished, it also shows "See your results"
 - [ ] Mobile first: usable at 360 px wide; no horizontal scrolling
-- [ ] Footer: "Independent fan project. Not affiliated with Krillion, Newyorkcillion, the Houston Astros or MLB."
+- [ ] Footer: "Independent fan project. Not affiliated with Krillion, Newyorkcillion, the Houston Astros or MLB." plus a Credits link listing each prompt's `credits` (including "© OpenStreetMap contributors")
 - [ ] Typecheck passes
 - [ ] Verify in browser using dev-browser skill
 
@@ -498,6 +523,7 @@ Stories are in build order. Each one must be completable in one focused session.
 - FR-10: Stats must not be shown until at least 20 official runs exist for that week.
 - FR-11: No personal data is collected: no accounts, names, emails or stored IP addresses.
 - FR-12: Every hand decision about answer data (exclusion, alias, trap, gem, point fix) must be recorded in `overrides.json` with a reason.
+- FR-13: Data sources that require attribution (OpenStreetMap) must be credited on the site.
 
 ## 8. Non-Goals (v1)
 
@@ -538,7 +564,9 @@ Stories are in build order. Each one must be completable in one focused session.
 
 1. Tier names, emojis and zone names (placeholders above), and whether the gem should be called "Houstillion" or "One in 7 Million".
 2. Traps and gem for each prompt: proposed by the pipeline stories, confirmed by a Houstonian before launch.
-3. Is the week 1 prompt set right, and which prompts follow in week 2?
-4. Should "not on the list" end the round (as in the old prototype) or allow retries (as written here)?
-5. Domain name, and whether the old GitHub Pages site should redirect to the new one.
-6. Should replays be limited, or practice runs hidden from the start screen?
+3. Week 1 is now neighborhoods, high schools, coffee shops, rappers and Astros. Which backlog prompts make week 2?
+4. Coffee shops: city limits only, or the whole metro? Who does the manual familiarity pass (a Houstonian, or an LLM proposal that a Houstonian checks)?
+5. High schools: is the 9-county metro the right area, or Harris County only?
+6. Should "not on the list" end the round (as in the old prototype) or allow retries (as written here)?
+7. Domain name, and whether the old GitHub Pages site should redirect to the new one.
+8. Should replays be limited, or practice runs hidden from the start screen?
