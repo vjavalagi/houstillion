@@ -1,3 +1,7 @@
 .DS_Store
 data/neighborhoods/raw/houston_corpus.json.gz
 __pycache__/
+# Ralph working files (generated during runs)
+scripts/ralph/prd.json
+scripts/ralph/progress.txt
+scripts/ralph/.last-branch
