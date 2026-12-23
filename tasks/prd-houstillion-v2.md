@@ -82,7 +82,7 @@ Week 1 mixes five categories, the way Newyorkcillion does, and leans on things H
 |---|---|---|---|---|---|
 | 1 | Name a Houston neighborhood | geography | Wikipedia "List of neighborhoods in Houston" (88 super neighborhoods + A–Z list), Category:Neighborhoods in Houston | Houston-corpus mentions, page views | computed |
 | 2 | Name a Houston-area high school | education | NCES Common Core of Data (every public school) and NCES Private School Survey, for schools in the 9-county Houston metro; Wikipedia for aliases | enrollment, Houston-corpus mentions, page views | computed |
-| 3 | Name a Houston coffee shop | food | Overture Maps places (merges Meta, Microsoft, Foursquare and other sources) inside Houston city limits, plus hand additions for the few it misses | r/houston mentions, local article mentions, number of locations, manual familiarity score | computed, then a required manual pass |
+| 3 | Name a Houston coffee shop | food | Overture Maps places (merges Meta, Microsoft, Foursquare and other sources) inside Houston city limits, plus hand additions for the few it misses | local article mentions, number of locations, manual familiarity score | computed, then a required manual pass |
 | 4 | Name a rapper from Houston | culture | Wikipedia Category:Rappers from Houston and the "Houston hip hop" article, plus hand additions from the metro area (e.g. Travis Scott, Missouri City) | page views, Houston-corpus mentions | computed |
 | 5 | Name a Houston Astros (or Colt .45s) player | sports | Wikipedia Category:Houston Astros players and Category:Houston Colt .45s players | page views | computed |
 
@@ -94,7 +94,7 @@ Week 1 mixes five categories, the way Newyorkcillion does, and leans on things H
 
 - **High schools:** a "high school" is a campus that serves grade 12. Public and private both count. Answers are accepted with or without "High School", "HS" or "High" ("Lamar", "Lamar High", "Lamar HS"). Many names repeat across districts (Memorial, Westside, Lamar), so a shared name goes to the most familiar school, and the reveal says which ("Memorial → Memorial High School, Spring Branch ISD"). Middle schools, colleges and closed schools are near misses or exclusions with reasons.
 - **Coffee shops:** a coffee shop is a place whose main business is coffee drinks. Boba and tea shops, frozen yogurt, donut and kolache shops, bakeries and restaurants are excluded or near misses with reasons. Chains count once ("Starbucks" is one answer). Shops that have closed are excluded. The site credits Overture Maps Foundation (CDLA-Permissive-2.0) and Foursquare (Apache-2.0).
-- **Why Overture, not Google Maps or Yelp:** Google Maps Platform terms only allow caching place data briefly (30 days for coordinates), which rules out a stored answer list, and every request is billed. Yelp's API is also paid and restricts caching (to be re-checked if it is ever considered). Review counts from Google, Yelp or Foursquare would be the ideal popularity signal, but none of them allow storing it, so we use how often Houstonians write about a shop instead: Reddit mentions and local articles. Overture is open data. In a test on 2026-12-22 it had about 680 distinct coffee-shop names in the Houston area against about 200 in OpenStreetMap, and found 25 of 27 well-known local shops by name.
+- **Why Overture, not Google Maps or Yelp:** Google Maps Platform terms only allow caching place data briefly (30 days for coordinates), which rules out a stored answer list, and every request is billed. Yelp's API is also paid and restricts caching (to be re-checked if it is ever considered). Review counts from Google, Yelp or Foursquare would be the ideal popularity signal, but none of them allow storing it, so we use how often a shop is written about instead: local articles for now, and r/houston mentions later (see Later). Overture is open data. In a test on 2026-12-22 it had about 680 distinct coffee-shop names in the Houston area against about 200 in OpenStreetMap, and found 25 of 27 well-known local shops by name.
 - **Rappers:** individual artists only. Groups (UGK, Geto Boys, Screwed Up Click) are near misses: "a group: name one of its members". Stage names and real names are both accepted ("Travis Scott" or "Jacques Webster"). The last-name rule for people does not apply to stage names.
 - **Astros:** a "people" prompt: unique last names are accepted ("Altuve"), suffixes like Jr. are optional, and a last name shared by several players requires the full name.
 
@@ -274,12 +274,6 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] `pipeline/sources/overture.ts` reads the latest Overture Maps places release from its public S3 bucket with DuckDB (no account needed), filtered by bounding box and then by `taxonomy.primary` in `coffee_shop`, `coffee_roastery`, `espresso_bar`, plus `cafe` entries marked for review. Results are cached in `raw/` with the release id.
 - [ ] Keeps places inside the City of Houston boundary (US Census TIGER place boundary, public domain), with `confidence` ≥ 0.5 and `operating_status` not `permanently_closed`
 - [ ] Merges locations into one answer per shop: by `brand.wikidata` when present, otherwise by normalized name with branch suffixes removed ("Boomtown Coffee Main St." → Boomtown Coffee). Location count is kept as a signal.
-- [ ] `pipeline/sources/reddit.ts` counts r/houston posts and comments that mention each shop, using the Reddit Data API with OAuth:
-  - credentials come from `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` environment variables (in `.env`, which is git-ignored); they are never committed or logged
-  - one search per shop name and per distinctive alias, quoted, restricted to r/houston, all time; respects Reddit's rate limit (at most 60 requests a minute) and sends a descriptive User-Agent
-  - stores only the count, the query and the date per shop (no post text, usernames or links) in `raw/reddit_counts.json`
-  - with no credentials, the build reuses the cached counts, or fails with a message explaining how to set them up
-  - tests use fixture responses, no network
 - [ ] `pipeline/sources/articles.ts` measures local press coverage:
   - `data/prompts/coffee-shops/articles.json` lists URLs of Houston coffee roundups and reviews (Houston Chronicle, Houstonia, Eater Houston, CultureMap, Houston Press and similar), added by hand, each with publication and date
   - the script fetches each listed page once (cached in `raw/`), finds which shops on the answer list it names, and stores only the shop names per URL (no article text)
@@ -290,8 +284,8 @@ Stories are in build order. Each one must be completable in one focused session.
   - `exclude`: non-coffee places (cafeterias, bubble tea, internet cafés, bakeries and restaurants that also sell coffee), each with a reason
   - `manual`: a familiarity score from 1 to 5 for every independent shop, used to correct names the counts get wrong (e.g. "Blacksmith", whose mentions are not all about the coffee shop)
   - `searchTerms`: per shop, the exact phrases to search for when the name alone is ambiguous ("Blacksmith coffee", "Blacksmith Westheimer")
-- [ ] Signals: r/houston mentions 0.4, article mentions 0.25, location count 0.15, manual familiarity 0.2
-- [ ] `REVIEW.md` shows each shop's four signals and has a "Needs a human" section: every answer with no manual score, every place categorized only as `cafe`, every exclusion made by a rule rather than by hand, and shops whose Reddit count looks inflated by a common word in their name
+- [ ] Signals: article mentions 0.5, location count 0.2, manual familiarity 0.3
+- [ ] `REVIEW.md` shows each shop's four signals and has a "Needs a human" section: every answer with no manual score, every place categorized only as `cafe`, every exclusion made by a rule rather than by hand, and shops whose article count looks inflated by a common word in their name
 - [ ] `credits` includes Overture Maps Foundation (CDLA-Permissive-2.0) and Foursquare (Apache-2.0)
 - [ ] Starbucks is tourist tier; Catalina Coffee, Blacksmith, Boomtown Coffee, Inversion, Paper Co. and Retrospect are in the list
 - [ ] Typecheck passes
@@ -562,7 +556,7 @@ Stories are in build order. Each one must be completable in one focused session.
 - **Stack:** TypeScript everywhere. Vite builds the frontend (plain TypeScript or Preact, the developer's choice in US-001, kept small). Hono on a Cloudflare Worker serves the site and the API. Cloudflare D1 (SQLite) stores runs. Vitest runs the tests.
 - **Why Cloudflare:** one deploy for the site and API, a free tier that covers a small game, and D1 needs no separate database server. Accounts and deploys are done by the human (US-032).
 - **Answer files** are generated by the pipeline, committed in `data/prompts/<id>/answers.json`, and imported into the Worker at build time.
-- **Secrets:** API credentials (Reddit) live only in a git-ignored `.env` and are read by the pipeline on the developer's machine. The deployed Worker needs no third-party credentials.
+- **Secrets:** if a future source needs credentials, they live only in a git-ignored `.env`. The deployed Worker needs no third-party credentials.
 - **Wikipedia etiquette:** descriptive User-Agent, caching, at most one request per second, backoff on 429.
 - **Timezone:** week boundaries use America/Chicago, including daylight-saving changes.
 - **Ralph:** stories run in order on the branch `ralph/houstillion-v2`. The repo has no TypeScript until US-001, so US-001 creates the `typecheck` script.
@@ -575,12 +569,28 @@ Stories are in build order. Each one must be completable in one focused session.
 - The tier of the 10 most-given answers per prompt feels right to a Houstonian (tourist or commuter).
 - Adding a week of prompts takes under 2 hours following `docs/WEEKLY.md`.
 
-## 12. Open Questions
+## 12. Later (bookmarked, not in v1)
+
+### Reddit mentions as a popularity signal
+
+Deferred on 2026-12-23: not needed for the MVP. When picked up, add this to the coffee-shop prompt (and possibly others, e.g. high schools, rappers):
+
+- `pipeline/sources/reddit.ts` counts r/houston posts and comments that mention each shop, using the Reddit Data API with OAuth:
+  - credentials come from `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` environment variables (in `.env`, which is git-ignored); they are never committed or logged
+  - one search per shop name and per distinctive alias, quoted, restricted to r/houston, all time; respects Reddit's rate limit (at most 60 requests a minute) and sends a descriptive User-Agent
+  - stores only the count, the query and the date per shop (no post text, usernames or links) in `raw/reddit_counts.json`
+  - with no credentials, the build reuses the cached counts, or fails with a message explaining how to set them up
+  - tests use fixture responses, no network
+
+- Suggested coffee-shop weights once added: r/houston mentions 0.4, article mentions 0.25, location count 0.15, manual familiarity 0.2.
+- Needs: the project owner creates a Reddit "script" app (reddit.com/prefs/apps) and puts the keys in `.env`. If the game later runs ads, Reddit's commercial terms need checking.
+
+## 13. Open Questions
 
 1. Tier names, emojis and zone names (placeholders above), and whether the gem should be called "Houstillion" or "One in 7 Million".
 2. Traps and gem for each prompt: proposed by the pipeline stories, confirmed by a Houstonian before launch.
 3. Week 1 is now neighborhoods, high schools, coffee shops, rappers and Astros. Which backlog prompts make week 2?
-4. Coffee shops: city limits only, or the whole metro? Who does the manual familiarity pass (a Houstonian, or an LLM proposal that a Houstonian checks)? The Reddit app key must be created by the project owner; if the game later runs ads, Reddit's commercial terms need checking.
+4. Coffee shops: city limits only, or the whole metro? Who does the manual familiarity pass (a Houstonian, or an LLM proposal that a Houstonian checks)?
 5. High schools: is the 9-county metro the right area, or Harris County only?
 6. Should "not on the list" end the round (as in the old prototype) or allow retries (as written here)?
 7. Domain name, and whether the old GitHub Pages site should redirect to the new one.
