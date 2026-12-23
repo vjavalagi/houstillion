@@ -82,7 +82,7 @@ Week 1 mixes five categories, the way Newyorkcillion does, and leans on things H
 |---|---|---|---|---|---|
 | 1 | Name a Houston neighborhood | geography | Wikipedia "List of neighborhoods in Houston" (88 super neighborhoods + A–Z list), Category:Neighborhoods in Houston | Houston-corpus mentions, page views | computed |
 | 2 | Name a Houston-area high school | education | NCES Common Core of Data (every public school) and NCES Private School Survey, for schools in the 9-county Houston metro; Wikipedia for aliases | enrollment, Houston-corpus mentions, page views | computed |
-| 3 | Name a Houston coffee shop | food | OpenStreetMap cafés inside Houston city limits, plus a hand-curated list of well-known shops OpenStreetMap is missing | number of locations, manual familiarity score | computed, then a required manual pass |
+| 3 | Name a Houston coffee shop | food | Overture Maps places (merges Meta, Microsoft, Foursquare and other sources) inside Houston city limits, plus hand additions for the few it misses | number of locations, "best of" list mentions, manual familiarity score | computed, then a required manual pass |
 | 4 | Name a rapper from Houston | culture | Wikipedia Category:Rappers from Houston and the "Houston hip hop" article, plus hand additions from the metro area (e.g. Travis Scott, Missouri City) | page views, Houston-corpus mentions | computed |
 | 5 | Name a Houston Astros (or Colt .45s) player | sports | Wikipedia Category:Houston Astros players and Category:Houston Colt .45s players | page views | computed |
 
@@ -93,7 +93,8 @@ Week 1 mixes five categories, the way Newyorkcillion does, and leans on things H
 ### Prompt-specific rules
 
 - **High schools:** a "high school" is a campus that serves grade 12. Public and private both count. Answers are accepted with or without "High School", "HS" or "High" ("Lamar", "Lamar High", "Lamar HS"). Many names repeat across districts (Memorial, Westside, Lamar), so a shared name goes to the most familiar school, and the reveal says which ("Memorial → Memorial High School, Spring Branch ISD"). Middle schools, colleges and closed schools are near misses or exclusions with reasons.
-- **Coffee shops:** a coffee shop is a place whose main business is coffee drinks. Boba and tea shops, frozen yogurt, donut and kolache shops, bakeries and restaurants are excluded or near misses with reasons. Chains count once ("Starbucks" is one answer). Shops that have closed are excluded. OpenStreetMap data is © OpenStreetMap contributors (ODbL), and the site credits it.
+- **Coffee shops:** a coffee shop is a place whose main business is coffee drinks. Boba and tea shops, frozen yogurt, donut and kolache shops, bakeries and restaurants are excluded or near misses with reasons. Chains count once ("Starbucks" is one answer). Shops that have closed are excluded. The site credits Overture Maps Foundation (CDLA-Permissive-2.0) and Foursquare (Apache-2.0).
+- **Why Overture, not Google Maps or Yelp:** Google's and Yelp's terms don't allow storing their place data to build our own list, and they charge per request. Overture is open data. In a test on 2026-12-22 it had about 680 distinct coffee-shop names in the Houston area against about 200 in OpenStreetMap, and found 25 of 27 well-known local shops by name.
 - **Rappers:** individual artists only. Groups (UGK, Geto Boys, Screwed Up Click) are near misses: "a group: name one of its members". Stage names and real names are both accepted ("Travis Scott" or "Jacques Webster"). The last-name rule for people does not apply to stage names.
 - **Astros:** a "people" prompt: unique last names are accepted ("Altuve"), suffixes like Jr. are optional, and a last name shared by several players requires the full name.
 
@@ -270,18 +271,20 @@ Stories are in build order. Each one must be completable in one focused session.
 **Description:** As a player, I want every real Houston coffee shop accepted, from Starbucks to the corner roaster.
 
 **Acceptance Criteria:**
-- [ ] `pipeline/sources/osm.ts` queries the Overpass API once for `amenity=cafe` inside the City of Houston boundary and caches the result
+- [ ] `pipeline/sources/overture.ts` reads the latest Overture Maps places release from its public S3 bucket with DuckDB (no account needed), filtered by bounding box and then by `taxonomy.primary` in `coffee_shop`, `coffee_roastery`, `espresso_bar`, plus `cafe` entries marked for review. Results are cached in `raw/` with the release id.
+- [ ] Keeps places inside the City of Houston boundary (US Census TIGER place boundary, public domain), with `confidence` ≥ 0.5 and `operating_status` not `permanently_closed`
+- [ ] Merges locations into one answer per shop: by `brand.wikidata` when present, otherwise by normalized name with branch suffixes removed ("Boomtown Coffee Main St." → Boomtown Coffee). Location count is kept as a signal.
 - [ ] `data/prompts/coffee-shops/overrides.json` holds:
-  - `extra`: well-known shops missing from OpenStreetMap. Start with Inversion, Paper Co., Retrospect, Greenway Coffee, Throughgood and Day 6, each with a source note.
-  - `exclude`: non-coffee places (boba and tea, frozen yogurt, donuts and kolaches, bakeries, restaurants), each with a reason
+  - `extra`: shops Overture misses (start with Throughgood Coffee and Mercantile), each with a source note
+  - `exclude`: non-coffee places (cafeterias, bubble tea, internet cafés, bakeries and restaurants that also sell coffee), each with a reason
+  - `bestOf`: for each shop, the number of local "best coffee in Houston" roundups that name it, with the list URLs (names and URLs only, no copied text)
   - `manual`: a familiarity score from 1 to 5 for every independent shop
-- [ ] Chains are merged to one answer per brand, with location count as a signal
-- [ ] Signals: location count 0.4, manual familiarity 0.6
-- [ ] `REVIEW.md` has a "Needs a human" section listing every answer with no manual score and every exclusion made by name pattern rather than by hand
-- [ ] `credits` includes "© OpenStreetMap contributors (ODbL)"
-- [ ] Starbucks is tourist tier; Catalina Coffee, Blacksmith and Boomtown Coffee are in the list
+- [ ] Signals: location count 0.3, best-of mentions 0.3, manual familiarity 0.4
+- [ ] `REVIEW.md` has a "Needs a human" section: every answer with no manual score, every place categorized only as `cafe`, and every exclusion made by a rule rather than by hand
+- [ ] `credits` includes Overture Maps Foundation (CDLA-Permissive-2.0) and Foursquare (Apache-2.0)
+- [ ] Starbucks is tourist tier; Catalina Coffee, Blacksmith, Boomtown Coffee, Inversion, Paper Co. and Retrospect are in the list
 - [ ] Typecheck passes
-- [ ] Tests pass
+- [ ] Tests pass (with a small fixture file, no network)
 
 ### US-014: Prompts 4 and 5, Houston rappers and Astros players
 **Description:** As a player, I want rapper and Astros answer lists built from Wikipedia so that culture and sports are in week 1.
@@ -407,7 +410,7 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Start screen: logo "HOUSTILLION", tagline, "Week N", countdown to the next reset, Play button, How to Play button
 - [ ] If this week's official run is finished, it also shows "See your results"
 - [ ] Mobile first: usable at 360 px wide; no horizontal scrolling
-- [ ] Footer: "Independent fan project. Not affiliated with Krillion, Newyorkcillion, the Houston Astros or MLB." plus a Credits link listing each prompt's `credits` (including "© OpenStreetMap contributors")
+- [ ] Footer: "Independent fan project. Not affiliated with Krillion, Newyorkcillion, the Houston Astros or MLB." plus a Credits link listing each prompt's `credits` (including Overture Maps Foundation and Foursquare)
 - [ ] Typecheck passes
 - [ ] Verify in browser using dev-browser skill
 
@@ -523,7 +526,7 @@ Stories are in build order. Each one must be completable in one focused session.
 - FR-10: Stats must not be shown until at least 20 official runs exist for that week.
 - FR-11: No personal data is collected: no accounts, names, emails or stored IP addresses.
 - FR-12: Every hand decision about answer data (exclusion, alias, trap, gem, point fix) must be recorded in `overrides.json` with a reason.
-- FR-13: Data sources that require attribution (OpenStreetMap) must be credited on the site.
+- FR-13: Data sources that require attribution (Overture Maps, Foursquare) must be credited on the site.
 
 ## 8. Non-Goals (v1)
 
