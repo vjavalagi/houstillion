@@ -1,0 +1,19 @@
+## Codebase Patterns
+- Read the root `CLAUDE.md` for layout, tsconfig and test conventions.
+- Frontend is plain TypeScript (no Preact). Tests are colocated `*.test.ts`; run pipeline scripts with `tsx`.
+- Story numbers in `prd.json` and `tasks/prd-houstillion-v2.md` differ from US-012 on (prd.json splits some stories). prd.json notes the PRD number in each description.
+
+# Ralph Progress Log
+Started: Thu Dec 24 17:17:45 CST 2026
+---
+
+## 2026-12-24 17:20 CST - US-001
+- Removed the prototype and set up TypeScript 7, Vite 8, Vitest 5, Wrangler 4 and Hono 5, with the folder layout, a placeholder test, a new README and a root CLAUDE.md
+- Files changed: package.json, package-lock.json, tsconfig.json, vite.config.ts, vitest.config.ts, .gitignore, README.md, CLAUDE.md, src/**, pipeline/build-prompt.ts, data/.gitkeep; old prototype files deleted
+- Checked: typecheck, tests and build pass; the dev server serves the page and script. Manual browser verification needed (no browser was used).
+- **Learnings for future iterations:**
+  - `package.json`, `docs/PLAN.md` and `scripts/build_neighborhoods.py` were already absent on this branch
+  - `data/` held only the git-ignored prototype corpus (about 11 MB). It was moved to `~/.Trash/houstillion-prototype-data`, not erased
+  - `build:prompt` is a stub that exits 1 until US-009. Zod is not installed yet (US-002). `npm run dev` runs only the frontend until US-021 adds the Worker and its Wrangler config
+  - `npm run build` writes to `dist/web/`
+---

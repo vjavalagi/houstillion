@@ -1,53 +1,35 @@
 # Houstillion
 
-A daily Houston trivia game. You get seven prompts with 25 seconds each, like "Name a Houston bayou" or "Name a Houston Astro". Any correct answer counts, but the rarer the answer, the deeper you dive.
+A weekly Houston trivia game. Everyone gets the same 5 prompts, like "Name a Houston neighborhood", with 25 seconds each. Any correct answer counts, but the rarer the answer, the more it scores and the deeper you dive. New prompts arrive every Monday at midnight Houston time.
 
-Independent fan project, inspired by the rare-answer format of games like Krillion. Not affiliated with Krillion, the Houston Astros or MLB.
+This is v2, a full rebuild that is still in progress. The spec is in [`tasks/prd-houstillion-v2.md`](tasks/prd-houstillion-v2.md).
 
-**Play it:** https://vjavalagi.github.io/houstillion/
+Independent fan project, inspired by the rare-answer format of games like Newyorkcillion and Krillion. Not affiliated with either of them, the Houston Astros or MLB.
 
-## Play
+## Setup
 
-Open `index.html` in a browser. There is no build step and nothing to install.
-
-To serve it locally (needed for the share link to include a URL):
+Needs Node 22 or later.
 
 ```sh
-python3 -m http.server 8000
-# then open http://localhost:8000
+npm install
 ```
 
-It is a static site, so it deploys as-is to GitHub Pages, Netlify or Vercel.
+## Commands
 
-## Modes
+| Command | What it does |
+|---|---|
+| `npm run dev` | Runs the site locally and prints its URL |
+| `npm run build` | Builds the site into `dist/web/` |
+| `npm run typecheck` | Checks the TypeScript types |
+| `npm test` | Runs the tests |
+| `npm run build:prompt <id>` | Builds one prompt's answer file (not implemented yet) |
 
-- **Daily dive**: the same 7 prompts for everyone, picked from the date in Houston time (America/Chicago). One attempt per day, saved in the browser.
-- **Unlimited**: 7 random prompts, as many rounds as you want.
-- The timer can be turned off on the start screen.
+## Layout
 
-## Scoring
-
-| Points | Tier | Share emoji |
-|---|---|---|
-| 100 | Houstillion | 🚀 |
-| 85 | Deep Bayou | 🟧 |
-| 60 | Feeder Road | 🟨 |
-| 30 | Inside the Loop | 🟦 |
-| 10 | Rush Hour | ⬜ |
-| 0 | Dry Land (wrong, pass or time out) | ⬛ |
-
-Each point is one foot of depth, so the maximum is 700 ft. Ranks: Tourist (0+), Transplant (150+), Local (300+), Born & Raised (450+), Houstillionaire (600+).
-
-## Adding or editing prompts
-
-Everything lives in `js/prompts.js`. Each answer is written as `"Canonical Name|alias|alias"` under its point tier. Matching ignores case, accents, punctuation and a leading "the", and forgives small typos. Set `people: true` to accept unique last names, and use `strip` for filler words like "bayou" or "park".
-
-After editing, run the checks:
-
-```sh
-node tests/match.test.js
-```
-
-## About the rarity tiers
-
-The tiers are hand-estimated for now. A good next step is to rank answers by real data, for example Wikipedia page views over the last 60 days: the most-viewed answers get 10, the least-viewed get 100. Even better, once the game has players, rank by how often people actually give each answer.
+| Folder | Contents |
+|---|---|
+| `src/shared/` | Code used by both the frontend and the backend |
+| `src/worker/` | Backend: a Hono app for Cloudflare Workers |
+| `src/web/` | Frontend: plain TypeScript, built with Vite |
+| `pipeline/` | Scripts that build the answer data |
+| `data/` | Generated answer files and the weekly schedule |
