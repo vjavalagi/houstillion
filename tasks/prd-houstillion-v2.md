@@ -9,6 +9,8 @@ v2 is a full rebuild from scratch. It replaces the current prototype entirely. I
 - **5 prompts per week**, the same for everyone, changing every Monday at midnight Houston time.
 - **A small backend** that judges answers (so answer lists are never sent to the browser), records each player's run, and shows player stats such as "top 12%" and "31% of players said Montrose".
 - **Rarity computed from data, then a manual pass**, the way Newyorkcillion and Krillion describe it: an answer's tier comes from how often it turns up in what people read and write, not from what other players type.
+- **Only verifiable prompts.** A prompt is used only if its answer list comes from an official record with a clear yes/no rule, and its rarity comes from measured numbers. Every prompt must pass an admission check before it can be scheduled (section 5).
+- **Unknown answers are never called wrong.** If the game doesn't recognize an answer, it says so, logs it for review, and lets the player keep trying. Real answers found in the log are added for future weeks.
 
 ### How Newyorkcillion works (the model we follow)
 
@@ -25,7 +27,8 @@ Gathered from its public page code and the Krillion developer's own answers:
 ## 2. Goals
 
 - A complete, playable weekly game: 5 prompts, 25 seconds each, one scored answer per prompt.
-- Answer lists that are as complete as their sources allow, so that a fair answer is rarely rejected.
+- Answer lists that come from official, complete sources, so that a fair answer is rarely missing.
+- Rarity that can be defended with data: every computed tier traces back to measured numbers stored with the answer.
 - Rarity tiers that feel right to a Houstonian: obvious answers score low, real deep cuts score high.
 - Answers are judged on the server, so players cannot read the answer list in the browser.
 - Player stats after each run: score percentile among the week's players and what share of players gave each answer.
@@ -46,6 +49,9 @@ Gathered from its public page code and the Krillion developer's own answers:
 | Week | Monday 00:00 to the next Monday 00:00 in America/Chicago. Each week has an id like `2027-W02` (ISO week). |
 | Run | One player's play through the week's 5 prompts. |
 | Official run | A player's first completed run of a week. Only official runs count in stats. |
+| Admission check | The automated test a prompt must pass before it can be scheduled (section 5). |
+| Unmatched answer | Text a player submitted that matched no answer and no near miss. Logged anonymously for weekly review. |
+| Evidence | The numbers and reasons behind an answer's tier, stored on the server and in REVIEW.md, never shown to players. |
 
 ## 4. Game Rules
 
@@ -54,7 +60,7 @@ Gathered from its public page code and the Krillion developer's own answers:
   - **Accepted (exact or alias):** the answer locks in and the round ends.
   - **Possible typo:** the game asks "Did you mean Montrose?". Yes locks it in. No lets the player keep typing. The timer keeps running.
   - **Near miss:** the game shows the reason ("Bellaire: its own city, not part of Houston") and the player may try again while time remains.
-  - **Not on the list:** the game says so ("Narnia isn't on our list") and the player may try again while time remains.
+  - **Not recognized:** the game says "We don't have that one. We've logged it for review." and the player may try again while time remains. The text is logged (without the player id) so missing answers can be added for future weeks. It is never called wrong.
   - **Pass** ends the round with 0. **Timer reaching 0** ends the round with 0.
 - **Score.** The sum of the 5 rounds' points, 0 to 500.
 - **Depth zones** by total score: Skyline 0–105, Street Level 106–180, The Tunnels 181–250, The Bayou 251–320, The Deep 321–500.
@@ -74,31 +80,47 @@ Gathered from its public page code and the Krillion developer's own answers:
 
 Names, emojis and zone names are placeholders until confirmed (see Open Questions).
 
-## 5. Week 1 Prompts (launch set)
+## 5. Prompt Data Standard
 
-Week 1 mixes five categories, the way Newyorkcillion does, and leans on things Houstonians argue about.
+A prompt can be scheduled only if it passes all five checks below. The first four are automated in `npm run check:prompt <id>` (US-010). The fifth is done by a person before launch.
 
-| # | Prompt | Category | Main sources | Signals | How rarity is set |
+| Check | Rule | How it is checked |
+|---|---|---|
+| 1. Official source | The answer list comes from an official record (a government body, a league, or an official registry), or from a reference list that cites one. The source, its URL and the date it was retrieved are recorded in the prompt file. | `source` field present and complete |
+| 2. Clear yes/no rule | One sentence decides whether something counts, e.g. "played at least one MLB game for the Colt .45s or Astros". | `rule` field present |
+| 3. Measured rarity | At least one signal is a measured number, not a judgment, and at least 90% of answers have a value for it. There is no manual familiarity score; hand decisions are limited to the trap, the gem and a few point fixes, each with a reason. | coverage computed in the build |
+| 4. Signals agree | When a prompt has two or more signals, the ranks they give must broadly agree (Spearman correlation ≥ 0.4 between each pair). Strong disagreement means the rarity is noise. | correlation computed in the build |
+| 5. Spot test | Before launch, at least 3 Houstonians each name 5 answers without looking. Any real answer missing from the list must be added, or the prompt is held. | `spotTest` recorded in overrides |
+
+A prompt that fails is not played. It is either fixed (a better source or signal) or parked in section 13 with the reason.
+
+## 6. Week 1 Prompts (launch set)
+
+Week 1 mixes five categories, the way Newyorkcillion does. Every prompt uses a closed, official answer list and at least one hard-number signal, like Newyorkcillion's ridership, acreage and height signals.
+
+| # | Prompt | Category | Answer list (official source) | Signals | Yes/no rule |
 |---|---|---|---|---|---|
-| 1 | Name a Houston neighborhood | geography | Wikipedia "List of neighborhoods in Houston" (88 super neighborhoods + A–Z list), Category:Neighborhoods in Houston | Houston-corpus mentions, page views | computed |
-| 2 | Name a Houston-area high school | education | NCES Common Core of Data (every public school) and NCES Private School Survey, for schools in the 9-county Houston metro; Wikipedia for aliases | enrollment, Houston-corpus mentions, page views | computed |
-| 3 | Name a Houston coffee shop | food | Overture Maps places (merges Meta, Microsoft, Foursquare and other sources) inside Houston city limits, plus hand additions for the few it misses | local article mentions, number of locations, manual familiarity score | computed, then a required manual pass |
-| 4 | Name a rapper from Houston | culture | Wikipedia Category:Rappers from Houston and the "Houston hip hop" article, plus hand additions from the metro area (e.g. Travis Scott, Missouri City) | page views, Houston-corpus mentions | computed |
-| 5 | Name a Houston Astros (or Colt .45s) player | sports | Wikipedia Category:Houston Astros players and Category:Houston Colt .45s players | page views | computed |
+| 1 | Name a Houston neighborhood | geography | City of Houston's 88 super neighborhoods (Planning & Development), plus Wikipedia "List of neighborhoods in Houston" and Category:Neighborhoods in Houston | Houston-corpus mentions, page views | a neighborhood inside Houston city limits on one of those lists |
+| 2 | Name a Houston-area high school | education | NCES Common Core of Data (every public school) and NCES Private School Survey, 9-county Houston metro | enrollment, Houston-corpus mentions, page views | an open campus that serves grade 12 in the 9 counties |
+| 3 | Name a Houston skyscraper | landmarks | Wikipedia "List of tallest buildings in Houston" (main ranked table, which cites the Council on Tall Buildings and Urban Habitat) | height, page views, Houston-corpus mentions | a completed building in that table |
+| 4 | Name a Houston park | outdoors | Houston Parks and Recreation Department (HPARD) Park Inventory (382 parks, February 2025, with acreage) | acreage, page views, Houston-corpus mentions | a park on the HPARD inventory |
+| 5 | Name a Houston Astros (or Colt .45s) player | sports | Chadwick Baseball Bureau's Baseball Databank (every MLB appearance), plus Wikipedia Category:Houston Astros players for the latest season | games played for Houston, page views | played at least one MLB game for the Colt .45s or Astros |
 
-**Why these:** high schools and coffee shops are personal: everyone has theirs, so deep cuts are common and satisfying. Rappers and the Astros are core Houston identity. Neighborhoods anchor the set.
+**Why these:** each has a complete official list and a measured number behind its rarity. Height and acreage are the same kind of signal Newyorkcillion uses for its buildings and parks prompts. Neighborhoods and high schools are personal (everyone has theirs), and the Astros are core Houston identity.
 
-**Backlog for later weeks** (sources checked, all good): METRORail stations, cities and towns in Greater Houston, mayors of Houston, tallest buildings (height signal), parks (acreage signal), Houston Rockets players, shopping malls, music venues, festivals, freeways.
+**Backlog for later weeks** (must pass the data standard before use): METRORail stations (closed list; per-station ridership still to be checked), cities in Greater Houston (Census population), mayors of Houston, Houston Rockets / Texans / Oilers players (games played), bayous (Harris County Flood Control District watersheds), shopping malls, music venues (capacity), freeways.
+
+**Parked (failed the standard):** coffee shops and rappers from Houston. See section 13.
 
 ### Prompt-specific rules
 
+- **Neighborhoods:** the 88 official super neighborhoods set the boundary: an answer outside the city (Bellaire, Pasadena, The Woodlands) is a near miss with a reason.
 - **High schools:** a "high school" is a campus that serves grade 12. Public and private both count. Answers are accepted with or without "High School", "HS" or "High" ("Lamar", "Lamar High", "Lamar HS"). Many names repeat across districts (Memorial, Westside, Lamar), so a shared name goes to the most familiar school, and the reveal says which ("Memorial → Memorial High School, Spring Branch ISD"). Middle schools, colleges and closed schools are near misses or exclusions with reasons.
-- **Coffee shops:** a coffee shop is a place whose main business is coffee drinks. Boba and tea shops, frozen yogurt, donut and kolache shops, bakeries and restaurants are excluded or near misses with reasons. Chains count once ("Starbucks" is one answer). Shops that have closed are excluded. The site credits Overture Maps Foundation (CDLA-Permissive-2.0) and Foursquare (Apache-2.0).
-- **Why Overture, not Google Maps or Yelp:** Google Maps Platform terms only allow caching place data briefly (30 days for coordinates), which rules out a stored answer list, and every request is billed. Yelp's API is also paid and restricts caching (to be re-checked if it is ever considered). Review counts from Google, Yelp or Foursquare would be the ideal popularity signal, but none of them allow storing it, so we use how often a shop is written about instead: local articles for now, and r/houston mentions later (see Later). Overture is open data. In a test on 2026-12-22 it had about 680 distinct coffee-shop names in the Houston area against about 200 in OpenStreetMap, and found 25 of 27 well-known local shops by name.
-- **Rappers:** individual artists only. Groups (UGK, Geto Boys, Screwed Up Click) are near misses: "a group: name one of its members". Stage names and real names are both accepted ("Travis Scott" or "Jacques Webster"). The last-name rule for people does not apply to stage names.
+- **Skyscrapers:** current and former names are both accepted ("Williams Tower" or "Transco Tower"; "JPMorgan Chase Tower" or "Texas Commerce Tower"). Buildings under construction, demolished buildings and buildings outside the table are near misses with a reason. The Astrodome and stadiums are near misses: "a stadium, not a skyscraper".
+- **Parks:** "Park" is optional ("Hermann", "Memorial"). Parks run by Harris County, the state or a private group, and not on the HPARD inventory, are near misses with the owner named ("Terry Hershey Park: a Harris County park"). If a famous city-owned park is missing from the inventory (for example one run by a conservancy), it is added in `extra` with a source note.
 - **Astros:** a "people" prompt: unique last names are accepted ("Altuve"), suffixes like Jr. are optional, and a last name shared by several players requires the full name.
 
-## 6. User Stories
+## 7. User Stories
 
 Stories are in build order. Each one must be completable in one focused session. "Typecheck passes" means `npm run typecheck`. "Tests pass" means `npm test`.
 
@@ -124,10 +146,11 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] `src/shared/schema.ts` defines, with zod:
   - `Tier`: `tourist | too-clever | commuter | local | native | gem`
   - `Signal`: `{ source, value, asOf }`
-  - `Answer`: `{ id, name, aliases, signals, familiarity, predictedShare, tier, points, tierSource: computed | trap | gem | override, notes?, fact? }`
+  - `Answer`: `{ id, name, aliases, signals, familiarity, predictedShare, tier, points, tierSource: computed | trap | gem | override, notes?, fact? }`. `signals`, `familiarity`, `predictedShare` and `notes` are the answer's evidence: server-only, never sent to the browser.
   - `NearMiss`: `{ name, aliases, reason }`
-  - `PromptFile`: `{ id, text, category, people, ambiguity: most-familiar | reject, stripWords, built, sources, credits, answers, nearMisses }`
-  - `Signal.source` includes `manual` (a hand-set familiarity score from 1 to 5)
+  - `PromptFile`: `{ id, text, category, people, ambiguity: most-familiar | reject, stripWords, built, source: { name, url, authority, retrieved }, rule, sources, credits, answers, nearMisses, admission }`
+  - `Signal.source` is a measured source only (`page-views`, `houston-mentions`, `enrollment`, `height`, `acreage`, `games-played`, ...). There is no manual familiarity signal.
+  - `admission`: the result of the admission check (coverage per signal, correlation per signal pair, spot-test status)
   - `Schedule`: list of `{ weekId, promptIds }`
 - [ ] Each type exported both as a zod schema and a TypeScript type
 - [ ] Tests: a valid sample parses; a prompt file with two gems, or a points value that does not match its tier, fails
@@ -224,11 +247,28 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-### US-010: Prompt 1, Houston neighborhoods
+### US-010: Prompt admission check
+**Description:** As a content editor, I want every prompt tested against the data standard so that we never ship a prompt whose answers or rarity we can't defend.
+
+**Acceptance Criteria:**
+- [ ] `npm run check:prompt <id>` (also run automatically at the end of `build:prompt`) checks the built prompt file against section 5:
+  - `source` has name, url, authority and retrieved date; `rule` is a non-empty sentence
+  - at least one signal covers ≥ 90% of answers
+  - every pair of signals has Spearman rank correlation ≥ 0.4 (computed on answers that have both)
+  - hand-set tiers: exactly one gem, at most 3 traps, point fixes on at most 5% of answers, each with a reason
+- [ ] Results are written into the prompt file's `admission` field and a "Data standard" table at the top of REVIEW.md (pass/fail per check, with the numbers)
+- [ ] Fails with a clear message naming the check that failed; thresholds live in one config object
+- [ ] `spotTest` (date, number of testers, missing answers found) is read from overrides; when absent the check reports "spot test pending" as a warning, and `--launch` turns that warning into a failure
+- [ ] Tests: a passing fixture, and one failing fixture per check
+- [ ] Typecheck passes
+- [ ] Tests pass
+
+### US-011: Prompt 1, Houston neighborhoods
 **Description:** As a player, I want a complete list of Houston neighborhoods so that any real neighborhood counts.
 
 **Acceptance Criteria:**
-- [ ] Sources: the 88 super neighborhoods table and the A–Z list on "List of neighborhoods in Houston", Category:Neighborhoods in Houston, Category:Gated communities in Houston
+- [ ] Sources: the 88 super neighborhoods table and the A–Z list on "List of neighborhoods in Houston", Category:Neighborhoods in Houston, Category:Gated communities in Houston. `source.authority` names the City of Houston Planning & Development Department's super neighborhood list.
+- [ ] Rule: "a neighborhood inside Houston city limits on one of those lists"
 - [ ] Rules:
   - "A/B" rows become separate answers
   - "Greater X" and "X Area" become X, with the long form kept as an alias
@@ -240,10 +280,11 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Signals: Houston mentions (weight 0.6), page views (weight 0.4)
 - [ ] Builds at least 250 answers. Montrose, River Oaks, the Heights, Third Ward and Downtown are tourist tier. "The Heights", "EaDo", "Galleria" and "3rd Ward" are accepted as aliases.
 - [ ] Traps and gem are left as proposals marked `"proposed": true` in overrides, for human confirmation
+- [ ] Passes `check:prompt` (spot test may be pending)
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-### US-011: Prompt 2, Houston-area high schools (data)
+### US-012: Prompt 2, Houston-area high schools (data)
 **Description:** As a developer, I want a complete list of high schools in the Houston metro so that any real school counts.
 
 **Acceptance Criteria:**
@@ -254,70 +295,71 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-### US-012: Prompt 2, Houston-area high schools (prompt)
+### US-013: Prompt 2, Houston-area high schools (prompt)
 **Description:** As a player, I want "Lamar", "Lamar High" and "Lamar HS" all accepted and shared names resolved sensibly.
 
 **Acceptance Criteria:**
-- [ ] `pipeline/prompts/high-schools.ts` builds on US-011 with strip words "high school", "high", "hs", "senior high", "secondary", and `ambiguity: most-familiar`
+- [ ] `pipeline/prompts/high-schools.ts` builds on US-012 with strip words "high school", "high", "hs", "senior high", "secondary", and `ambiguity: most-familiar`
 - [ ] Wikipedia redirects add aliases (e.g. "St. John's" for St. John's School, "Kinkaid")
 - [ ] The judge result for a shared name includes the district so the reveal can say which school was counted
 - [ ] Near misses: Houston-area colleges and universities (Rice, University of Houston, Texas Southern, HCC, Lone Star College) with the reason "a college, not a high school"
 - [ ] Signals: enrollment 0.3, Houston mentions 0.4, page views 0.3
 - [ ] Bellaire, Lamar, Carnegie Vanguard, St. John's, Kinkaid, Strake Jesuit and Katy High are in the list; REVIEW.md written; traps and gem left as proposals
+- [ ] Runs `check:prompt`. If the signals-agree check fails (enrollment measures size, not fame), try dropping enrollment or changing weights; if it still fails, record the result in progress.txt and leave the prompt unscheduled for a human to decide
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-### US-013: Prompt 3, Houston coffee shops
-**Description:** As a player, I want every real Houston coffee shop accepted, from Starbucks to the corner roaster.
+### US-014: Prompt 3, Houston skyscrapers
+**Description:** As a player, I want every tall Houston building accepted, by its current or former name.
 
 **Acceptance Criteria:**
-- [ ] `pipeline/sources/overture.ts` reads the latest Overture Maps places release from its public S3 bucket with DuckDB (no account needed), filtered by bounding box and then by `taxonomy.primary` in `coffee_shop`, `coffee_roastery`, `espresso_bar`, plus `cafe` entries marked for review. Results are cached in `raw/` with the release id.
-- [ ] Keeps places inside the City of Houston boundary (US Census TIGER place boundary, public domain), with `confidence` ≥ 0.5 and `operating_status` not `permanently_closed`
-- [ ] Merges locations into one answer per shop: by `brand.wikidata` when present, otherwise by normalized name with branch suffixes removed ("Boomtown Coffee Main St." → Boomtown Coffee). Location count is kept as a signal.
-- [ ] `pipeline/sources/articles.ts` measures local press coverage:
-  - `data/prompts/coffee-shops/articles.json` lists URLs of Houston coffee roundups and reviews (Houston Chronicle, Houstonia, Eater Houston, CultureMap, Houston Press and similar), added by hand, each with publication and date
-  - the script fetches each listed page once (cached in `raw/`), finds which shops on the answer list it names, and stores only the shop names per URL (no article text)
-  - the signal is the number of distinct articles naming a shop, with articles older than 3 years counting half
-  - tests with a saved fixture page
-- [ ] `data/prompts/coffee-shops/overrides.json` holds:
-  - `extra`: shops Overture misses (start with Throughgood Coffee and Mercantile), each with a source note
-  - `exclude`: non-coffee places (cafeterias, bubble tea, internet cafés, bakeries and restaurants that also sell coffee), each with a reason
-  - `manual`: a familiarity score from 1 to 5 for every independent shop, used to correct names the counts get wrong (e.g. "Blacksmith", whose mentions are not all about the coffee shop)
-  - `searchTerms`: per shop, the exact phrases to search for when the name alone is ambiguous ("Blacksmith coffee", "Blacksmith Westheimer")
-- [ ] Signals: article mentions 0.5, location count 0.2, manual familiarity 0.3
-- [ ] `REVIEW.md` shows each shop's four signals and has a "Needs a human" section: every answer with no manual score, every place categorized only as `cafe`, every exclusion made by a rule rather than by hand, and shops whose article count looks inflated by a common word in their name
-- [ ] `credits` includes Overture Maps Foundation (CDLA-Permissive-2.0) and Foursquare (Apache-2.0)
-- [ ] Starbucks is tourist tier; Catalina Coffee, Blacksmith, Boomtown Coffee, Inversion, Paper Co. and Retrospect are in the list
+- [ ] `pipeline/prompts/skyscrapers.ts` reads the main ranked table of "List of tallest buildings in Houston" (wikitext, cached), one answer per completed building, recording height in feet
+- [ ] Aliases: former names listed in the table or article (e.g. "Transco Tower" for Williams Tower, "Texas Commerce Tower" for JPMorgan Chase Tower), plus Wikipedia redirects that share a distinctive word
+- [ ] Strip words "tower", "building", "plaza" are not stripped (they distinguish buildings); "the" and "houston" are
+- [ ] Near misses: buildings under construction or demolished, stadiums (Astrodome, NRG Stadium, Minute Maid Park / Daikin Park): "a stadium, not a skyscraper"
+- [ ] Signals: height 0.4, page views 0.3, Houston mentions 0.3
+- [ ] Williams Tower, JPMorgan Chase Tower, Wells Fargo Plaza and Bank of America Center are in the list; REVIEW.md written; traps and gem left as proposals
+- [ ] Passes `check:prompt` (spot test may be pending)
 - [ ] Typecheck passes
-- [ ] Tests pass (with a small fixture file, no network)
+- [ ] Tests pass (with a saved fixture table, no network)
 
-### US-014: Prompts 4 and 5, Houston rappers and Astros players
-**Description:** As a player, I want rapper and Astros answer lists built from Wikipedia so that culture and sports are in week 1.
+### US-015: Prompt 4, Houston parks
+**Description:** As a player, I want every city park accepted, from Memorial Park to the pocket park down the street.
 
 **Acceptance Criteria:**
-- [ ] `pipeline/prompts/rappers.ts`:
-  - sources: Category:Rappers from Houston, the "Houston hip hop" article, and `extra` in overrides for metro-area artists (Travis Scott)
-  - aliases: Wikipedia redirects (real names, short names such as "Megan" for Megan Thee Stallion)
-  - groups as near misses; `people: false` (no last-name rule)
-  - signals: page views 0.6, Houston mentions 0.4
-  - Megan Thee Stallion, Travis Scott, Bun B, Paul Wall, Slim Thug, Z-Ro and DJ Screw are in the list
-- [ ] `pipeline/prompts/astros.ts`:
-  - sources: Category:Houston Astros players and Category:Houston Colt .45s players
-  - display names drop Wikipedia disambiguators ("Chris Young (pitcher)" → "Chris Young"); `people: true`
-  - signals: page views
-  - Jose Altuve, Jeff Bagwell, Craig Biggio, Nolan Ryan and Justin Verlander are tourist tier
-- [ ] REVIEW.md written for both; traps and gems left as proposals
+- [ ] `pipeline/sources/hpard.ts` reads the HPARD Park Inventory PDF (houstontx.gov parks site, cached in `raw/` with its date) and extracts park name and total acres; if the PDF can't be parsed reliably, it reads the HPARD "Park Sites" pages instead and records which was used
+- [ ] One answer per park; "Park" is a strip word; aliases from Wikipedia redirects
+- [ ] Near misses: well-known non-city parks with their owner (Terry Hershey Park and Bear Creek Pioneers Park: Harris County; Brazos Bend: a state park)
+- [ ] `extra` in overrides for a famous city-owned park missing from the inventory, each with a source note
+- [ ] Signals: acreage 0.3, page views 0.35, Houston mentions 0.35
+- [ ] Memorial Park, Hermann Park, Buffalo Bayou Park and Discovery Green are in the list (via `extra` if needed); REVIEW.md written; traps and gem left as proposals
+- [ ] `credits` includes the City of Houston Parks and Recreation Department
+- [ ] Passes `check:prompt` (spot test may be pending)
 - [ ] Typecheck passes
-- [ ] Tests pass
+- [ ] Tests pass (with a small fixture, no network)
 
-### US-015: Weekly schedule
+### US-016: Prompt 5, Astros and Colt .45s players
+**Description:** As a player, I want every player who ever played for Houston accepted.
+
+**Acceptance Criteria:**
+- [ ] `pipeline/sources/baseball-databank.ts` downloads the Chadwick Baseball Bureau Baseball Databank (People and Appearances tables, cached in `raw/` with its version) and keeps every player with at least one appearance for team HOU (1962–present), with games played for Houston
+- [ ] Category:Houston Astros players adds players from seasons newer than the Databank release
+- [ ] Display names drop Wikipedia disambiguators ("Chris Young (pitcher)" → "Chris Young"); `people: true`; nicknames from Wikipedia redirects
+- [ ] Signals: games played for Houston 0.5, page views 0.5
+- [ ] Jose Altuve, Jeff Bagwell, Craig Biggio, Nolan Ryan and Justin Verlander are tourist tier; REVIEW.md written; traps and gem left as proposals
+- [ ] `credits` includes the Chadwick Baseball Bureau with its license
+- [ ] Passes `check:prompt` (spot test may be pending)
+- [ ] Typecheck passes
+- [ ] Tests pass (with a small fixture, no network)
+
+### US-017: Weekly schedule
 **Description:** As a player, I want the same 5 prompts as everyone this week so that we can compare scores.
 
 **Acceptance Criteria:**
 - [ ] `data/schedule.json` lists weeks: `{ weekId: "2027-W01", promptIds: [5 ids] }`
 - [ ] `currentWeek(now)` in `src/shared/week.ts` returns the week id, start time and reset time, using Monday 00:00 America/Chicago (handles daylight-saving changes)
 - [ ] When the current week has no entry, the most recent scheduled week is used, so the game never breaks
-- [ ] `npm run check:schedule` fails if a week doesn't have exactly 5 prompts, a prompt file is missing or invalid, or a prompt doesn't have exactly one gem
+- [ ] `npm run check:schedule` fails if a week doesn't have exactly 5 prompts, a prompt file is missing or invalid, or a prompt fails `check:prompt` (spot test pending is only a warning unless `--launch` is passed)
 - [ ] Week 1 uses the five launch prompts
 - [ ] Tests cover week boundaries, daylight-saving weekends and the fallback
 - [ ] Typecheck passes
@@ -325,7 +367,7 @@ Stories are in build order. Each one must be completable in one focused session.
 
 ### Phase 2: Backend (Cloudflare Worker)
 
-### US-016: Worker skeleton
+### US-018: Worker skeleton
 **Description:** As a developer, I want the backend and the static site served together so that there is one thing to run and deploy.
 
 **Acceptance Criteria:**
@@ -336,7 +378,7 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-### US-017: GET /api/week
+### US-019: GET /api/week
 **Description:** As a player, I want to load this week's prompts without seeing their answers.
 
 **Acceptance Criteria:**
@@ -346,19 +388,21 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-### US-018: POST /api/judge
+### US-020: POST /api/judge
 **Description:** As a player, I want each answer checked by the server so that the game stays fair.
 
 **Acceptance Criteria:**
 - [ ] Body `{ weekId, promptId, text }`; rejects a prompt that isn't in that week (400)
 - [ ] Returns the `judge` outcome. For `exact` or `alias`: answer name, tier, points, fact. For `typo`: the suggested name only (no points until confirmed). For `near-miss`: the reason.
 - [ ] Body `{ ..., confirm: "<suggested name>" }` accepts a confirmed typo
+- [ ] A `none` outcome returns `{ outcome: "unrecognized" }` and records the normalized text in the `unmatched` table (US-021), without the player id
+- [ ] The response never includes signals, familiarity, predicted share or notes (the evidence stays on the server; test checks this)
 - [ ] Text is capped at 80 characters
 - [ ] Tests cover each outcome and a bad prompt id
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-### US-019: Database schema
+### US-021: Database schema
 **Description:** As a developer, I want tables for runs so that player stats can be computed.
 
 **Acceptance Criteria:**
@@ -366,13 +410,14 @@ Stories are in build order. Each one must be completable in one focused session.
   - `players(id TEXT PRIMARY KEY, created_at)`
   - `runs(id, player_id, week_id, official INTEGER, score, created_at)`
   - `picks(run_id, prompt_id, answer_id NULL, points, outcome)`
+  - `unmatched(week_id, prompt_id, text, count, first_seen, last_seen)` with primary key `(week_id, prompt_id, text)`; a repeat submission increments `count`
   - indexes on `(week_id, official)` and `(prompt_id, answer_id)`
 - [ ] Player ids are random UUIDs created by the browser; no names, emails or IP addresses are stored
 - [ ] The migration runs locally with `wrangler d1 migrations apply --local`
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-### US-020: POST /api/runs
+### US-022: POST /api/runs
 **Description:** As a player, I want my finished run saved so that I can see how I compare.
 
 **Acceptance Criteria:**
@@ -384,7 +429,7 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-### US-021: GET /api/stats
+### US-023: GET /api/stats
 **Description:** As a player, I want to see how my run compares and how common each answer was.
 
 **Acceptance Criteria:**
@@ -395,7 +440,7 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-### US-022: Basic abuse limits
+### US-024: Basic abuse limits
 **Description:** As the operator, I want simple limits so that one person can't flood the API.
 
 **Acceptance Criteria:**
@@ -407,7 +452,7 @@ Stories are in build order. Each one must be completable in one focused session.
 
 ### Phase 3: Frontend
 
-### US-023: App shell, theme and start screen
+### US-025: App shell, theme and start screen
 **Description:** As a player, I want a clear start screen so that I know what this week's game is.
 
 **Acceptance Criteria:**
@@ -415,23 +460,23 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Start screen: logo "HOUSTILLION", tagline, "Week N", countdown to the next reset, Play button, How to Play button
 - [ ] If this week's official run is finished, it also shows "See your results"
 - [ ] Mobile first: usable at 360 px wide; no horizontal scrolling
-- [ ] Footer: "Independent fan project. Not affiliated with Krillion, Newyorkcillion, the Houston Astros or MLB." plus a Credits link listing each prompt's `credits` (including Overture Maps Foundation and Foursquare)
+- [ ] Footer: "Independent fan project. Not affiliated with Krillion, Newyorkcillion, the Houston Astros or MLB." plus a Credits link listing each prompt's `credits`
 - [ ] Typecheck passes
 - [ ] Verify in browser using dev-browser skill
 
-### US-024: Round screen
+### US-026: Round screen
 **Description:** As a player, I want to answer each prompt against a timer.
 
 **Acceptance Criteria:**
 - [ ] Shows round progress (1 of 5), the prompt, a 25-second timer bar (turns red under 6 seconds), the input and the Submit and Pass buttons
-- [ ] Submit calls `/api/judge`. A near miss or "not on the list" shows the message under the input and keeps the round open. Accepted ends the round.
+- [ ] Submit calls `/api/judge`. A near miss shows its reason; an unrecognized answer shows "We don't have that one. We've logged it for review." Both keep the round open. Accepted ends the round.
 - [ ] While a judge request is pending, Submit is disabled; the round can still time out
 - [ ] Time out or Pass ends the round with 0
 - [ ] The input is focused at the start of each round; Enter submits
 - [ ] Typecheck passes
 - [ ] Verify in browser using dev-browser skill
 
-### US-025: "Did you mean?" flow
+### US-027: "Did you mean?" flow
 **Description:** As a player, I want to confirm a typo correction so that I'm not given an answer I didn't mean.
 
 **Acceptance Criteria:**
@@ -441,7 +486,7 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Typecheck passes
 - [ ] Verify in browser using dev-browser skill
 
-### US-026: Round reveal
+### US-028: Round reveal
 **Description:** As a player, I want to see how rare my answer was right after I give it.
 
 **Acceptance Criteria:**
@@ -453,7 +498,7 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Typecheck passes
 - [ ] Verify in browser using dev-browser skill
 
-### US-027: Results screen with stats
+### US-029: Results screen with stats
 **Description:** As a player, I want a results screen so that I can see my dive and compare it.
 
 **Acceptance Criteria:**
@@ -465,7 +510,7 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Typecheck passes
 - [ ] Verify in browser using dev-browser skill
 
-### US-028: Share
+### US-030: Share
 **Description:** As a player, I want to share my result so that friends play too.
 
 **Acceptance Criteria:**
@@ -475,7 +520,7 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Typecheck passes
 - [ ] Verify in browser using dev-browser skill
 
-### US-029: Local persistence
+### US-031: Local persistence
 **Description:** As a player, I want the game to remember me on this device so that my official run and results survive a refresh.
 
 **Acceptance Criteria:**
@@ -486,7 +531,7 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Typecheck passes
 - [ ] Verify in browser using dev-browser skill
 
-### US-030: How to Play
+### US-032: How to Play
 **Description:** As a new player, I want the rules explained briefly.
 
 **Acceptance Criteria:**
@@ -499,7 +544,7 @@ Stories are in build order. Each one must be completable in one focused session.
 
 ### Phase 4: Operations
 
-### US-031: Continuous integration
+### US-033: Continuous integration
 **Description:** As a developer, I want checks on every push so that broken code doesn't pile up.
 
 **Acceptance Criteria:**
@@ -508,16 +553,26 @@ Stories are in build order. Each one must be completable in one focused session.
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-### US-032: Deploy and weekly-content docs
+### US-034: Unmatched-answer review
+**Description:** As a content editor, I want a weekly list of what players typed that we didn't recognize so that real missing answers get added.
+
+**Acceptance Criteria:**
+- [ ] `npm run review:unmatched -- --week <id>` reads the `unmatched` table (local D1 by default, `--remote` for production) and writes `data/review/<weekId>.md`: per prompt, texts sorted by count, each with the closest answer or near miss and its edit distance
+- [ ] Texts that look like real answers are added by the editor to that prompt's `overrides.json` (`extra` or `aliases`), never automatically
+- [ ] Tests with seeded rows
+- [ ] Typecheck passes
+- [ ] Tests pass
+
+### US-035: Deploy and weekly-content docs
 **Description:** As the operator, I want written steps so that I can deploy and add next week's prompts without help.
 
 **Acceptance Criteria:**
 - [ ] `docs/DEPLOY.md`: create the Cloudflare account and D1 database, set ids in `wrangler.toml`, run migrations, `wrangler deploy`, optional custom domain. Steps are written for the human to run; nothing is deployed by the agent.
-- [ ] `docs/WEEKLY.md`: how to add a prompt, how to run `npm run build:prompt`, how to review REVIEW.md, confirm traps and the gem, add the week to `schedule.json`, and run `npm run check:schedule`
+- [ ] `docs/WEEKLY.md`: how to pick a prompt that meets the data standard (section 5), how to run `npm run build:prompt` and `check:prompt`, how to review REVIEW.md, run the spot test, confirm traps and the gem, add the week to `schedule.json`, run `npm run check:schedule -- --launch`, and review last week's unmatched answers
 - [ ] Typecheck passes
 - [ ] Tests pass
 
-## 7. Functional Requirements
+## 8. Functional Requirements
 
 - FR-1: The game must show the same 5 prompts to every player during a week, changing at Monday 00:00 America/Chicago.
 - FR-2: Answer lists, aliases and near misses must never be sent to the browser; only the judge result for the player's own input.
@@ -531,49 +586,68 @@ Stories are in build order. Each one must be completable in one focused session.
 - FR-10: Stats must not be shown until at least 20 official runs exist for that week.
 - FR-11: No personal data is collected: no accounts, names, emails or stored IP addresses.
 - FR-12: Every hand decision about answer data (exclusion, alias, trap, gem, point fix) must be recorded in `overrides.json` with a reason.
-- FR-13: Data sources that require attribution (Overture Maps, Foursquare) must be credited on the site.
+- FR-13: Data sources that require attribution must be credited on the site.
+- FR-14: A prompt must pass the admission check (section 5) before it can be scheduled.
+- FR-15: An answer the game doesn't recognize must never be called wrong; it is logged anonymously for review.
+- FR-16: Every tier must be explainable from evidence stored with the answer (signals, predicted share, or a written reason for a hand-set tier). Evidence is server-only and is not shown to players.
 
-## 8. Non-Goals (v1)
+## 9. Non-Goals (v1)
 
 - No daily prompts and no Unlimited mode (they need a larger pool of prompts; consider once there are 20+).
 - No accounts, logins, leaderboards with names, or friends.
-- No "this should count" report button (planned next).
+- No "this should count" report button (unrecognized answers are logged automatically instead).
+- No points given back later for logged answers that turn out to be real (see Later).
+- No player-facing evidence (why an answer got its tier); it stays in the server data and REVIEW.md.
 - No timer-off setting, sound or animations beyond the depth effect.
 - No pixel-art scenery like Newyorkcillion's.
 - No ads or payments.
 - No native app.
 - Not reusing code from the prototype on the `neighborhood-dive` branch. Its hand decisions about neighborhood data (exclusions and their reasons, near misses) may be consulted as content.
 
-## 9. Design Considerations
+## 10. Design Considerations
 
 - Keep the Astros look: navy background, orange accents, sunrise stripes.
 - Big readable prompt text; the input stays visible above a phone keyboard.
 - Tier colors should match the share emojis so the results row reads at a glance.
 - Copy is short and a little playful, like Newyorkcillion's ("You probably think there's 3 boroughs.").
 
-## 10. Technical Considerations
+## 11. Technical Considerations
 
 - **Stack:** TypeScript everywhere. Vite builds the frontend (plain TypeScript or Preact, the developer's choice in US-001, kept small). Hono on a Cloudflare Worker serves the site and the API. Cloudflare D1 (SQLite) stores runs. Vitest runs the tests.
-- **Why Cloudflare:** one deploy for the site and API, a free tier that covers a small game, and D1 needs no separate database server. Accounts and deploys are done by the human (US-032).
+- **Why Cloudflare:** one deploy for the site and API, a free tier that covers a small game, and D1 needs no separate database server. Accounts and deploys are done by the human (US-035).
 - **Answer files** are generated by the pipeline, committed in `data/prompts/<id>/answers.json`, and imported into the Worker at build time.
 - **Secrets:** if a future source needs credentials, they live only in a git-ignored `.env`. The deployed Worker needs no third-party credentials.
 - **Wikipedia etiquette:** descriptive User-Agent, caching, at most one request per second, backoff on 429.
 - **Timezone:** week boundaries use America/Chicago, including daylight-saving changes.
 - **Ralph:** stories run in order on the branch `ralph/houstillion-v2`. The repo has no TypeScript until US-001, so US-001 creates the `typecheck` script.
 
-## 11. Success Metrics
+## 12. Success Metrics
 
 - Players finish a week's run in under 3 minutes.
 - In playtests with 5 Houstonians, no well-known answer is wrongly rejected.
-- Fewer than 1 in 20 answers players type are fair answers missing from the list.
+- Fewer than 1 in 20 answers players type are fair answers missing from the list (measured from the unmatched log).
+- Every scheduled prompt passes the admission check, including the spot test.
 - The tier of the 10 most-given answers per prompt feels right to a Houstonian (tourist or commuter).
 - Adding a week of prompts takes under 2 hours following `docs/WEEKLY.md`.
 
-## 12. Later (bookmarked, not in v1)
+## 13. Later (bookmarked, not in v1)
+
+### Points back for answers that turn out to be real
+
+When the weekly review adds a logged answer to a prompt, players who typed it that week could get its points added to their official run. The server already re-judges runs from the typed text, so this means storing each run's unrecognized texts and re-scoring when the week closes. Nice to have; not in v1.
+
+### Checking rarity against real players
+
+Once a prompt has about 200 official runs, compare each answer's predicted share with the share of players who actually gave it. Tiers stay data-based (as in Newyorkcillion); the comparison is a health check. A prompt where the two disagree badly gets a better signal in future weeks.
+
+### Parked prompts (failed the data standard)
+
+- **Coffee shops:** no closed official list (shops open and close, and Overture Maps missed some well-known shops), and no popularity number we are allowed to store (Google, Yelp and Foursquare review counts can't be cached). Rarity would lean on a manual familiarity score. Could return if an open, storable popularity source appears, or with Reddit mentions (below) plus a much stronger list.
+- **Rappers from Houston:** "from Houston" has no clear yes/no rule (born here, raised here, metro area, career based here), and the list is an open Wikipedia category.
 
 ### Reddit mentions as a popularity signal
 
-Deferred on 2026-12-23: not needed for the MVP. When picked up, add this to the coffee-shop prompt (and possibly others, e.g. high schools, rappers):
+Deferred on 2026-12-23: not needed for the MVP. When picked up, it could revive the parked coffee-shop prompt or add a signal to others (e.g. high schools):
 
 - `pipeline/sources/reddit.ts` counts r/houston posts and comments that mention each shop, using the Reddit Data API with OAuth:
   - credentials come from `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` environment variables (in `.env`, which is git-ignored); they are never committed or logged
@@ -582,16 +656,16 @@ Deferred on 2026-12-23: not needed for the MVP. When picked up, add this to the 
   - with no credentials, the build reuses the cached counts, or fails with a message explaining how to set them up
   - tests use fixture responses, no network
 
-- Suggested coffee-shop weights once added: r/houston mentions 0.4, article mentions 0.25, location count 0.15, manual familiarity 0.2.
+- It would have to pass the data standard like any signal (coverage and agreement checks).
 - Needs: the project owner creates a Reddit "script" app (reddit.com/prefs/apps) and puts the keys in `.env`. If the game later runs ads, Reddit's commercial terms need checking.
 
-## 13. Open Questions
+## 14. Open Questions
 
 1. Tier names, emojis and zone names (placeholders above), and whether the gem should be called "Houstillion" or "One in 7 Million".
 2. Traps and gem for each prompt: proposed by the pipeline stories, confirmed by a Houstonian before launch.
-3. Week 1 is now neighborhoods, high schools, coffee shops, rappers and Astros. Which backlog prompts make week 2?
-4. Coffee shops: city limits only, or the whole metro? Who does the manual familiarity pass (a Houstonian, or an LLM proposal that a Houstonian checks)?
-5. High schools: is the 9-county metro the right area, or Harris County only?
-6. Should "not on the list" end the round (as in the old prototype) or allow retries (as written here)?
+3. Week 1 is now neighborhoods, high schools, skyscrapers, parks and Astros. Which backlog prompts make week 2?
+4. High schools: is the 9-county metro the right area, or Harris County only? And if enrollment fails the signals-agree check, is page views plus mentions enough?
+5. Are the admission thresholds right (90% coverage, 0.4 correlation, at most 3 traps)? Adjust after the first builds.
+6. Who are the spot testers, and is 3 people × 5 answers enough?
 7. Domain name, and whether the old GitHub Pages site should redirect to the new one.
 8. Should replays be limited, or practice runs hidden from the start screen?
