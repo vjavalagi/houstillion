@@ -1,0 +1,41 @@
+## Codebase Patterns
+- Read the root `CLAUDE.md` for layout, tsconfig and test conventions.
+- Frontend is plain TypeScript (no Preact). Tests are colocated `*.test.ts`; run pipeline scripts with `tsx`.
+- Story numbers in `prd.json` and `tasks/prd-houstillion-v2.md` differ from US-012 on (prd.json splits some stories). prd.json notes the PRD number in each description.
+- `src/shared/schema.ts` holds the data formats; each schema and its type share a name (`Tier`, `PromptFile`). Objects are strict, so add a new field or signal source there first. Take points from `TIER_POINTS`.
+- Compare player text and names only through `normalize`/`buildIndex` in `src/shared/match.ts`; do not write a second normalizer.
+
+# Ralph Progress Log
+Started: Thu Dec 24 17:17:45 CST 2026
+---
+
+## 2026-12-24 17:20 CST - US-001
+- Removed the prototype and set up TypeScript 7, Vite 8, Vitest 5, Wrangler 4 and Hono 5, with the folder layout, a placeholder test, a new README and a root CLAUDE.md
+- Files changed: package.json, package-lock.json, tsconfig.json, vite.config.ts, vitest.config.ts, .gitignore, README.md, CLAUDE.md, src/**, pipeline/build-prompt.ts, data/.gitkeep; old prototype files deleted
+- Checked: typecheck, tests and build pass; the dev server serves the page and script. Manual browser verification needed (no browser was used).
+- **Learnings for future iterations:**
+  - `package.json`, `docs/PLAN.md` and `scripts/build_neighborhoods.py` were already absent on this branch
+  - `data/` held only the git-ignored prototype corpus (about 11 MB). It was moved to `~/.Trash/houstillion-prototype-data`, not erased
+  - `build:prompt` is a stub that exits 1 until US-009. Zod is not installed yet (US-002). `npm run dev` runs only the frontend until US-021 adds the Worker and its Wrangler config
+  - `npm run build` writes to `dist/web/`
+---
+
+## 2026-12-24 17:20 CST - US-002
+- Added the zod schemas and types for tiers, signals, answers, near misses, prompt files, admission results and the schedule, with tests
+- Files changed: src/shared/schema.ts, src/shared/schema.test.ts, package.json, package-lock.json (zod 4)
+- **Learnings for future iterations:**
+  - `familiarity`, `predictedShare` and coverage are fractions from 0 to 1, not percentages
+  - A prompt file needs exactly one gem, so a build must have a (proposed) gem before it can write `answers.json`. `too-clever` goes only with tierSource `trap`, and `gem` only with `gem`
+  - Failing admission numbers are valid in the schema, so US-010 can report them. `admission` has no overall pass/fail field; add one there if needed
+  - `Schedule` does not check for 5 prompts per week; that is left to `check:schedule` (US-020)
+---
+
+## 2026-12-24 17:21 CST - US-003
+- Added `normalize`, `buildIndex` and `exactMatch`, with tests
+- Files changed: src/shared/match.ts, src/shared/match.test.ts
+- **Learnings for future iterations:**
+  - Apostrophes and periods close up ("St. John's" → "st johns"); all other punctuation becomes a space
+  - `normalize` returns "" when only strip words are left. `buildIndex` skips empty keys, so fuzzy matching and the unmatched log should handle "" too
+  - The ambiguity rule covers every key, including stripped ones: with strip word "park", "Memorial" and "Memorial Park" share "memorial". Under `reject` that makes an answer named just "Memorial" unreachable by name, so check for this in prompt builds. If familiarity is equal, the answer listed first wins
+  - Strip phrases are removed longest first, one phrase at a time. For high schools, also add "senior high school" as a strip phrase; otherwise "Lamar Senior High School" leaves a stray "senior"
+---
