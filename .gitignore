@@ -1,5 +1,8 @@
 .DS_Store
 __pycache__/
+# Big cached Wikipedia corpus (rebuildable)
+data/neighborhoods/raw/houston_corpus.json.gz
+**/raw/*.json.gz
 # Ralph working files (generated during runs)
 scripts/ralph/prd.json
 scripts/ralph/progress.txt
