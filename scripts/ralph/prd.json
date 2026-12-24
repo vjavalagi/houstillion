@@ -1,0 +1,633 @@
+{
+  "project": "Houstillion",
+  "branchName": "ralph/houstillion-v2",
+  "description": "Houstillion v2: a weekly Houston rare-answer trivia game in the style of Newyorkcillion, with verifiable prompts and a Cloudflare Worker backend. Full spec: tasks/prd-houstillion-v2.md",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Fresh project scaffold",
+      "description": "As a developer, I want a clean TypeScript project so that v2 starts with no leftover prototype code. (PRD US-001)",
+      "acceptanceCriteria": [
+        "Remove the prototype: `index.html`, `styles.css`, `js/`, `tests/`, `package.json`, `data/`, `scripts/build_neighborhoods.py`, `docs/PLAN.md`. Keep `scripts/ralph/`, `.claude/`, `tasks/`, `.gitignore`, `README.md`.",
+        "Add `package.json` with scripts `dev`, `build`, `typecheck` (`tsc --noEmit`), `test` (`vitest run`), `build:prompt`",
+        "Add TypeScript (strict), Vite, Vitest, Wrangler and Hono as dependencies",
+        "Folder layout: `src/shared/` (code used by both sides), `src/worker/` (backend), `src/web/` (frontend), `pipeline/` (data build scripts), `data/` (generated answer files and weekly schedule)",
+        "One placeholder test passes",
+        "README replaced with a short v2 overview and the commands above",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Data schema",
+      "description": "As a developer, I want one schema for prompts and answers so that the pipeline, server and tests agree on the format. (PRD US-002)",
+      "acceptanceCriteria": [
+        "`src/shared/schema.ts` defines, with zod: `Tier`: `tourist | too-clever | commuter | local | native | gem`; `Signal`: `{ source, value, asOf }`; `Answer`: `{ id, name, aliases, signals, familiarity, predictedShare, tier, points, tierSource: computed | trap | gem | override, notes?, fact? }`. `signals`, `familiarity`, `predictedShare` and `notes` are the answer's evidence: server-only, never sent to the browser.; `NearMiss`: `{ name, aliases, reason }`; `PromptFile`: `{ id, text, category, people, ambiguity: most-familiar | reject, stripWords, built, source: { name, url, authority, retrieved }, rule, sources, credits, answers, nearMisses, admission }`; `Signal.source` is a measured source only (`page-views`, `houston-mentions`, `enrollment`, `height`, `acreage`, `games-played`, ...). There is no manual familiarity signal.; `admission`: the result of the admission check (coverage per signal, correlation per signal pair, spot-test status); `Schedule`: list of `{ weekId, promptIds }`",
+        "Each type exported both as a zod schema and a TypeScript type",
+        "Tests: a valid sample parses; a prompt file with two gems, or a points value that does not match its tier, fails",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Text normalization and exact matching",
+      "description": "As a player, I want small differences in how I type an answer to be forgiven so that \"the heights\" and \"Houston Heights\" both count. (PRD US-003)",
+      "acceptanceCriteria": [
+        "`src/shared/match.ts` exports `normalize(text, stripWords)`: lowercase, accents removed, `&` → \"and\", punctuation removed, leading \"the\" removed, prompt strip words removed (e.g. \"houston\"), spaces squashed",
+        "`buildIndex(prompt)` builds a lookup from every name and alias, with and without strip words",
+        "A key shared by two answers follows the prompt's `ambiguity` setting: `reject` removes it from both, `most-familiar` gives it to the answer with the higher familiarity",
+        "`exactMatch(index, text)` returns the answer, and whether the text was its own name or an alias",
+        "Tests cover: case, accents (\"Peña\" = \"pena\"), \"&\", leading \"the\", strip words, aliases, both ambiguity modes",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Typo tolerance and people names",
+      "description": "As a player, I want a \"did you mean?\" for small typos and last names for people so that I'm not punished for spelling. (PRD US-004)",
+      "acceptanceCriteria": [
+        "Edit distance where swapping two neighbouring letters counts as one edit (\"Montrsoe\" → \"Montrose\")",
+        "Allowed edits by key length: 4 or fewer characters 0, 5–8 characters 1, more than 8 characters 2",
+        "`fuzzyMatch` returns the single closest answer within tolerance, or nothing if two answers tie",
+        "For prompts with `people: true`, a unique last name (3+ letters) matches its person; suffixes jr, sr, ii, iii and iv are optional",
+        "Tests cover typos, transpositions, ties, short words with no tolerance, unique and shared last names",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Judge function with near misses",
+      "description": "As a player, I want wrong answers explained when they are close so that I learn why \"Bellaire\" doesn't count. (PRD US-005)",
+      "acceptanceCriteria": [
+        "`judge(prompt, text)` returns one of: `exact`, `alias`, `typo` (needs confirmation), `near-miss` (with reason), `none`",
+        "Order: exact answer → exact near miss → fuzzy answer → fuzzy near miss → none",
+        "Empty or whitespace-only text returns `none` without throwing; text longer than 80 characters is cut to 80",
+        "Tests cover every outcome",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Rarity engine",
+      "description": "As a game designer, I want tiers computed the same way for every prompt so that rarity is consistent and explainable. (PRD US-006)",
+      "acceptanceCriteria": [
+        "`src/shared/rarity.ts` exports `assignTiers(answers, weights, options)`: each signal is converted to a percentile among answers that have it (ties share the average); familiarity = weighted average of an answer's available percentiles, renormalized over the signals it has; answers sorted by familiarity; predicted share = (1 / rank^alpha) / Σ(1 / k^alpha), alpha default 1.15; tier from share: ≥ 2% tourist, ≥ 0.5% commuter, ≥ 0.15% local, otherwise native",
+        "`applyOverrides(answers, overrides)` sets trap answers to 15, sets the gem to 100, applies point fixes, and records the computed tier and the reason in `notes`",
+        "It throws if an override names an answer that doesn't exist, or if there isn't exactly one gem",
+        "Tests with a small made-up answer set check shares sum to 1, tier boundaries, and overrides",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-007",
+      "title": "Wikipedia client with cache",
+      "description": "As a developer, I want a polite, cached Wikipedia client so that builds are repeatable and don't hit rate limits. (PRD US-007)",
+      "acceptanceCriteria": [
+        "`pipeline/wiki.ts` calls the MediaWiki action API with a descriptive User-Agent (no personal details)",
+        "Responses cached on disk in `data/prompts/<id>/raw/`, keyed by request; `--refresh` ignores the cache",
+        "Retries HTTP 429 and 5xx with exponential backoff (6 attempts); at least 1 second between requests",
+        "Helpers: page wikitext (following redirects), category members, redirects to a page, page views over 60 days (10 titles per request)",
+        "Tests run against saved fixture responses, with no network",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-008",
+      "title": "Shared familiarity signals",
+      "description": "As a game designer, I want reusable signals so that every prompt can measure familiarity the same way. (PRD US-008)",
+      "acceptanceCriteria": [
+        "`pageViews(titles)` returns the median daily views over 60 days. The window end date is saved with the cache so rebuilds give the same result.",
+        "`houstonMentions(names)` counts how many Houston-related Wikipedia articles mention each name: corpus = articles in the main Houston categories (Geography, History, Culture, Transportation, Education, Economy, Sports, Buildings, Neighborhoods), one subcategory level deep, excluding People from Houston; a match glued to another capitalized word does not count (\"Memorial\" inside \"Memorial Park\"); an answer's own article does not count",
+        "The corpus is cached compressed and is git-ignored",
+        "Tests with a small fixture corpus check the glued-word rule and the own-article rule",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-009",
+      "title": "Prompt build runner and review file",
+      "description": "As a content editor, I want one command that builds a prompt's answer file and a readable review so that I can check every answer before it goes live. (PRD US-009)",
+      "acceptanceCriteria": [
+        "`npm run build:prompt <id>` runs `pipeline/prompts/<id>.ts`, which returns raw answers, near misses and signal weights",
+        "The runner applies `data/prompts/<id>/overrides.json` (exclusions with reasons, forced articles, extra aliases, dropped aliases, near misses, traps, gem, point fixes), then the rarity engine",
+        "Writes `data/prompts/<id>/answers.json` (validated against `PromptFile`) and `data/prompts/<id>/REVIEW.md` (tables grouped by tier with rank, signals, predicted share, aliases and notes; then exclusions)",
+        "The build fails with a clear message if validation fails",
+        "Tests: a fake prompt module builds end to end",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 9,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-010",
+      "title": "Prompt admission check",
+      "description": "As a content editor, I want every prompt tested against the data standard so that we never ship a prompt whose answers or rarity we can't defend. (PRD US-010)",
+      "acceptanceCriteria": [
+        "`npm run check:prompt <id>` (also run automatically at the end of `build:prompt`) checks the built prompt file against section 5: `source` has name, url, authority and retrieved date; `rule` is a non-empty sentence; at least one signal covers ≥ 90% of answers; every pair of signals has Spearman rank correlation ≥ 0.4 (computed on answers that have both); hand-set tiers: exactly one gem, at most 3 traps, point fixes on at most 5% of answers, each with a reason",
+        "Results are written into the prompt file's `admission` field and a \"Data standard\" table at the top of REVIEW.md (pass/fail per check, with the numbers)",
+        "Fails with a clear message naming the check that failed; thresholds live in one config object",
+        "`spotTest` (date, number of testers, missing answers found) is read from overrides; when absent the check reports \"spot test pending\" as a warning, and `--launch` turns that warning into a failure",
+        "Tests: a passing fixture, and one failing fixture per check",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 10,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-011",
+      "title": "Neighborhoods: answer list",
+      "description": "As a player, I want a complete list of Houston neighborhoods so that any real neighborhood counts. (PRD US-011, part 1)",
+      "acceptanceCriteria": [
+        "Sources: the 88 super neighborhoods table and the A–Z list on \"List of neighborhoods in Houston\", Category:Neighborhoods in Houston, Category:Gated communities in Houston. `source.authority` names the City of Houston Planning & Development Department's super neighborhood list.",
+        "Rule: \"a neighborhood inside Houston city limits on one of those lists\"",
+        "Rules: \"A/B\" rows become separate answers; \"Greater X\" and \"X Area\" become X, with the long form kept as an alias; links that redirect to a differently named page mean the place has no article of its own; duplicates are merged by article, then by name; redirect aliases are kept only if they share a distinctive word with the name",
+        "Exclusions with reasons: separate cities, unincorporated areas, management districts, compass regions, overview articles",
+        "Near misses include separate cities (Bellaire, West University Place, Pasadena, Sugar Land, Katy, Pearland and others), the Memorial Villages, and unincorporated areas (The Woodlands, Spring, Cypress, Atascocita, Aldine and others)",
+        "`pipeline/prompts/neighborhoods.ts` returns at least 250 raw answers plus near misses; a test checks that \"The Heights\", \"EaDo\", \"Galleria\" and \"3rd Ward\" resolve to Houston Heights, East Downtown, Uptown and Third Ward",
+        "Rarity and the review file come in the next story",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 11,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-012",
+      "title": "Neighborhoods: rarity, review and admission check",
+      "description": "As a player, I want neighborhood tiers that feel right to a Houstonian. (PRD US-011, part 2)",
+      "acceptanceCriteria": [
+        "Signals: Houston mentions (weight 0.6), page views (weight 0.4)",
+        "`npm run build:prompt neighborhoods` writes answers.json and REVIEW.md",
+        "Montrose, River Oaks, the Heights, Third Ward and Downtown are tourist tier",
+        "Traps and gem are left as proposals marked `\"proposed\": true` in overrides, for human confirmation",
+        "Passes `check:prompt` (spot test may be pending)",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 12,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-013",
+      "title": "Prompt 2, Houston-area high schools (data)",
+      "description": "As a developer, I want a complete list of high schools in the Houston metro so that any real school counts. (PRD US-012)",
+      "acceptanceCriteria": [
+        "`pipeline/sources/nces.ts` downloads the NCES Common Core of Data public school file and the Private School Survey file (cached in `raw/`), and keeps schools that serve grade 12 in the 9 metro counties: Harris, Fort Bend, Montgomery, Brazoria, Galveston, Liberty, Waller, Chambers, Austin",
+        "Each answer records district (or \"private\"), city and enrollment",
+        "Closed schools, and alternative or online-only campuses with no physical school, are excluded with reasons",
+        "Tests with a small fixture file check the county and grade-12 filters",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 13,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-014",
+      "title": "Prompt 2, Houston-area high schools (prompt)",
+      "description": "As a player, I want \"Lamar\", \"Lamar High\" and \"Lamar HS\" all accepted and shared names resolved sensibly. (PRD US-013)",
+      "acceptanceCriteria": [
+        "`pipeline/prompts/high-schools.ts` builds on US-013 with strip words \"high school\", \"high\", \"hs\", \"senior high\", \"secondary\", and `ambiguity: most-familiar`",
+        "Wikipedia redirects add aliases (e.g. \"St. John's\" for St. John's School, \"Kinkaid\")",
+        "The judge result for a shared name includes the district so the reveal can say which school was counted",
+        "Near misses: Houston-area colleges and universities (Rice, University of Houston, Texas Southern, HCC, Lone Star College) with the reason \"a college, not a high school\"",
+        "Signals: enrollment 0.3, Houston mentions 0.4, page views 0.3",
+        "Bellaire, Lamar, Carnegie Vanguard, St. John's, Kinkaid, Strake Jesuit and Katy High are in the list; REVIEW.md written; traps and gem left as proposals",
+        "Runs `check:prompt`. If the signals-agree check fails (enrollment measures size, not fame), try dropping enrollment or changing weights; if it still fails, record the result in progress.txt and leave the prompt unscheduled for a human to decide",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 14,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-015",
+      "title": "Prompt 3, Houston skyscrapers",
+      "description": "As a player, I want every tall Houston building accepted, by its current or former name. (PRD US-014)",
+      "acceptanceCriteria": [
+        "`pipeline/prompts/skyscrapers.ts` reads the main ranked table of \"List of tallest buildings in Houston\" (wikitext, cached), one answer per completed building, recording height in feet",
+        "Aliases: former names listed in the table or article (e.g. \"Transco Tower\" for Williams Tower, \"Texas Commerce Tower\" for JPMorgan Chase Tower), plus Wikipedia redirects that share a distinctive word",
+        "Strip words \"tower\", \"building\", \"plaza\" are not stripped (they distinguish buildings); \"the\" and \"houston\" are",
+        "Near misses: buildings under construction or demolished, stadiums (Astrodome, NRG Stadium, Minute Maid Park / Daikin Park): \"a stadium, not a skyscraper\"",
+        "Signals: height 0.4, page views 0.3, Houston mentions 0.3",
+        "Williams Tower, JPMorgan Chase Tower, Wells Fargo Plaza and Bank of America Center are in the list; REVIEW.md written; traps and gem left as proposals",
+        "Passes `check:prompt` (spot test may be pending)",
+        "Typecheck passes",
+        "Tests pass (with a saved fixture table, no network)"
+      ],
+      "priority": 15,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-016",
+      "title": "Parks: HPARD inventory source",
+      "description": "As a developer, I want the city's official park inventory parsed so that every city park counts. (PRD US-015, part 1)",
+      "acceptanceCriteria": [
+        "`pipeline/sources/hpard.ts` reads the HPARD Park Inventory PDF (houstontx.gov parks site, cached in `raw/` with its date) and extracts park name and total acres; if the PDF can't be parsed reliably, it reads the HPARD \"Park Sites\" pages instead and records which was used",
+        "Returns at least 300 parks, each with a name and acreage",
+        "Tests with a small fixture, no network",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 16,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-017",
+      "title": "Parks: prompt, rarity and admission check",
+      "description": "As a player, I want every city park accepted, from Memorial Park to the pocket park down the street. (PRD US-015, part 2)",
+      "acceptanceCriteria": [
+        "One answer per park; \"Park\" is a strip word; aliases from Wikipedia redirects",
+        "Near misses: well-known non-city parks with their owner (Terry Hershey Park and Bear Creek Pioneers Park: Harris County; Brazos Bend: a state park)",
+        "`extra` in overrides for a famous city-owned park missing from the inventory, each with a source note",
+        "Signals: acreage 0.3, page views 0.35, Houston mentions 0.35",
+        "Memorial Park, Hermann Park, Buffalo Bayou Park and Discovery Green are in the list (via `extra` if needed); REVIEW.md written; traps and gem left as proposals",
+        "`credits` includes the City of Houston Parks and Recreation Department",
+        "Passes `check:prompt` (spot test may be pending)",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 17,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-018",
+      "title": "Astros: Baseball Databank source",
+      "description": "As a developer, I want every player who appeared for Houston, with games played, from an official record. (PRD US-016, part 1)",
+      "acceptanceCriteria": [
+        "`pipeline/sources/baseball-databank.ts` downloads the Chadwick Baseball Bureau Baseball Databank (People and Appearances tables, cached in `raw/` with its version) and keeps every player with at least one appearance for team HOU (1962–present), with games played for Houston",
+        "Category:Houston Astros players adds players from seasons newer than the Databank release",
+        "Tests with a small fixture, no network",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 18,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-019",
+      "title": "Astros: prompt, rarity and admission check",
+      "description": "As a player, I want every player who ever played for Houston accepted. (PRD US-016, part 2)",
+      "acceptanceCriteria": [
+        "Display names drop Wikipedia disambiguators (\"Chris Young (pitcher)\" → \"Chris Young\"); `people: true`; nicknames from Wikipedia redirects",
+        "Signals: games played for Houston 0.5, page views 0.5",
+        "Jose Altuve, Jeff Bagwell, Craig Biggio, Nolan Ryan and Justin Verlander are tourist tier; REVIEW.md written; traps and gem left as proposals",
+        "`credits` includes the Chadwick Baseball Bureau with its license",
+        "Passes `check:prompt` (spot test may be pending)",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 19,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-020",
+      "title": "Weekly schedule",
+      "description": "As a player, I want the same 5 prompts as everyone this week so that we can compare scores. (PRD US-017)",
+      "acceptanceCriteria": [
+        "`data/schedule.json` lists weeks: `{ weekId: \"2027-W01\", promptIds: [5 ids] }`",
+        "`currentWeek(now)` in `src/shared/week.ts` returns the week id, start time and reset time, using Monday 00:00 America/Chicago (handles daylight-saving changes)",
+        "When the current week has no entry, the most recent scheduled week is used, so the game never breaks",
+        "`npm run check:schedule` fails if a week doesn't have exactly 5 prompts, a prompt file is missing or invalid, or a prompt fails `check:prompt` (spot test pending is only a warning unless `--launch` is passed)",
+        "Week 1 uses the five launch prompts",
+        "Tests cover week boundaries, daylight-saving weekends and the fallback",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 20,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-021",
+      "title": "Worker skeleton",
+      "description": "As a developer, I want the backend and the static site served together so that there is one thing to run and deploy. (PRD US-018)",
+      "acceptanceCriteria": [
+        "`src/worker/index.ts` is a Hono app on Cloudflare Workers that serves the built frontend as static assets and answers `GET /api/health` with `{ ok: true }`",
+        "`wrangler.toml` configured; `npm run dev` runs the frontend and the Worker locally",
+        "Prompt answer files are bundled into the Worker, not served as public static files",
+        "Test (Vitest with the Workers pool, or the app's `fetch` called directly) checks `/api/health`",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 21,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-022",
+      "title": "Database schema",
+      "description": "As a developer, I want tables for runs so that player stats can be computed. (PRD US-021)",
+      "acceptanceCriteria": [
+        "D1 migration creates: `players(id TEXT PRIMARY KEY, created_at)`; `runs(id, player_id, week_id, official INTEGER, score, created_at)`; `picks(run_id, prompt_id, answer_id NULL, points, outcome)`; `unmatched(week_id, prompt_id, text, count, first_seen, last_seen)` with primary key `(week_id, prompt_id, text)`; a repeat submission increments `count`; indexes on `(week_id, official)` and `(prompt_id, answer_id)`",
+        "Player ids are random UUIDs created by the browser; no names, emails or IP addresses are stored",
+        "The migration runs locally with `wrangler d1 migrations apply --local`",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 22,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-023",
+      "title": "GET /api/week",
+      "description": "As a player, I want to load this week's prompts without seeing their answers. (PRD US-019)",
+      "acceptanceCriteria": [
+        "Returns `{ weekId, weekNumber, resetsAt, prompts: [{ id, text, category }] }`",
+        "The response contains no answers, aliases or near misses (test checks this)",
+        "`weekNumber` counts from week 1 = the first week in the schedule",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 23,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-024",
+      "title": "POST /api/judge",
+      "description": "As a player, I want each answer checked by the server so that the game stays fair. (PRD US-020)",
+      "acceptanceCriteria": [
+        "Body `{ weekId, promptId, text }`; rejects a prompt that isn't in that week (400)",
+        "Returns the `judge` outcome. For `exact` or `alias`: answer name, tier, points, fact. For `typo`: the suggested name only (no points until confirmed). For `near-miss`: the reason.",
+        "Body `{ ..., confirm: \"<suggested name>\" }` accepts a confirmed typo",
+        "A `none` outcome returns `{ outcome: \"unrecognized\" }` and records the normalized text in the `unmatched` table (US-022), without the player id",
+        "The response never includes signals, familiarity, predicted share or notes (the evidence stays on the server; test checks this)",
+        "Text is capped at 80 characters",
+        "Tests cover each outcome and a bad prompt id",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 24,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-025",
+      "title": "POST /api/runs",
+      "description": "As a player, I want my finished run saved so that I can see how I compare. (PRD US-022)",
+      "acceptanceCriteria": [
+        "Body `{ playerId, weekId, picks: [{ promptId, text, confirm? }] }` with exactly 5 picks in schedule order",
+        "The server re-judges each pick and computes the score itself; points sent by the browser are ignored",
+        "The first run per player per week is stored with `official = 1`, later ones with `official = 0`",
+        "Returns `{ runId, official, score, zone }`",
+        "Tests: score recomputed, second run not official, wrong number of picks rejected",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 25,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-026",
+      "title": "GET /api/stats",
+      "description": "As a player, I want to see how my run compares and how common each answer was. (PRD US-023)",
+      "acceptanceCriteria": [
+        "`GET /api/stats?weekId=&score=` returns `{ players, percentile }` from official runs that week",
+        "`GET /api/stats/answers?weekId=` returns, per prompt, the share of official runs that gave each answer, plus the share that missed",
+        "With fewer than 20 official runs, returns `{ enoughData: false }` instead of numbers",
+        "Tests with seeded runs check percentiles and shares",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 26,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-027",
+      "title": "Basic abuse limits",
+      "description": "As the operator, I want simple limits so that one person can't flood the API. (PRD US-024)",
+      "acceptanceCriteria": [
+        "Judge: at most 60 requests per minute per player id. Runs: at most 20 per hour per player id. Over the limit returns 429.",
+        "Bodies over 4 KB rejected (413)",
+        "Tests for both limits",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 27,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-028",
+      "title": "App shell, theme and start screen",
+      "description": "As a player, I want a clear start screen so that I know what this week's game is. (PRD US-025)",
+      "acceptanceCriteria": [
+        "Astros palette: navy #002d62, orange #eb6e1f, light orange #f4911e, gold #fdb827, red #c9422a; a tequila-sunrise stripe motif",
+        "Start screen: logo \"HOUSTILLION\", tagline, \"Week N\", countdown to the next reset, Play button, How to Play button",
+        "If this week's official run is finished, it also shows \"See your results\"",
+        "Mobile first: usable at 360 px wide; no horizontal scrolling",
+        "Footer: \"Independent fan project. Not affiliated with Krillion, Newyorkcillion, the Houston Astros or MLB.\" plus a Credits link listing each prompt's `credits`",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 28,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-029",
+      "title": "Round screen",
+      "description": "As a player, I want to answer each prompt against a timer. (PRD US-026)",
+      "acceptanceCriteria": [
+        "Shows round progress (1 of 5), the prompt, a 25-second timer bar (turns red under 6 seconds), the input and the Submit and Pass buttons",
+        "Submit calls `/api/judge`. A near miss shows its reason; an unrecognized answer shows \"We don't have that one. We've logged it for review.\" Both keep the round open. Accepted ends the round.",
+        "While a judge request is pending, Submit is disabled; the round can still time out",
+        "Time out or Pass ends the round with 0",
+        "The input is focused at the start of each round; Enter submits",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 29,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-030",
+      "title": "\"Did you mean?\" flow",
+      "description": "As a player, I want to confirm a typo correction so that I'm not given an answer I didn't mean. (PRD US-027)",
+      "acceptanceCriteria": [
+        "A `typo` outcome shows \"Did you mean <name>?\" with Yes and No buttons",
+        "Yes sends the confirmation and locks in the answer; No clears the prompt and returns focus to the input",
+        "The timer keeps running throughout",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 30,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-031",
+      "title": "Round reveal",
+      "description": "As a player, I want to see how rare my answer was right after I give it. (PRD US-028)",
+      "acceptanceCriteria": [
+        "Shows the tier emoji, tier name, points and blurb",
+        "Shows the answer name; for an alias or typo also what was typed (\"Galleria → Uptown\")",
+        "Shows the answer's fact line if it has one",
+        "The background darkens as total depth increases",
+        "A Next button (or \"See results\" after round 5)",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 31,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-032",
+      "title": "Results screen with stats",
+      "description": "As a player, I want a results screen so that I can see my dive and compare it. (PRD US-029)",
+      "acceptanceCriteria": [
+        "On finishing, the run is posted to `/api/runs`",
+        "Shows the total score, depth zone, emoji row, and each prompt with the answer given and its points",
+        "Shows \"top X%\" and, per prompt, \"N% of players said this\" from `/api/stats`, or \"Stats appear once more people have played\" when there isn't enough data",
+        "Per prompt: the gem (and whether the player found it) and 3 random native-tier answers (\"deep cuts you could have said\")",
+        "Marks a replay as \"Practice run, not counted\"",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 32,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-033",
+      "title": "Share",
+      "description": "As a player, I want to share my result so that friends play too. (PRD US-030)",
+      "acceptanceCriteria": [
+        "Share text: `Houstillion Week N`, `<score> pts · <zone>` (plus `top X%` when available), the emoji row, the site URL",
+        "Uses the system share sheet when available, otherwise copies to the clipboard and shows \"Copied\"",
+        "Share text contains no answers (no spoilers)",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 33,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-034",
+      "title": "Local persistence",
+      "description": "As a player, I want the game to remember me on this device so that my official run and results survive a refresh. (PRD US-031)",
+      "acceptanceCriteria": [
+        "On first visit, creates a random player id in localStorage",
+        "Saves this week's official run result; the start screen offers \"See your results\"",
+        "Refreshing during a run starts the current round again with a fresh timer; answers already locked in are kept",
+        "Old weeks' saved results are removed when a new week starts",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 34,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-035",
+      "title": "How to Play",
+      "description": "As a new player, I want the rules explained briefly. (PRD US-032)",
+      "acceptanceCriteria": [
+        "Modal with: 5 prompts a week, the same for everyone; 25 seconds to name one thing; rarer answers go deeper; new prompts every Monday at midnight Houston time; replays are practice",
+        "Explains rarity in one sentence: \"An answer's rank comes from how often it turns up in what people read and write about Houston, not from what other players type.\"",
+        "Shows the tier table with emojis",
+        "Closes with Escape, the X button, or a click outside; focus returns to the button that opened it",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 35,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-036",
+      "title": "Continuous integration",
+      "description": "As a developer, I want checks on every push so that broken code doesn't pile up. (PRD US-033)",
+      "acceptanceCriteria": [
+        "`.github/workflows/ci.yml` runs `npm ci`, `npm run typecheck`, `npm test` and `npm run check:schedule` on pushes and pull requests",
+        "No deploy step and no secrets in this workflow",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 36,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-037",
+      "title": "Unmatched-answer review",
+      "description": "As a content editor, I want a weekly list of what players typed that we didn't recognize so that real missing answers get added. (PRD US-034)",
+      "acceptanceCriteria": [
+        "`npm run review:unmatched -- --week <id>` reads the `unmatched` table (local D1 by default, `--remote` for production) and writes `data/review/<weekId>.md`: per prompt, texts sorted by count, each with the closest answer or near miss and its edit distance",
+        "Texts that look like real answers are added by the editor to that prompt's `overrides.json` (`extra` or `aliases`), never automatically",
+        "Tests with seeded rows",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 37,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-038",
+      "title": "Deploy and weekly-content docs",
+      "description": "As the operator, I want written steps so that I can deploy and add next week's prompts without help. (PRD US-035)",
+      "acceptanceCriteria": [
+        "`docs/DEPLOY.md`: create the Cloudflare account and D1 database, set ids in `wrangler.toml`, run migrations, `wrangler deploy`, optional custom domain. Steps are written for the human to run; nothing is deployed by the agent.",
+        "`docs/WEEKLY.md`: how to pick a prompt that meets the data standard (section 5), how to run `npm run build:prompt` and `check:prompt`, how to review REVIEW.md, run the spot test, confirm traps and the gem, add the week to `schedule.json`, run `npm run check:schedule -- --launch`, and review last week's unmatched answers",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 38,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
