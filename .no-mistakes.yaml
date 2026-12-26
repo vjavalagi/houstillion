@@ -1,0 +1,10 @@
+# no-mistakes gate settings (https://github.com/kunchenguid/no-mistakes).
+# The gate reads these from main only, so change them on main.
+# Push feature branches through the gate: git push no-mistakes <branch>
+# Never push main through the gate: main is what GitHub Pages serves.
+agent: claude
+commands:
+  prepare: "npm ci"
+  test: "npm run typecheck && npm test"
+pr:
+  base_branch: main
